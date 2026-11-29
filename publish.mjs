@@ -21,3 +21,17 @@ export async function publish(html, siteId) {
     await call(`/deploys/${deploy.id}/files/index.html`, { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: html });
   return { siteId: site.id, url: site.ssl_url || site.url };
 }
+
+export const isDomain = d => /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/.test(d);
+
+// Relie un nom de domaine au site Netlify ; renvoie les enregistrements DNS à créer chez le registrar.
+export async function linkDomain(siteId, domain) {
+  if (!process.env.NETLIFY_TOKEN) throw new Error('ajoutez NETLIFY_TOKEN dans le fichier .env (voir README)');
+  const bare = domain.replace(/^www\./, '');
+  const site = await call(`/sites/${siteId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ custom_domain: bare, domain_aliases: [`www.${bare}`] }) });
+  // Valeurs de la documentation Netlify "Configure external DNS".
+  return { domain: bare, dns: [
+    { type: 'A', nom: '(vide) ou @', valeur: '75.2.60.5' },
+    { type: 'CNAME', nom: 'www', valeur: `${site.name}.netlify.app.` },
+  ] };
+}

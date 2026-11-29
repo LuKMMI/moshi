@@ -17,17 +17,20 @@ const KEY = process.env.GOOGLE_PLACES_API_KEY;
 
 // Photos et avis Google du commerce (Place Details « Enterprise + Atmosphere » : 1 000 gratuits/mois).
 // Google impose d'afficher l'auteur de chaque photo et avis : on garde les attributions.
+// Identifiant Google du commerce (les anciennes vérifications ne l'avaient pas : on le retrouve).
+export async function placeIdOf(p) {
+  if (!KEY || !p.google?.found) return null;
+  if (p.google.placeId) return p.google.placeId;
+  const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST',
+    headers: { 'X-Goog-Api-Key': KEY, 'Content-Type': 'application/json', 'X-Goog-FieldMask': 'places.id' },
+    body: JSON.stringify({ textQuery: `${p.name} ${p.city}`, languageCode: 'fr', regionCode: 'FR', pageSize: 1 }) });
+  return (await r.json()).places?.[0]?.id ?? null;
+}
+
 export async function googleExtras(p) {
-  if (!KEY || !p.google?.found) return { photos: [], reviews: [] };
+  const id = await placeIdOf(p);
+  if (!id) return { photos: [], reviews: [] };
   const headers = { 'X-Goog-Api-Key': KEY };
-  let id = p.google.placeId;
-  if (!id) {
-    const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST',
-      headers: { ...headers, 'Content-Type': 'application/json', 'X-Goog-FieldMask': 'places.id' },
-      body: JSON.stringify({ textQuery: `${p.name} ${p.city}`, languageCode: 'fr', regionCode: 'FR', pageSize: 1 }) });
-    id = (await r.json()).places?.[0]?.id;
-    if (!id) return { photos: [], reviews: [] };
-  }
   const d = await fetch(`https://places.googleapis.com/v1/places/${id}?languageCode=fr`, { headers: { ...headers, 'X-Goog-FieldMask': 'photos,reviews' } }).then(r => r.json());
   const photos = await Promise.all((d.photos || []).slice(0, 4).map(async ph => {
     const m = await fetch(`https://places.googleapis.com/v1/${ph.name}/media?maxWidthPx=1600&skipHttpRedirect=true`, { headers }).then(r => r.json());

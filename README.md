@@ -61,6 +61,12 @@ Vos données (`data/prospects.json`, `data/suivi.json`, `sites/`, `.env`) resten
 - **Mise à jour rapide** : le bouton ne fait que la vérification Google ; l'annuaire est rechargé automatiquement une fois par mois (`node collect.mjs --annuaire` pour forcer).
 - **Sécurité** : l'interface n'est accessible que depuis votre ordinateur.
 
+## Après la signature
+
+- **✏️ Modifier le site** (fiche → Site) : cliquez sur un texte pour le changer, sur une photo pour la remplacer, puis *Enregistrer et republier*. « Régénérer » demande confirmation sur un site modifié.
+- **Relier le domaine** (après *Publier en ligne*) : configure Netlify et affiche les 2 enregistrements DNS à créer chez le registrar (OVH → Zone DNS).
+- **QR code avis Google** : carte à imprimer pour le comptoir (lien direct « Laisser un avis ») + QR du site.
+
 ## Outils d'agent installés
 
 - `.claude/skills/ponytail` : [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT), règles du « développeur senior paresseux ».

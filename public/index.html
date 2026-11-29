@@ -126,7 +126,10 @@ function render() {
     || '<p class="mute">Aucun prospect pour ces filtres.</p>';
 }
 
+const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 63);
+
 async function createSite(id, btn) {
+  if (st({ id }).modifie && !confirm('Ce site a été modifié à la main. Le régénérer effacera vos modifications. Continuer ?')) return;
   btn.disabled = true; btn.textContent = 'Génération… (1 à 2 min)';
   try {
     const r = await api(`/api/sites/${id}`);
@@ -153,13 +156,16 @@ function openFiche(id) {
       <button class="alt" data-audit>Analyser le site actuel</button><span id="auditRes">${s.audit ? auditText(s.audit) : ''}</span></div></section>` : ''}
     <section><h3>Site</h3><div class="actions">
       <button class="go" data-site="${p.id}">${p.siteGenerated ? 'Régénérer le site' : 'Créer le site'}</button>
-      ${p.siteGenerated ? `<a href="/sites/${p.id}/" target="_blank">Voir la maquette</a>
+      ${p.siteGenerated ? `<a href="/sites/${p.id}/" target="_blank">Voir la maquette</a> <a href="/edit.html?id=${p.id}" target="_blank">✏️ Modifier le site</a>
       <button class="alt" data-publish>${s.url ? 'Republier' : 'Publier en ligne'}</button>` : ''}
-      ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ''}</div></section>
+      ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ''}</div>
+      ${s.url ? `<div class="actions" style="margin-top:8px"><input id="dom" value="${esc(s.domaine || slug(p.name) + '.fr')}" aria-label="Nom de domaine" style="flex:1 1 220px">
+        <button class="alt" data-relier>Relier le domaine</button>${s.domaine ? `<a href="https://${esc(s.domaine)}" target="_blank" rel="noopener">https://${esc(s.domaine)}</a>` : ''}</div><div id="dnsRes"></div>` : ''}</section>
     <section><h3>Démarchage</h3><div class="actions">
       <button class="alt" data-msg>Rédiger e-mail, SMS et script d'appel</button>
       <button class="alt" data-devis>Faire un devis</button>
-      <button class="alt" data-domaine>Nom de domaine libre ?</button><span id="domRes"></span></div><div id="msgs"></div></section>
+      <button class="alt" data-domaine>Nom de domaine libre ?</button>
+      <button class="alt" data-qr>QR code avis Google</button><span id="domRes"></span></div><div id="msgs"></div></section>
   </div>`;
   if (!d.open) d.showModal();
   d.dataset.id = id;
@@ -185,6 +191,18 @@ $('fiche').addEventListener('click', async e => {
     $('auditRes').textContent = 'Analyse (30 s)…';
     try { const a = await api(`/api/audit/${id}`); (suivi[id] ??= {}).audit = a; $('auditRes').innerHTML = auditText(a); render(); }
     catch (err) { $('auditRes').textContent = 'Échec : ' + err.message; }
+    return;
+  }
+  if (t.closest('[data-qr]')) return window.open(`/qr.html?id=${id}`, '_blank');
+  if (t.closest('[data-relier]')) {
+    $('dnsRes').textContent = 'Configuration…';
+    try {
+      const r = await api(`/api/relier/${id}`, { domain: $('dom').value });
+      suivi[id].domaine = r.domain;
+      $('dnsRes').innerHTML = `<p>Chez votre registrar (ex. OVH → Domaines → ${esc(r.domain)} → <b>Zone DNS</b>), créez ou remplacez :</p>
+        <table class="stats"><tr><th>Type</th><th>Sous-domaine</th><th>Cible</th></tr>${r.dns.map(x => `<tr><td>${x.type}</td><td>${esc(x.nom)}</td><td><b>${esc(x.valeur)}</b></td></tr>`).join('')}</table>
+        <p class="mute">Supprimez les anciens enregistrements A / CNAME du même nom. Le site répond en quelques heures, avec HTTPS automatique.</p>`;
+    } catch (err) { $('dnsRes').textContent = 'Échec : ' + err.message; }
     return;
   }
   if (t.closest('[data-devis]')) return window.open(`/devis.html?id=${id}`, '_blank');

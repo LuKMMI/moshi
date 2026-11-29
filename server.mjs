@@ -5,8 +5,9 @@ import { extname } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { generateSite, generateMessages } from './sitegen.mjs';
-import { publish } from './publish.mjs';
+import { generateSite, generateMessages, placeIdOf } from './sitegen.mjs';
+import { publish, linkDomain, isDomain } from './publish.mjs';
+import QRCode from 'qrcode';
 
 const file = p => new URL(p, import.meta.url);
 const DATA = file('./data/prospects.json'), SEED = file('./data/seed.json'), SUIVI = file('./data/suivi.json');
@@ -20,7 +21,7 @@ const save = (url, obj) => writeFile(url, JSON.stringify(obj, null, 1));
 const send = (res, code, obj) => res.writeHead(code, { 'Content-Type': 'application/json' }).end(JSON.stringify(obj));
 async function body(req) {
   let s = '';
-  for await (const c of req) if ((s += c).length > 1e5) throw new Error('requête trop grosse');
+  for await (const c of req) if ((s += c).length > 5e6) throw new Error('requête trop grosse');
   return s ? JSON.parse(s) : {};
 }
 
@@ -69,7 +70,7 @@ async function backup() {
 
 async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
-  const [, action, id] = url.pathname.match(/^\/api\/(sites|suivi|publish|message|prospect|audit|domaine)\/(\d{14})$/) || [];
+  const [, action, id] = url.pathname.match(/^\/api\/(sites|suivi|publish|message|prospect|audit|domaine|html|relier|qr)\/(\d{14})$/) || [];
   const post = req.method === 'POST';
 
   if (action) {
@@ -109,6 +110,30 @@ async function handle(req, res) {
       const base = slug(p.name);
       const [fr, com] = await Promise.all([domainFree(`${base}.fr`), domainFree(`${base}.com`)]);
       return send(res, 200, { [`${base}.fr`]: fr, [`${base}.com`]: com });
+    }
+    if (action === 'html' && post) {
+      const { html } = await body(req);
+      if (typeof html !== 'string' || !/<\/html>\s*$/i.test(html)) return send(res, 400, { error: 'page invalide' });
+      await writeFile(siteFile, html);
+      s.modifie = new Date().toISOString();
+      await save(SUIVI, suivi);
+      return send(res, 200, { ok: true });
+    }
+    if (action === 'relier' && post) {
+      const domain = String((await body(req)).domain || '').trim().toLowerCase();
+      if (!isDomain(domain)) return send(res, 400, { error: 'nom de domaine invalide' });
+      if (!s.siteId) return send(res, 400, { error: 'publiez d’abord le site en ligne' });
+      Object.assign(s, { domaine: domain.replace(/^www\./, '') });
+      const r = await linkDomain(s.siteId, domain);
+      await save(SUIVI, suivi);
+      return send(res, 200, r);
+    }
+    if (action === 'qr') {
+      const placeId = await placeIdOf(p).catch(() => null);
+      const avis = placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : null;
+      const site = s.domaine ? `https://${s.domaine}` : s.url;
+      const svg = t => t ? QRCode.toString(t, { type: 'svg', margin: 1 }) : null;
+      return send(res, 200, { name: p.name, avis, site, avisSvg: await svg(avis), siteSvg: await svg(site) });
     }
     if (action === 'message' && post) return send(res, 200, await generateMessages(p, s.url));
     return send(res, 405, { error: 'méthode non permise' });

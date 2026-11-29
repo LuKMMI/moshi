@@ -12,27 +12,27 @@
     "semantic_hash": ""
   },
   "collect.test.mjs": {
-    "mtime": 1795869724.0052912,
-    "seen": 1795869761.6305757,
-    "ast_hash": "99cf8c24da69961f73b27f9b68cce0cd",
+    "mtime": 1795955388.3086407,
+    "seen": 1795955393.377693,
+    "ast_hash": "a4ad056ca572f9eb1dd1ce95ac390bfc",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795869715.9532907,
-    "seen": 1795869761.6305804,
-    "ast_hash": "f1e64e074d15bfba5a974ad112af774f",
+    "mtime": 1795955315.9686365,
+    "seen": 1795955393.3776991,
+    "ast_hash": "e781a3d5449bda838714fb1b38b3825e",
     "semantic_hash": ""
   },
   "server.mjs": {
-    "mtime": 1795869715.9860454,
-    "seen": 1795869761.6305845,
-    "ast_hash": "ad34e78ef9259b608958ccb515e3f2a2",
+    "mtime": 1795955327.7728298,
+    "seen": 1795955393.377702,
+    "ast_hash": "396f2ff8a2b56c236b70e7486881c3cd",
     "semantic_hash": ""
   },
   "sitegen.mjs": {
-    "mtime": 1795869642.5928466,
-    "seen": 1795869761.630586,
-    "ast_hash": "019146f2c598404323bc99a223846e22",
+    "mtime": 1795955316.0386152,
+    "seen": 1795955393.3777032,
+    "ast_hash": "57da8e168dea0a9067119b87bcc763ea",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -54,15 +54,15 @@
     "semantic_hash": ""
   },
   "public/index.html": {
-    "mtime": 1795869715.9854984,
-    "seen": 1795869761.630595,
-    "ast_hash": "0e6b04d6ecbe88de05db74edaadcf302",
+    "mtime": 1795955360.577176,
+    "seen": 1795955393.3777142,
+    "ast_hash": "6104a4bb6a12702cc03c555ff7168de0",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795869759.248682,
-    "seen": 1795869761.6305926,
-    "ast_hash": "13211ff664b79a272c170e8a41e8a0f6",
+    "mtime": 1795955388.3319125,
+    "seen": 1795955393.3777094,
+    "ast_hash": "3bfec2d845111e17a7a7e895a34ab0e4",
     "semantic_hash": ""
   },
   "data/seed.json": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "publish.mjs": {
-    "mtime": 1795864738.7419856,
-    "seen": 1795864907.530065,
-    "ast_hash": "947caf23e500065ffaef41efacb9f8c7",
+    "mtime": 1795955327.756637,
+    "seen": 1795955393.3777003,
+    "ast_hash": "70d732f2cef7f3eec0d178c96971aa90",
     "semantic_hash": ""
   },
   "public/devis.html": {
@@ -83,10 +83,22 @@
     "ast_hash": "297436621304bcec4c5d33943be251e3",
     "semantic_hash": ""
   },
+  "public/edit.html": {
+    "mtime": 1795955360.5580368,
+    "seen": 1795955393.3777127,
+    "ast_hash": "1362b149da59330ee7fb6d537efe93c1",
+    "semantic_hash": ""
+  },
+  "public/qr.html": {
+    "mtime": 1795955360.5596452,
+    "seen": 1795955393.3777153,
+    "ast_hash": "63b938933361a9c06e13b4b33015d603",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1795869715.9532907,
-    "seen": 1795869761.6305964,
-    "ast_hash": "8f709bdcfbbdae2631379b06fa6eade8",
+    "mtime": 1795955315.9726365,
+    "seen": 1795955393.377717,
+    "ast_hash": "d709a344c2ab019b9db399861c04ea4c",
     "semantic_hash": ""
   }
 }

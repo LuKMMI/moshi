@@ -59,3 +59,9 @@ test('site : avis Google échappés et mentions légales', () => {
   const html = templateSite(p, { photos: [{ url: 'https://x/a.jpg', auteur: 'Bob' }, { url: 'https://x/b.jpg', auteur: 'Ann' }], reviews: [{ note: 5, texte: '<img onerror=x>', auteur: 'Zoé', quand: 'il y a 1 mois' }] });
   assert.ok(!html.includes('<img onerror') && html.includes('SIRET 12345678900011') && html.includes('Photo : Ann'));
 });
+
+test('nom de domaine : validation', async () => {
+  const { isDomain } = await import('./publish.mjs');
+  assert.ok(isDomain('boulangerie-dupont.fr') && isDomain('www.salon.com'));
+  assert.ok(!isDomain('x.fr/../a') && !isDomain('-x.fr') && !isDomain('a..fr'));
+});

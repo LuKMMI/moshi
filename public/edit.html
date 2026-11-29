@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modifier le site</title>
+<style>
+body{margin:0;font:14px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;background:#1d1d1b}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#1d1d1b;color:#eee}
+button{border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;background:#1f6f5c;color:#fff}button.alt{background:#444}
+button:disabled{opacity:.6}.tip{color:#aaa;font-size:.85rem;flex:1 1 300px}
+iframe{flex:1;border:0;background:#fff;width:100%}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="save">Enregistrer</button>
+  <button id="pub">Enregistrer et republier</button>
+  <button class="alt" onclick="location.reload()">Annuler les modifications</button>
+  <span class="tip">Cliquez sur un texte pour le modifier. Cliquez sur une photo pour la remplacer par une photo de votre ordinateur.</span>
+  <span id="msg"></span>
+</div>
+<iframe id="f" title="Site en cours de modification"></iframe>
+<input type="file" id="pick" accept="image/*" hidden>
+<script>
+const id = new URLSearchParams(location.search).get('id'), f = document.getElementById('f'), msg = document.getElementById('msg');
+let dirty = false, target = null;
+f.src = `/sites/${id}/`;
+f.onload = () => {
+  const doc = f.contentDocument;
+  doc.designMode = 'on';
+  doc.addEventListener('input', () => dirty = true);
+  // Les liens ne doivent pas quitter la page pendant l'édition.
+  doc.addEventListener('click', e => {
+    if (e.target.closest('a')) e.preventDefault();
+    if (e.target.tagName === 'IMG') { target = e.target; document.getElementById('pick').click(); }
+  });
+};
+
+// Photo redimensionnée (1600 px max, JPEG) puis intégrée dans la page : le site reste un seul fichier.
+document.getElementById('pick').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file || !target) return;
+  const img = await createImageBitmap(file), k = Math.min(1, 1600 / img.width);
+  const c = Object.assign(document.createElement('canvas'), { width: img.width * k, height: img.height * k });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  target.src = c.toDataURL('image/jpeg', 0.8); target.removeAttribute('srcset');
+  const cap = target.closest('figure')?.querySelector('figcaption'); if (cap) cap.textContent = '';
+  dirty = true;
+};
+
+async function post(path, data) {
+  const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+}
+async function save(publish) {
+  msg.textContent = 'Enregistrement…';
+  try {
+    await post(`/api/html/${id}`, { html: '<!doctype html>\n' + f.contentDocument.documentElement.outerHTML });
+    dirty = false;
+    if (publish) { msg.textContent = 'Publication…'; const r = await post(`/api/publish/${id}`); msg.textContent = `En ligne ✓ ${r.url}`; }
+    else msg.textContent = 'Enregistré ✓';
+  } catch (e) { msg.textContent = 'Échec : ' + e.message; }
+}
+document.getElementById('save').onclick = () => save(false);
+document.getElementById('pub').onclick = () => save(true);
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+</script>
+</body>
+</html>
