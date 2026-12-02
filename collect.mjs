@@ -37,6 +37,14 @@ export function score(p) {
   return Math.round(s * (p.website === 'facebook' ? 1.5 : 1) * 10) / 10;
 }
 
+// Conditions Google Places : seul l'identifiant du lieu se garde durablement. Le reste (note, avis,
+// téléphone…) est effacé après 30 jours ; on ne conserve que notre conclusion « a un site ou non ».
+export const GOOGLE_TTL = 30 * 864e5;
+export function expireGoogle(g, now = Date.now()) {
+  if (!g || g.expire || now - g.checkedAt < GOOGLE_TTL) return g;
+  return { found: g.found, placeId: g.placeId, checkedAt: g.checkedAt, expire: true };
+}
+
 export const isSocial = url => /^https?:\/\/([\w-]+\.)?(facebook|fb|instagram|linktr)\.(com|me|ee)\b/i.test(url || '');
 
 const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -136,16 +144,23 @@ async function main() {
   const rank = p => (first.indexOf(p.branch) + first.length + 1) % (first.length + 1);
   for (const p of [...found.values()].sort((a, b) => rank(a) - rank(b))) {
     const before = old.get(p.id);
-    if (before?.google) p.google = before.google;
+    if (before?.google) p.google = expireGoogle(before.google);
+    if (before?.website && before.website !== 'inconnu') p.website = before.website, p.websiteUrl = before.websiteUrl;
     if (before?.siteGenerated) p.siteGenerated = before.siteGenerated;
-    if (GOOGLE_KEY && !p.google && calls < GOOGLE_LIMIT) {
+    if (GOOGLE_KEY && (!p.google || p.google.expire) && calls < GOOGLE_LIMIT) {
       calls++;
       try { p.google = await google(p); } catch (e) { console.warn(`Google ${p.name} :`, e.message); }
       process.stdout.write(`\rGoogle ${calls}/${GOOGLE_LIMIT}   `);
     }
-    const url = p.google?.website, inOsm = osm ? osm.has(norm(p.name)) : p.websiteUrl === 'OpenStreetMap';
-    p.website = url ? (isSocial(url) ? 'facebook' : 'oui') : inOsm ? 'oui' : p.google?.found ? 'non' : 'inconnu';
-    p.websiteUrl = url || (inOsm ? 'OpenStreetMap' : undefined);
+    const fresh = p.google && !p.google.expire, url = fresh && p.google.website;
+    const inOsm = osm ? osm.has(norm(p.name)) : p.websiteUrl === 'OpenStreetMap';
+    if (fresh) {
+      p.website = url ? (isSocial(url) ? 'facebook' : 'oui') : inOsm ? 'oui' : p.google.found ? 'non' : 'inconnu';
+      p.websiteUrl = url || (inOsm ? 'OpenStreetMap' : undefined);
+    } else if (!p.website || p.website === 'inconnu') {
+      p.website = inOsm ? 'oui' : 'inconnu';
+      p.websiteUrl = inOsm ? 'OpenStreetMap' : undefined;
+    }
     p.score = score(p);
   }
   const prospects = [...found.values()].sort((a, b) => a.branch.localeCompare(b.branch) || b.score - a.score);

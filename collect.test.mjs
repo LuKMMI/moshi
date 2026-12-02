@@ -38,7 +38,8 @@ test('suivi : valide statut, date et note', async () => {
 test('messages modèle : mentionne le lien de la maquette', async () => {
   const { templateMessages } = await import('./sitegen.mjs');
   const m = templateMessages({ name: 'CHEZ PAUL', city: 'LANGRES' }, 'https://x.netlify.app');
-  assert.ok(m.email.includes('https://x.netlify.app') && m.sms.length <= 200);
+  assert.ok(m.email.includes('https://x.netlify.app') && m.sms.length <= 160, m.sms.length);
+  assert.ok(m.email.includes('STOP') && m.sms.includes('STOP'), 'mention de refus RGPD');
 });
 
 test('Facebook seulement : détecté et prioritaire', async () => {
@@ -88,4 +89,29 @@ test('sécurité : seules les requêtes de l’interface passent', async () => {
   assert.ok(!r({ 'sec-fetch-site': 'cross-site' }, 'GET', '/api/qr/1'), 'image ou lien piégé');
   assert.ok(!allowed({ url: '/', method: 'GET', headers: { host: 'evil.example:3000' } }), 'DNS rebinding');
   assert.ok(r({ 'sec-fetch-site': 'same-origin' }, 'GET', '/api/prospects'));
+});
+
+test('factures : numérotation continue et validation', async () => {
+  const { nextNumero, cleanFacture } = await import('./server.mjs');
+  assert.equal(nextNumero([], 2026), 'F-2026-0001');
+  assert.equal(nextNumero([{ numero: 'F-2025-0007' }, { numero: 'F-2026-0001' }], 2026), 'F-2026-0002');
+  const f = cleanFacture({ id: '12345678900011', lignes: [['Site', 1, 490], ['Maintenance', 12, 15], ['', 1, 9]], tva: true });
+  assert.deepEqual([f.lignes.length, f.ht, f.ttc], [2, 670, 804]);
+  assert.throws(() => cleanFacture({ id: '../x', lignes: [['a', 1, 1]] }));
+  assert.throws(() => cleanFacture({ id: '12345678900011', lignes: [] }));
+});
+
+test('avant publication : manques et contenu Google signalés', async () => {
+  const { preflight, contactForm } = await import('./seo.mjs');
+  assert.equal(preflight('<p>Horaires</p>').length, 0);
+  assert.equal(preflight('<p>[À compléter avec le commerçant]</p><img src="https://lh3.googleusercontent.com/x">').length, 2);
+  const h = contactForm('<html><body><main></main><footer>x</footer></body></html>');
+  assert.ok(h.indexOf('data-netlify') < h.indexOf('<footer') && contactForm(h) === h);
+});
+
+test('Google : données effacées après 30 jours, identifiant gardé', async () => {
+  const { expireGoogle } = await import('./collect.mjs');
+  const g = { found: true, placeId: 'abc', rating: 4.5, reviews: 10, phone: '03', checkedAt: 0 };
+  assert.deepEqual(expireGoogle(g, 31 * 864e5), { found: true, placeId: 'abc', checkedAt: 0, expire: true });
+  assert.equal(expireGoogle(g, 5 * 864e5), g);
 });

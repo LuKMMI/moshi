@@ -67,6 +67,14 @@ Vos données (`data/prospects.json`, `data/suivi.json`, `sites/`, `.env`) resten
 - **Mise à jour rapide** : le bouton ne fait que la vérification Google ; l'annuaire est rechargé automatiquement une fois par mois (`node collect.mjs --annuaire` pour forcer).
 - **Sécurité** : l'interface n'est accessible que depuis votre ordinateur.
 
+## Conformité
+
+- **Google** : note, avis et téléphone Google sont effacés au bout de 30 jours (seul l'identifiant du lieu est gardé) et revérifiés. Les photos et avis Google ne servent qu'à la maquette : la publication avertit s'il en reste.
+- **RGPD** : les e-mails et SMS indiquent la source des coordonnées et « STOP pour ne plus être contacté » ; statut **Pas un prospect** pour retirer définitivement un commerce.
+- **Avant publication** : alerte s'il reste des « [À compléter] ».
+- **Factures** : depuis le devis (« Transformer en facture »), numérotées F-AAAA-0001 sans trou, non modifiables une fois émises, avec les mentions obligatoires ; liste et suivi des paiements dans Clients & SEO.
+- **Formulaire de contact** ajouté aux sites publiés (Netlify Forms, gratuit jusqu'à 100 messages/mois) : activez « Form detection » dans Netlify (Site → Forms) puis republiez ; réglez l'e-mail de notification du commerçant.
+
 ## Après la signature
 
 - **✏️ Modifier le site** (fiche → Site) : cliquez sur un texte pour le changer, sur une photo pour la remplacer, puis *Enregistrer et republier*. « Régénérer » demande confirmation sur un site modifié.

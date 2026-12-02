@@ -32,7 +32,7 @@ export function enhance(html, p, url, extraHead = '') {
 export const robots = url => `User-agent: *\nAllow: /\nSitemap: ${new URL('/sitemap.xml', url)}\n`;
 export const sitemap = url => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${esc(url)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`;
 
-// Audit SEO local : 12 points vérifiables dans la page, avec le conseil à appliquer.
+// Audit SEO local : 14 points vérifiables dans la page, avec le conseil à appliquer.
 export function seoCheck(html, p, ctx = {}) {
   const text = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const t = text(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]);
@@ -53,7 +53,33 @@ export function seoCheck(html, p, ctx = {}) {
     [imgs.every(i => /\balt=["'][^"']+/i.test(i)), `Photos décrites (${imgs.filter(i => /\balt=["'][^"']+/i.test(i)).length}/${imgs.length})`, 'Chaque photo doit avoir un texte alternatif (alt).'],
     [/href=["']tel:/i.test(html), 'Téléphone cliquable', 'Un lien « tel: » permet d’appeler en un geste sur mobile.'],
     [kb <= 600, `Poids de la page (${kb} Ko)`, 'Au-delà de 600 Ko la page est lente sur mobile : réduisez les photos.'],
+    [!/\[À compléter/.test(html), 'Aucune mention « [À compléter] » oubliée', 'Remplacez-les avec « Modifier le site » avant de publier.'],
+    [!/googleusercontent\.com|via Google|— avis Google/i.test(html), 'Photos et avis du commerçant (pas de contenu Google)', 'Les photos et avis Google sont réservés à la maquette : remplacez-les.'],
     [!!ctx.domaine, ctx.domaine ? `Nom de domaine propre (${ctx.domaine})` : 'Nom de domaine propre', 'Une adresse en .fr inspire confiance et se référence mieux qu’un .netlify.app.'],
   ].map(([ok, label, conseil]) => ({ ok: !!ok, label, conseil }));
   return { score: Math.round(100 * checks.filter(c => c.ok).length / checks.length), checks };
+}
+
+// Vérification avant publication : ce qui ne doit pas partir en ligne tel quel.
+export function preflight(html) {
+  const issues = [];
+  const todo = (html.match(/\[À compléter[^\]]*\]/g) || []).length;
+  if (todo) issues.push(`${todo} mention${todo > 1 ? 's' : ''} « [À compléter] » encore présente${todo > 1 ? 's' : ''} (horaires, directeur de publication…)`);
+  if (/googleusercontent\.com|avis Google<\/cite>|— avis Google|via Google/i.test(html))
+    issues.push('des photos ou avis Google : ils sont réservés à la maquette, remplacez-les par ceux du commerçant (Modifier le site)');
+  return issues;
+}
+
+// Formulaire de contact gratuit (Netlify Forms) ajouté à la publication s'il n'y en a pas.
+export function contactForm(html) {
+  if (/<form\b/i.test(html)) return html;
+  const form = `<section id="contact-form" style="max-width:900px;margin:0 auto 40px;padding:0 20px"><h2>Nous écrire</h2>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display:grid;gap:10px;max-width:520px">
+<p hidden><label>Ne pas remplir <input name="bot-field"></label></p><input type="hidden" name="form-name" value="contact">
+<label>Nom<br><input name="nom" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></label>
+<label>E-mail ou téléphone<br><input name="contact" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></label>
+<label>Message<br><textarea name="message" rows="4" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></textarea></label>
+<button type="submit" style="padding:12px 20px;border:0;border-radius:999px;background:#222;color:#fff;font-weight:600;cursor:pointer">Envoyer</button>
+<small style="color:#777">Vos informations servent uniquement à vous répondre.</small></form></section>`;
+  return /<footer\b/i.test(html) ? html.replace(/<footer\b/i, form + '\n<footer') : html.replace(/<\/body>/i, form + '\n</body>');
 }

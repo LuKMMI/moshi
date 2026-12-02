@@ -29,6 +29,7 @@ td.num input{text-align:right}.del{border:0;background:none;color:#b3261e;cursor
 <div class="tools">
   <button onclick="print()">Enregistrer en PDF / Imprimer</button>
   <button class="alt" id="sent">Marquer « Devis envoyé »</button>
+  <button class="alt" id="facture">🧾 Transformer en facture</button>
   <label class="mute"><input type="checkbox" id="tva"> Assujetti à la TVA (20 %)</label>
   <span class="mute">Tout le texte est modifiable : cliquez dessus. Vos coordonnées et tarifs sont mémorisés.</span>
 </div>
@@ -87,6 +88,18 @@ fetch(`/api/prospect/${id}`).then(r => r.json()).then(p => {
   document.title = `Devis – ${p.name}`;
   document.getElementById('client').innerHTML = `<b>Client</b><br>${esc(p.name)}<br>${esc(p.legalName)}<br>${esc(p.address)}<br>SIRET : ${esc(p.id)}`;
 });
+// La facture fige le contenu du devis au moment de l'émission (elle ne sera plus modifiable).
+document.getElementById('facture').onclick = async () => {
+  const lignes = [...document.querySelectorAll('#lines tr')].map(tr => [tr.cells[0].textContent.trim(), ...[...tr.querySelectorAll('input')].map(i => +i.value || 0)]);
+  const me = document.getElementById('me').innerText.trim();
+  if (/Votre nom \/ entreprise|SIRET : …/.test(me)) return alert('Complétez d’abord vos coordonnées (nom, adresse, SIRET) en haut à droite du devis.');
+  if (!confirm('Créer la facture ? Elle recevra le numéro suivant et ne pourra plus être modifiée.')) return;
+  const r = await fetch('/api/factures', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, lignes, tva: document.getElementById('tva').checked, emetteur: me, conditions: document.getElementById('conditions').innerText }) });
+  const f = await r.json();
+  if (!r.ok) return alert('Échec : ' + f.error);
+  location.href = `/facture.html?n=${f.numero}`;
+};
 document.getElementById('sent').onclick = async e => {
   const r = await fetch(`/api/suivi/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ statut: 'devis' }) });
   e.target.textContent = r.ok ? 'Statut mis à jour ✓' : 'Échec';

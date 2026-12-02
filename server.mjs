@@ -8,13 +8,13 @@ import { pathToFileURL } from 'node:url';
 import { generateSite, generateMessages, placeIdOf } from './sitegen.mjs';
 import { publish, linkDomain, isDomain } from './publish.mjs';
 import QRCode from 'qrcode';
-import { enhance, robots, sitemap, seoCheck } from './seo.mjs';
+import { enhance, robots, sitemap, seoCheck, preflight, contactForm } from './seo.mjs';
 import * as analytics from './analytics.mjs';
 
 const file = p => new URL(p, import.meta.url);
-const DATA = file('./data/prospects.json'), SEED = file('./data/seed.json'), SUIVI = file('./data/suivi.json');
+const DATA = file('./data/prospects.json'), SEED = file('./data/seed.json'), SUIVI = file('./data/suivi.json'), FACTURES = file('./data/factures.json');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
-export const STATUTS = ['', 'contacte', 'interesse', 'devis', 'signe', 'refuse'];
+export const STATUTS = ['', 'contacte', 'interesse', 'devis', 'signe', 'refuse', 'exclu'];
 let collecting = false;
 
 const load = async () => JSON.parse(await readFile(DATA, 'utf8').catch(() => readFile(SEED, 'utf8')));
@@ -66,15 +66,17 @@ async function audit(siteUrl) {
 async function backup() {
   const dir = file('./data/sauvegardes/');
   await mkdir(dir, { recursive: true });
-  await copyFile(SUIVI, new URL(`suivi-${new Date().toISOString().slice(0, 10)}.json`, dir)).catch(() => {});
-  for (const old of (await readdir(dir)).sort().reverse().slice(30)) await rm(new URL(old, dir));
+  const day = new Date().toISOString().slice(0, 10);
+  await copyFile(SUIVI, new URL(`suivi-${day}.json`, dir)).catch(() => {});
+  await copyFile(FACTURES, new URL(`factures-${day}.json`, dir)).catch(() => {});
+  for (const old of (await readdir(dir)).sort().reverse().slice(60)) await rm(new URL(old, dir));
 }
 
 // Publie la page avec le SEO local complété, robots.txt, sitemap.xml et la mesure d'audience.
 async function publishSite(p, s) {
   const html = await readFile(file(`./sites/${p.id}/index.html`), 'utf8');
   const deploy = async () => Object.assign(s, await publish(url => ({
-    '/index.html': enhance(html, p, url, s.cf ? analytics.beacon(s.cf.token) : ''),
+    '/index.html': enhance(contactForm(html), p, url, s.cf ? analytics.beacon(s.cf.token) : ''),
     '/robots.txt': robots(url), '/sitemap.xml': sitemap(url),
   }), s.siteId, s.domaine), { publieLe: new Date().toISOString() });
   await deploy();
@@ -84,6 +86,23 @@ async function publishSite(p, s) {
     if (s.cf) await deploy();
   }
 }
+
+// Factures : numérotation continue par année, sans trou ni réutilisation (obligation légale).
+// Une facture émise n'est plus modifiable ; seul son paiement s'enregistre.
+export function nextNumero(factures, year = new Date().getFullYear()) {
+  const n = factures.filter(f => f.numero.startsWith(`F-${year}-`)).length + 1;
+  return `F-${year}-${String(n).padStart(4, '0')}`;
+}
+export function cleanFacture(b) {
+  if (!/^\d{14}$/.test(b.id || '')) throw new Error('client invalide');
+  const lignes = (b.lignes || []).map(([label, qte, prix]) => [String(label).slice(0, 300), Number(qte), Number(prix)])
+    .filter(([label, q, p]) => label.trim() && q > 0 && p >= 0);
+  if (!lignes.length || lignes.length > 50) throw new Error('lignes invalides');
+  const ht = Math.round(lignes.reduce((a, [, q, p]) => a + q * p, 0) * 100) / 100;
+  return { id: b.id, lignes, tva: !!b.tva, ht, ttc: Math.round(ht * (b.tva ? 1.2 : 1) * 100) / 100,
+    emetteur: String(b.emetteur || '').slice(0, 1000), conditions: String(b.conditions || '').slice(0, 2000) };
+}
+const loadFactures = async () => JSON.parse(await readFile(FACTURES, 'utf8').catch(() => '[]'));
 
 // Seule l'interface elle-même peut appeler l'API : bloque les autres sites ouverts dans le navigateur
 // (requêtes « cross-site ») et le DNS rebinding (nom d'hôte étranger qui pointe vers 127.0.0.1).
@@ -125,7 +144,11 @@ async function handle(req, res) {
       return send(res, 200, s);
     }
     if (action === 'publish' && post) {
-      if (!await readFile(siteFile).catch(() => null)) return send(res, 400, { error: 'créez d’abord le site' });
+      const html = await readFile(siteFile, 'utf8').catch(() => null);
+      if (!html) return send(res, 400, { error: 'créez d’abord le site' });
+      // Une maquette peut partir avec ses manques ; on demande confirmation (force) en le disant clairement.
+      const issues = preflight(html);
+      if (issues.length && !(await body(req)).force) return send(res, 409, { error: 'à vérifier avant publication', issues });
       await publishSite(p, s);
       await save(SUIVI, suivi);
       return send(res, 200, { url: s.domaine ? `https://${s.domaine}` : s.url });
@@ -154,6 +177,7 @@ async function handle(req, res) {
     if (action === 'relier' && post) {
       const domain = String((await body(req)).domain || '').trim().toLowerCase();
       if (!isDomain(domain)) return send(res, 400, { error: 'nom de domaine invalide' });
+      if (preflight(await readFile(siteFile, 'utf8')).length) return send(res, 409, { error: 'corrigez d’abord le site (mentions « [À compléter] » ou contenu Google) : voir Clients & SEO' });
       if (!s.siteId) return send(res, 400, { error: 'publiez d’abord le site en ligne' });
       Object.assign(s, { domaine: domain.replace(/^www\./, '') });
       const r = await linkDomain(s.siteId, domain);
@@ -169,7 +193,7 @@ async function handle(req, res) {
     if (action === 'seo') {
       const html = await readFile(siteFile, 'utf8').catch(() => null);
       if (!html) return send(res, 400, { error: 'créez d’abord le site' });
-      return send(res, 200, seoCheck(enhance(html, p, s.domaine ? `https://${s.domaine}/` : s.url || 'https://exemple.fr/'), p, s));
+      return send(res, 200, seoCheck(enhance(contactForm(html), p, s.domaine ? `https://${s.domaine}/` : s.url || 'https://exemple.fr/'), p, s));
     }
     if (action === 'qr') {
       const placeId = await placeIdOf(p).catch(() => null);
@@ -199,6 +223,27 @@ async function handle(req, res) {
     res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="prospects.csv"' });
     return res.end(toCsv([['Nom', 'Métier', 'Adresse', 'Téléphone', 'Note Google', 'Avis', 'Site web', 'Statut', 'Relance', 'Montant signé (€)', 'Notes', 'Site publié', 'SIRET'], ...rows]));
   }
+  if (url.pathname === '/api/factures') {
+    const factures = await loadFactures();
+    if (!post) return send(res, 200, factures);
+    const f = cleanFacture(await body(req));
+    const db = await load(), p = db.prospects.find(x => x.id === f.id);
+    if (!p) return send(res, 404, { error: 'client inconnu' });
+    const today = new Date();
+    Object.assign(f, { numero: nextNumero(factures), date: today.toISOString().slice(0, 10),
+      echeance: new Date(today.getTime() + 30 * 864e5).toISOString().slice(0, 10),
+      client: { nom: p.name, raison: p.legalName, adresse: p.address, siret: p.id } });
+    factures.push(f);
+    await save(FACTURES, factures);
+    return send(res, 200, f);
+  }
+  const fac = url.pathname.match(/^\/api\/facture\/(F-\d{4}-\d{4})(\/paye)?$/);
+  if (fac) {
+    const factures = await loadFactures(), f = factures.find(x => x.numero === fac[1]);
+    if (!f) return send(res, 404, { error: 'facture inconnue' });
+    if (fac[2] && post) { f.payeLe = f.payeLe ? null : new Date().toISOString().slice(0, 10); await save(FACTURES, factures); }
+    return send(res, 200, f);
+  }
   if (url.pathname === '/api/clients') {
     const [db, suivi] = await Promise.all([load(), loadSuivi()]);
     const out = [];
@@ -206,7 +251,7 @@ async function handle(req, res) {
       const s = suivi[p.id];
       if (!s || !(s.url || s.statut === 'signe')) continue;
       const html = await readFile(file(`./sites/${p.id}/index.html`), 'utf8').catch(() => null);
-      const seo = html ? seoCheck(enhance(html, p, s.domaine ? `https://${s.domaine}/` : s.url || 'https://exemple.fr/'), p, s) : null;
+      const seo = html ? seoCheck(enhance(contactForm(html), p, s.domaine ? `https://${s.domaine}/` : s.url || 'https://exemple.fr/'), p, s) : null;
       out.push({ id: p.id, name: p.name, branch: p.branch, city: p.city, statut: s.statut, montant: s.montant, url: s.domaine ? `https://${s.domaine}` : s.url,
         publieLe: s.publieLe, trafic: !!s.cf, audit: s.audit, seo: seo && seo.score, google: p.google });
     }

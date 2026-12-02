@@ -1,16 +1,17 @@
 import { hbars, vbars, funnel, stack, line, spark } from './charts.js';
 
-const STATUTS = { '': 'À contacter', contacte: 'Contacté', interesse: 'Intéressé', devis: 'Devis envoyé', signe: 'Signé', refuse: 'Refusé' };
+const STATUTS = { '': 'À contacter', contacte: 'Contacté', interesse: 'Intéressé', devis: 'Devis envoyé', signe: 'Signé', refuse: 'Refusé', exclu: 'Pas un prospect' };
 let all = [], suivi = {}, branch = '', statut = null, clients = [], analyticsOn = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nf = n => (n ?? 0).toLocaleString('fr-FR');
 const eur = n => (n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const actifs = () => all.filter(p => st(p).statut !== 'exclu');
 const today = () => new Date().toISOString().slice(0, 10);
 const st = p => suivi[p.id] || {};
 const aRelancer = p => st(p).relance && st(p).relance <= today() && !['signe', 'refuse'].includes(st(p).statut);
 const api = (path, data) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) })
-  .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error); return j; });
+  .then(async r => { const j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.error), { data: j }); return j; });
 const get = path => fetch(path).then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error); return j; });
 const title = s => String(s).toLowerCase().replace(/(^|[\s'-])\p{L}/gu, m => m.toUpperCase());
 
@@ -28,7 +29,7 @@ document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.
 const kpi = (cls, ico, v, l, d = '') => `<div class="card kpi ${cls}"><div class="ico" aria-hidden="true">${ico}</div><div class="v">${v}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ''}</div>`;
 
 function renderDash() {
-  const S = all.map(st), signes = all.filter(p => st(p).statut === 'signe');
+  const all = actifs(), S = all.map(st), signes = all.filter(p => st(p).statut === 'signe');
   const contactes = S.filter(s => s.statut).length, ca = signes.reduce((a, p) => a + (st(p).montant || 0), 0);
   const sans = all.filter(p => p.website !== 'oui'), fb = all.filter(p => p.website === 'facebook').length;
   const verifies = all.filter(p => p.google).length, enLigne = S.filter(s => s.url).length, relance = all.filter(aRelancer);
@@ -78,7 +79,7 @@ function renderDash() {
 function filtered() {
   const q = $('q').value.toLowerCase(), city = $('city').value, web = $('web').value, min = +$('rating').value;
   return all.filter(p => (!branch || p.branch === branch) && (!city || p.city === city)
-    && (statut === null || (statut === 'relance' ? aRelancer(p) : (st(p).statut || '') === statut))
+    && (statut === null ? st(p).statut !== 'exclu' : true) && (statut === null || (statut === 'relance' ? aRelancer(p) : (st(p).statut || '') === statut))
     && (statut !== null || !web || (web === 'sans' ? p.website !== 'oui' : p.website === web))
     && (!min || (p.google?.rating ?? 0) >= min)
     && (!q || `${p.name} ${p.legalName} ${p.city} ${st(p).note || ''}`.toLowerCase().includes(q)));
@@ -88,7 +89,7 @@ const mapsLink = p => p.google?.mapsUrl || `https://www.google.com/maps/search/?
 function row(p) {
   const g = p.google, s = st(p);
   const rating = g?.rating ? `<span class="stars">★ ${g.rating}</span> <span class="mute">(${g.reviews} avis)</span>`
-    : `<span class="mute">${g ? 'pas de fiche Google' : 'non vérifié'}</span>`;
+    : `<span class="mute">${g?.expire ? 'à revérifier' : g ? 'pas de fiche Google' : 'non vérifié'}</span>`;
   const web = { oui: `<span class="yes">a un site</span>${s.audit ? ` <span class="${s.audit.perf < 50 ? 'warn' : 'mute'}">(${s.audit.perf}/100)</span>` : ''}`, facebook: `<span class="warn">Facebook seulement 🔥</span>`, non: `<span class="no">aucun site</span>`, inconnu: `<span class="mute">site inconnu</span>` }[p.website];
   return `<div class="row"><div><div class="name" data-open="${p.id}">${esc(p.name)}</div><div class="mute">${esc(p.address)}</div></div>
     <div>${rating} · <a href="${esc(mapsLink(p))}" target="_blank" rel="noopener">Maps</a></div>
@@ -158,7 +159,8 @@ function openFiche(id) {
       <button class="alt" data-msg>✉️ E-mail, SMS et script d'appel</button>
       <button class="alt" data-devis>📄 Devis</button>
       <button class="alt" data-domaine>🌐 Domaine libre ?</button>
-      <button class="alt" data-qr>⭐ QR code avis</button><span id="domRes"></span></div><div id="msgs"></div></section>
+      <button class="alt" data-qr>⭐ QR code avis</button>
+      ${s.statut === 'exclu' ? '' : '<button class="alt" data-exclu title="Franchise, pas de boutique, hors cible…">🚫 Pas un prospect</button>'}<span id="domRes"></span></div><div id="msgs"></div></section>
   </div>`;
   if (!d.open) d.showModal();
   d.dataset.id = id;
@@ -186,6 +188,7 @@ $('fiche').addEventListener('click', async e => {
     catch (err) { $('auditRes').textContent = 'Échec : ' + err.message; }
     return;
   }
+  if (t.closest('[data-exclu]')) { suivi[id] = await api(`/api/suivi/${id}`, { statut: 'exclu' }); d.close(); return refresh(); }
   if (t.closest('[data-qr]')) return window.open(`/qr.html?id=${id}`, '_blank');
   if (t.closest('[data-relier]')) {
     $('dnsRes').textContent = 'Configuration…';
@@ -202,8 +205,14 @@ $('fiche').addEventListener('click', async e => {
   if (t.closest('[data-copy]')) { navigator.clipboard.writeText($(t.dataset.copy).value); t.textContent = 'Copié ✓'; return; }
   if (t.closest('[data-publish]')) {
     t.disabled = true; t.textContent = 'Publication…';
-    try { const r = await api(`/api/publish/${id}`); (suivi[id] ??= {}).url ??= r.url; window.open(r.url, '_blank'); }
-    catch (err) { alert('Échec : ' + err.message); }
+    const go = async force => { const r = await api(`/api/publish/${id}`, { force }); (suivi[id] ??= {}).url ??= r.url; window.open(r.url, '_blank'); };
+    try { await go(false); }
+    catch (err) {
+      const issues = err.data?.issues;
+      if (issues && confirm(`Avant de publier, il reste :\n\n• ${issues.join('\n• ')}\n\nPour une maquette de démonstration, vous pouvez publier quand même. Publier ?`))
+        await go(true).catch(e => alert('Échec : ' + e.message));
+      else if (!issues) alert('Échec : ' + err.message);
+    }
     return openFiche(id);
   }
   if (t.closest('[data-msg]')) {
@@ -261,6 +270,13 @@ async function loadClients() {
         <div><b>${c.google?.rating ? '★ ' + c.google.rating : '–'}</b><span>${c.google?.reviews ?? 0} avis Google</span></div></div>
       <div class="actions" style="justify-content:space-between"><span class="spark" data-id="${c.id}"></span><button class="go" data-client="${c.id}">Détails</button></div>
     </div>`).join('') || '<div class="empty" style="grid-column:1/-1">Vos clients apparaîtront ici dès qu\'un site est publié ou qu\'un prospect passe en « Signé ».</div>';
+  const factures = await get('/api/factures').catch(() => []);
+  const retard = f => !f.payeLe && f.echeance < today();
+  $('c-factures').innerHTML = factures.length ? `<table class="stats"><tr><th>Facture</th><th>Client</th><th>Date</th><th>Montant</th><th>Statut</th></tr>
+    ${factures.slice().reverse().map(f => `<tr><td><a href="/facture.html?n=${f.numero}" target="_blank">${f.numero}</a></td><td>${esc(f.client.nom)}</td><td>${new Date(f.date).toLocaleDateString('fr-FR')}</td><td>${eur(f.ttc)}</td>
+      <td><span class="badge ${f.payeLe ? 'signe' : retard(f) ? 'refuse' : 'devis'}">${f.payeLe ? 'Payée' : retard(f) ? 'En retard' : 'À payer'}</span></td></tr>`).join('')}</table>
+    <p class="mute">À encaisser : <b>${eur(factures.filter(f => !f.payeLe).reduce((a, f) => a + f.ttc, 0))}</b> · Créez une facture depuis le devis d'un client (« Transformer en facture »).</p>`
+    : '<div class="empty">Aucune facture. Ouvrez le devis d\'un client signé et cliquez « Transformer en facture ».</div>';
   document.querySelectorAll('.spark').forEach(s => traffic[s.dataset.id] && spark(s, traffic[s.dataset.id].map(d => ({ value: d.visites }))));
 }
 
