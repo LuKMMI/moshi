@@ -65,3 +65,16 @@ test('nom de domaine : validation', async () => {
   assert.ok(isDomain('boulangerie-dupont.fr') && isDomain('www.salon.com'));
   assert.ok(!isDomain('x.fr/../a') && !isDomain('-x.fr') && !isDomain('a..fr'));
 });
+
+test('SEO : enrichissement et audit', async () => {
+  const { enhance, seoCheck, sitemap } = await import('./seo.mjs');
+  const p = { id: '12345678900011', name: 'SALON EVA', city: 'CHAUMONT', branch: 'Coiffure & beauté', address: '3 RUE DE LA GARE 52000 CHAUMONT', lat: 48.1, lon: 5.1, google: { phone: '03 25 00 00 00' } };
+  const html = enhance(templateSite(p), p, 'https://salon-eva.fr/');
+  assert.ok(html.includes('"LocalBusiness"') && html.includes('"postalCode":"52000"') && html.includes('rel="canonical"'));
+  assert.equal((html.match(/LocalBusiness/g) || []).length, 1);
+  const twice = enhance(html, p, 'https://salon-eva.fr/');
+  assert.equal((twice.match(/LocalBusiness|rel="canonical"/g) || []).length, 2, 'republier ne duplique rien');
+  const r = seoCheck(html, p, { domaine: 'salon-eva.fr' });
+  assert.ok(r.score >= 75, JSON.stringify(r.checks.filter(c => !c.ok)));
+  assert.ok(sitemap('https://salon-eva.fr/').includes('<loc>https://salon-eva.fr/</loc>'));
+});

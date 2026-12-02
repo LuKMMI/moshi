@@ -37,6 +37,13 @@ Le bouton **Créer le site** écrit `sites/<siret>/index.html` :
 
 Les informations inconnues (horaires, prix, etc.) sont marquées `[À compléter]` : rien n'est inventé.
 
+## Interface
+
+- **Tableau de bord** : chiffre d'affaires, prospects, taux de signature, graphiques (métiers, présence web, entonnoir, CA par mois, villes), relances et meilleurs prospects.
+- **Prospects** : la liste filtrable, avec la fiche de chaque commerce.
+- **Clients & SEO** : pour chaque site publié, score SEO (12 points), vitesse PageSpeed, visites des 30 derniers jours (Cloudflare Web Analytics, gratuit et sans cookie : renseignez `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`).
+- À chaque publication : données structurées LocalBusiness, canonique, Open Graph, `sitemap.xml`, `robots.txt`.
+
 ## Suivi et démarchage
 
 Cliquez sur un nom ou sur **Fiche** :
@@ -52,7 +59,6 @@ Vos données (`data/prospects.json`, `data/suivi.json`, `sites/`, `.env`) resten
 ## Autres fonctions
 
 - **🗺 Carte** : les prospects affichés (filtrez par ville) pour préparer une tournée ; couleur = statut.
-- **📊 Statistiques** : contactés, intéressés, signés et chiffre d'affaires par métier.
 - **⬇ Exporter (Excel)** : vos prospects suivis en CSV (`/api/export.csv?tout` pour toute la liste). Le suivi est aussi sauvegardé à chaque lancement dans `data/sauvegardes/` (30 derniers jours).
 - **Facebook seulement 🔥** : commerces dont la seule présence web est une page Facebook/Instagram, prioritaires.
 - **Sites à moderniser** : filtre « Avec site », puis *Analyser le site actuel* (Google PageSpeed, gratuit ; activez « PageSpeed Insights API » dans le même projet Google Cloud).

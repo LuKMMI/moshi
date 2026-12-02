@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 import { generateSite, generateMessages, placeIdOf } from './sitegen.mjs';
 import { publish, linkDomain, isDomain } from './publish.mjs';
 import QRCode from 'qrcode';
+import { enhance, robots, sitemap, seoCheck } from './seo.mjs';
+import * as analytics from './analytics.mjs';
 
 const file = p => new URL(p, import.meta.url);
 const DATA = file('./data/prospects.json'), SEED = file('./data/seed.json'), SUIVI = file('./data/suivi.json');
@@ -68,9 +70,24 @@ async function backup() {
   for (const old of (await readdir(dir)).sort().reverse().slice(30)) await rm(new URL(old, dir));
 }
 
+// Publie la page avec le SEO local complété, robots.txt, sitemap.xml et la mesure d'audience.
+async function publishSite(p, s) {
+  const html = await readFile(file(`./sites/${p.id}/index.html`), 'utf8');
+  const deploy = async () => Object.assign(s, await publish(url => ({
+    '/index.html': enhance(html, p, url, s.cf ? analytics.beacon(s.cf.token) : ''),
+    '/robots.txt': robots(url), '/sitemap.xml': sitemap(url),
+  }), s.siteId, s.domaine), { publieLe: new Date().toISOString() });
+  await deploy();
+  // La mesure d'audience se crée avec l'adresse définitive du site, connue seulement après la 1re publication.
+  if (analytics.enabled && !s.cf) {
+    s.cf = await analytics.registerSite(s.domaine || new URL(s.url).host).catch(e => (console.warn(e.message), undefined));
+    if (s.cf) await deploy();
+  }
+}
+
 async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
-  const [, action, id] = url.pathname.match(/^\/api\/(sites|suivi|publish|message|prospect|audit|domaine|html|relier|qr)\/(\d{14})$/) || [];
+  const [, action, id] = url.pathname.match(/^\/api\/(sites|suivi|publish|message|prospect|audit|domaine|html|relier|qr|trafic|seo)\/(\d{14})$/) || [];
   const post = req.method === 'POST';
 
   if (action) {
@@ -89,20 +106,23 @@ async function handle(req, res) {
       return send(res, 200, { url: `/sites/${id}/`, engine });
     }
     if (action === 'suivi' && post) {
-      Object.assign(s, cleanSuivi(await body(req)), { maj: new Date().toISOString() });
+      const upd = cleanSuivi(await body(req));
+      if (upd.statut === 'signe' && s.statut !== 'signe') upd.signeLe = new Date().toISOString();
+      Object.assign(s, upd, { maj: new Date().toISOString() });
       await save(SUIVI, suivi);
       return send(res, 200, s);
     }
     if (action === 'publish' && post) {
-      const html = await readFile(siteFile, 'utf8').catch(() => null);
-      if (!html) return send(res, 400, { error: 'créez d’abord le site' });
-      Object.assign(s, await publish(html, s.siteId));
+      if (!await readFile(siteFile).catch(() => null)) return send(res, 400, { error: 'créez d’abord le site' });
+      await publishSite(p, s);
       await save(SUIVI, suivi);
-      return send(res, 200, { url: s.url });
+      return send(res, 200, { url: s.domaine ? `https://${s.domaine}` : s.url });
     }
     if (action === 'audit' && post) {
-      if (p.website !== 'oui' || !/^https?:\/\//.test(p.websiteUrl || '')) return send(res, 400, { error: 'adresse du site inconnue' });
-      s.audit = await audit(p.websiteUrl);
+      // Le site qu'on a publié pour le client, sinon son site actuel.
+      const target = s.domaine ? `https://${s.domaine}/` : s.url || (p.website === 'oui' ? p.websiteUrl : '');
+      if (!/^https?:\/\//.test(target || '')) return send(res, 400, { error: 'adresse du site inconnue' });
+      s.audit = await audit(target);
       await save(SUIVI, suivi);
       return send(res, 200, s.audit);
     }
@@ -125,8 +145,19 @@ async function handle(req, res) {
       if (!s.siteId) return send(res, 400, { error: 'publiez d’abord le site en ligne' });
       Object.assign(s, { domaine: domain.replace(/^www\./, '') });
       const r = await linkDomain(s.siteId, domain);
+      await publishSite(p, s); // republie : adresse canonique et sitemap pointent sur le nouveau domaine
       await save(SUIVI, suivi);
       return send(res, 200, r);
+    }
+    if (action === 'trafic') {
+      if (!analytics.enabled) return send(res, 400, { error: 'ajoutez CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID dans .env' });
+      if (!s.cf) return send(res, 400, { error: 'republiez le site pour activer la mesure du trafic' });
+      return send(res, 200, await analytics.traffic(s.cf.tag));
+    }
+    if (action === 'seo') {
+      const html = await readFile(siteFile, 'utf8').catch(() => null);
+      if (!html) return send(res, 400, { error: 'créez d’abord le site' });
+      return send(res, 200, seoCheck(enhance(html, p, s.domaine ? `https://${s.domaine}/` : s.url || 'https://exemple.fr/'), p, s));
     }
     if (action === 'qr') {
       const placeId = await placeIdOf(p).catch(() => null);
@@ -155,6 +186,19 @@ async function handle(req, res) {
     });
     res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="prospects.csv"' });
     return res.end(toCsv([['Nom', 'Métier', 'Adresse', 'Téléphone', 'Note Google', 'Avis', 'Site web', 'Statut', 'Relance', 'Montant signé (€)', 'Notes', 'Site publié', 'SIRET'], ...rows]));
+  }
+  if (url.pathname === '/api/clients') {
+    const [db, suivi] = await Promise.all([load(), loadSuivi()]);
+    const out = [];
+    for (const p of db.prospects) {
+      const s = suivi[p.id];
+      if (!s || !(s.url || s.statut === 'signe')) continue;
+      const html = await readFile(file(`./sites/${p.id}/index.html`), 'utf8').catch(() => null);
+      const seo = html ? seoCheck(enhance(html, p, s.domaine ? `https://${s.domaine}/` : s.url || 'https://exemple.fr/'), p, s) : null;
+      out.push({ id: p.id, name: p.name, branch: p.branch, city: p.city, statut: s.statut, montant: s.montant, url: s.domaine ? `https://${s.domaine}` : s.url,
+        publieLe: s.publieLe, trafic: !!s.cf, audit: s.audit, seo: seo && seo.score, google: p.google });
+    }
+    return send(res, 200, { clients: out, analytics: analytics.enabled });
   }
   if (url.pathname === '/api/prospects') return send(res, 200, { ...(await load()), suivi: await loadSuivi() });
 

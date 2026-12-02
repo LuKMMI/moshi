@@ -26,6 +26,16 @@ set NKEY=
 set /p NKEY=Jeton Netlify : 
 (echo NETLIFY_TOKEN=%NKEY%)>> .env
 
+findstr /b /c:"CLOUDFLARE_API_TOKEN=" .env >nul
+if not errorlevel 1 goto demarrer
+echo.
+echo Suivi du trafic des sites (facultatif, gratuit) : voir l'onglet Clients et SEO. Entree pour passer.
+set CFID=
+set CFTOK=
+set /p CFID=Cloudflare Account ID : 
+set /p CFTOK=Cloudflare jeton API : 
+(echo CLOUDFLARE_ACCOUNT_ID=%CFID%& echo CLOUDFLARE_API_TOKEN=%CFTOK%)>> .env
+
 :demarrer
 echo.
 echo Interface sur http://localhost:3000  -  laissez cette fenetre ouverte, fermez-la pour arreter.
