@@ -78,3 +78,14 @@ test('SEO : enrichissement et audit', async () => {
   assert.ok(r.score >= 75, JSON.stringify(r.checks.filter(c => !c.ok)));
   assert.ok(sitemap('https://salon-eva.fr/').includes('<loc>https://salon-eva.fr/</loc>'));
 });
+
+test('sécurité : seules les requêtes de l’interface passent', async () => {
+  const { allowed } = await import('./server.mjs');
+  const r = (headers, method = 'POST', url = '/api/suivi/1') => allowed({ url, method, headers: { host: 'localhost:3000', ...headers } });
+  assert.ok(r({ 'content-type': 'application/json', origin: 'http://localhost:3000', 'sec-fetch-site': 'same-origin' }));
+  assert.ok(!r({ 'content-type': 'text/plain' }), 'formulaire ou fetch no-cors');
+  assert.ok(!r({ 'content-type': 'application/json', origin: 'https://evil.example', 'sec-fetch-site': 'cross-site' }));
+  assert.ok(!r({ 'sec-fetch-site': 'cross-site' }, 'GET', '/api/qr/1'), 'image ou lien piégé');
+  assert.ok(!allowed({ url: '/', method: 'GET', headers: { host: 'evil.example:3000' } }), 'DNS rebinding');
+  assert.ok(r({ 'sec-fetch-site': 'same-origin' }, 'GET', '/api/prospects'));
+});

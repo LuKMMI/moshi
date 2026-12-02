@@ -85,7 +85,19 @@ async function publishSite(p, s) {
   }
 }
 
+// Seule l'interface elle-même peut appeler l'API : bloque les autres sites ouverts dans le navigateur
+// (requêtes « cross-site ») et le DNS rebinding (nom d'hôte étranger qui pointe vers 127.0.0.1).
+export function allowed(req) {
+  const h = req.headers, local = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
+  if (!local.test(h.host || '')) return false;
+  if (!req.url.startsWith('/api/')) return true;
+  if (h['sec-fetch-site'] && !['same-origin', 'none'].includes(h['sec-fetch-site'])) return false;
+  if (h.origin && !local.test(h.origin.replace(/^http:\/\//, ''))) return false;
+  return req.method !== 'POST' || /^application\/json/.test(h['content-type'] || '');
+}
+
 async function handle(req, res) {
+  if (!allowed(req)) return send(res, 403, { error: 'requête refusée' });
   const url = new URL(req.url, 'http://x');
   const [, action, id] = url.pathname.match(/^\/api\/(sites|suivi|publish|message|prospect|audit|domaine|html|relier|qr|trafic|seo)\/(\d{14})$/) || [];
   const post = req.method === 'POST';
