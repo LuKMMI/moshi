@@ -12,7 +12,7 @@ function load() {
   return withDefaults({ tx: [] });
 }
 function withDefaults(d) {
-  d = { version: 2, startBalance: 0, ...d };
+  d = { version: 3, ...d };
   if (!Array.isArray(d.goals)) d.goals = [
     { id: 'g-precaution', icon: '🛟', name: 'Épargne de précaution', target: 0, deadline: '', initial: 0, invest: false },
     { id: 'g-invest', icon: '📈', name: 'Investissement', target: 0, deadline: '', initial: 0, invest: true },
@@ -24,6 +24,13 @@ function withDefaults(d) {
     { cat: 'Loisirs', limit: 100 },
     { cat: 'Shopping', limit: 100 }
   ];
+  if (!Array.isArray(d.accounts) || !d.accounts.length) {
+    d.accounts = [{ id: 'acc-main', name: 'Compte courant', start: d.startBalance || 0, anchor: null }];
+  }
+  if (!d.rules || typeof d.rules !== 'object') d.rules = {};
+  const first = d.accounts[0].id;
+  d.tx.forEach(t => { if (!t.account || !d.accounts.some(a => a.id === t.account)) t.account = first; });
+  delete d.startBalance;
   return d;
 }
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
@@ -69,10 +76,26 @@ function toast(msg) {
   toast.timer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+/* ---------- Comptes ---------- */
+const accById = id => data.accounts.find(a => a.id === id);
+function accBalance(a, upTo = toKey(new Date())) {
+  const txs = data.tx.filter(t => t.account === a.id && t.date <= upTo);
+  if (a.anchor && a.anchor.date <= upTo) {
+    return a.anchor.amount + sumBy(txs.filter(t => t.date > a.anchor.date), value);
+  }
+  if (a.anchor) { // solde connu plus tard : on remonte le temps
+    return a.anchor.amount - sumBy(data.tx.filter(t => t.account === a.id && t.date > upTo && t.date <= a.anchor.date), value);
+  }
+  return (a.start || 0) + sumBy(txs, value);
+}
+function setAccountBalance(a, amount, date) {
+  a.anchor = { amount: Math.round(amount * 100) / 100, date };
+}
+
 /* ---------- Rendu général ---------- */
 function renderAll() {
   const todayKey = toKey(new Date());
-  const total = data.startBalance + data.tx.filter(t => t.date <= todayKey).reduce((s, t) => s + value(t), 0);
+  const total = sumBy(data.accounts, a => accBalance(a, todayKey));
   const future = data.tx.filter(t => t.date > todayKey).reduce((s, t) => s + value(t), 0);
   const tb = $('#totalBalance');
   tb.textContent = money(total);
@@ -83,6 +106,7 @@ function renderAll() {
   renderList();
   renderStats();
   renderBudgets();
+  renderAccounts();
   renderDatalists();
 }
 
@@ -154,7 +178,8 @@ function compact(n) {
 function txItem(t, showDate = false) {
   const li = document.createElement('li');
   li.className = 'tx ' + t.type;
-  const sub = [t.type === 'saving' ? (t.withdraw ? 'Retrait de ' : 'Vers ') + goalLabel(t.goal) : t.company, t.category, showDate ? fromKey(t.date).toLocaleDateString('fr-FR') : null, t.note]
+  const sub = [t.type === 'saving' ? (t.withdraw ? 'Retrait de ' : 'Vers ') + goalLabel(t.goal) : t.company, t.category,
+    data.accounts.length > 1 ? accById(t.account)?.name : null, showDate ? fromKey(t.date).toLocaleDateString('fr-FR') : null, t.imported ? null : t.note]
     .filter(Boolean).map(esc).join(' · ');
   li.innerHTML = `
     <span class="ico">${t.type === 'saving' ? '🏦' : t.type === 'deposit' ? '+' : '−'}</span>
@@ -189,10 +214,19 @@ function renderList() {
     months.map(m => `<option value="${m}">${fmtMonth(fromKey(m + '-01'))}</option>`).join('');
   sel.value = months.includes(prev) ? prev : 'all';
 
+  const fa = $('#filterAccount');
+  fa.hidden = data.accounts.length < 2;
+  const prevAcc = fa.value || 'all';
+  fa.innerHTML = '<option value="all">Tous les comptes</option>' +
+    data.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  fa.value = data.accounts.some(a => a.id === prevAcc) ? prevAcc : 'all';
+
   const q = $('#search').value.trim().toLowerCase();
   const type = $('#filterType').value;
   const month = sel.value;
+  const acc = fa.value;
   const list = data.tx.filter(t =>
+    (acc === 'all' || t.account === acc) &&
     (type === 'all' || t.type === type) &&
     (month === 'all' || t.date.startsWith(month)) &&
     (!q || [t.name, t.company, t.category, t.note].some(v => (v || '').toLowerCase().includes(q)))
@@ -206,11 +240,13 @@ function renderList() {
   const box = $('#fullList');
   box.innerHTML = '';
   if (!list.length) { box.innerHTML = '<p class="empty">Rien à afficher.</p>'; return; }
+  const dayNets = {};
+  list.forEach(t => { dayNets[t.date] = (dayNets[t.date] || 0) + value(t); });
   let group = null, ul = null;
-  list.forEach(t => {
+  list.slice(0, listLimit).forEach(t => {
     if (t.date !== group) {
       group = t.date;
-      const dayNet = list.filter(x => x.date === group).reduce((s, x) => s + value(x), 0);
+      const dayNet = dayNets[group];
       const h = document.createElement('div');
       h.className = 'group-title';
       h.innerHTML = `<span>${fmtDay(group)}</span><span>${(dayNet >= 0 ? '+' : '') + money(dayNet)}</span>`;
@@ -221,7 +257,15 @@ function renderList() {
     }
     ul.appendChild(txItem(t));
   });
+  if (list.length > listLimit) {
+    const more = document.createElement('button');
+    more.className = 'btn ghost more-btn';
+    more.textContent = `Afficher plus (${list.length - listLimit} restantes)`;
+    more.addEventListener('click', () => { listLimit += 300; renderList(); });
+    box.appendChild(more);
+  }
 }
+let listLimit = 300;
 
 /* ---------- Bilan ---------- */
 function bars(el, entries) {
@@ -339,6 +383,8 @@ function openAdd(dateKey = selectedDay, preset = null) {
   $('#addDate').value = dateKey;
   $('#repeat').value = '1';
   $('#repeatCountWrap').hidden = true;
+  fillAccountSelect($('#addAccount'), $('#addAccount').value);
+  $('#addAccountWrap').hidden = data.accounts.length < 2;
   updateAddTotal();
   addDialog.showModal();
   setTimeout(() => $('#rows .r-name')?.focus(), 50);
@@ -382,7 +428,8 @@ $('#addForm').addEventListener('submit', e => {
         company: isSave ? '' : r.querySelector('.r-company').value.trim(),
         category: isSave ? '' : r.querySelector('.r-category').value.trim(),
         amount: Math.round(amount * 100) / 100,
-        date: toKey(d), note: '', created: now + idx + i / 1000, series
+        date: toKey(d), note: '', created: now + idx + i / 1000, series,
+        account: $('#addAccount').value || data.accounts[0].id
       };
       if (isSave) { t.goal = goal; if (dir === 'out') t.withdraw = true; }
       data.tx.push(t);
@@ -415,6 +462,8 @@ function openEdit(id) {
   $('#eDate').value = t.date;
   $('#eCategory').value = t.category || '';
   $('#eNote').value = t.note || '';
+  fillAccountSelect($('#eAccount'), t.account);
+  $('#eAccountWrap').hidden = data.accounts.length < 2;
   editDialog.showModal();
 }
 $('#editForm').addEventListener('submit', e => {
@@ -425,8 +474,10 @@ $('#editForm').addEventListener('submit', e => {
   if (type === 'saving' && !$('#eGoal').value) { e.preventDefault(); toast("Crée d'abord un objectif d'épargne"); return; }
   delete t.goal; delete t.withdraw;
   if (type === 'saving') { t.goal = $('#eGoal').value; if ($('#eDir').value === 'out') t.withdraw = true; }
+  const oldCat = t.category || '', oldCompany = t.company || '';
   Object.assign(t, {
     type,
+    account: $('#eAccount').value || t.account,
     name: $('#eName').value.trim(),
     company: $('#eCompany').value.trim(),
     amount: Math.round(Math.abs(parseFloat($('#eAmount').value)) * 100) / 100,
@@ -434,7 +485,18 @@ $('#editForm').addEventListener('submit', e => {
     category: $('#eCategory').value.trim(),
     note: $('#eNote').value.trim()
   });
-  save(); renderAll(); toast('Modifié');
+  // Opération importée : on retient la correction et on l'applique aux opérations du même commerçant
+  let others = 0;
+  if (t.mkey && type !== 'saving' && (t.category !== oldCat || t.company !== oldCompany)) {
+    data.rules[t.mkey] = { category: t.category, company: t.company };
+    data.tx.forEach(x => {
+      if (x !== t && x.mkey === t.mkey && x.type !== 'saving') {
+        if (t.category !== oldCat && (x.category || '') === oldCat) { x.category = t.category; others++; }
+        if (t.company !== oldCompany && (x.company || '') === oldCompany) x.company = t.company;
+      }
+    });
+  }
+  save(); renderAll(); toast(others ? `Modifié (+ ${others} opération(s) du même commerçant)` : 'Modifié');
 });
 function syncEditType() {
   const isSave = editDialog.querySelector('input[name="etype"]:checked')?.value === 'saving';
@@ -644,7 +706,7 @@ $('#budPrev').addEventListener('click', () => { budMonth = new Date(budMonth.get
 $('#budNext').addEventListener('click', () => { budMonth = new Date(budMonth.getFullYear(), budMonth.getMonth() + 1, 1); renderBudgets(); });
 $('#statsPrev').addEventListener('click', () => { statsMonth = new Date(statsMonth.getFullYear(), statsMonth.getMonth() - 1, 1); renderStats(); });
 $('#statsNext').addEventListener('click', () => { statsMonth = new Date(statsMonth.getFullYear(), statsMonth.getMonth() + 1, 1); renderStats(); });
-['#search', '#filterType', '#filterMonth'].forEach(s => $(s).addEventListener('input', renderList));
+['#search', '#filterType', '#filterMonth', '#filterAccount'].forEach(s => $(s).addEventListener('input', () => { listLimit = 300; renderList(); }));
 
 // Balayage gauche/droite sur le calendrier (téléphone)
 let touchX = null;
@@ -691,27 +753,207 @@ $('#importFile').addEventListener('change', async e => {
       const added = d.tx.filter(t => !ids.has(t.id));
       data.tx.push(...added);
       (d.goals || []).forEach(g => { if (!goalById(g.id)) data.goals.push(g); });
+      (d.accounts || []).forEach(a => { if (!accById(a.id)) data.accounts.push(a); });
+      Object.assign(data.rules, d.rules || {}, data.rules);
+      added.forEach(t => { if (!accById(t.account)) t.account = data.accounts[0].id; });
       (d.budgets || []).forEach(b => { if (!data.budgets.some(x => x.cat.toLowerCase() === b.cat.toLowerCase())) data.budgets.push(b); });
       toast(`${added.length} opération(s) importée(s)`);
     } else {
       data = withDefaults(d);
       toast(`${data.tx.length} opération(s) chargée(s)`);
     }
-    save(); renderAll(); $('#startBalance').value = data.startBalance;
+    save(); renderAll();
   } catch (err) {
     alert("Ce fichier n'est pas une sauvegarde Moshi valide.");
   }
-});
-$('#startBalance').value = data.startBalance;
-$('#saveStart').addEventListener('click', () => {
-  data.startBalance = Math.round((parseFloat($('#startBalance').value) || 0) * 100) / 100;
-  save(); renderAll(); toast('Solde de départ enregistré');
 });
 $('#wipe').addEventListener('click', () => {
   if (!confirm('Effacer TOUTES les opérations ? Pense à exporter une sauvegarde avant.')) return;
   if (!confirm('Vraiment sûr ? Cette action est définitive.')) return;
   data = withDefaults({ tx: [] });
-  save(); renderAll(); $('#startBalance').value = 0; toast('Tout a été effacé');
+  save(); renderAll(); toast('Tout a été effacé');
+});
+
+/* ---------- Comptes : affichage et édition ---------- */
+function fillAccountSelect(sel, value) {
+  sel.innerHTML = data.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  sel.value = accById(value) ? value : data.accounts[0].id;
+}
+function renderAccounts() {
+  const box = $('#accounts');
+  box.innerHTML = '';
+  data.accounts.forEach(a => {
+    const bal = accBalance(a);
+    const n = data.tx.filter(t => t.account === a.id).length;
+    const last = data.tx.filter(t => t.account === a.id && t.imported).reduce((m, t) => (t.date > m ? t.date : m), '');
+    const div = document.createElement('div');
+    div.className = 'account';
+    div.innerHTML = `<span class="ico">🏦</span>
+      <div class="an"><b>${esc(a.name)}</b><small>${n} opération(s)` +
+      (last ? ` · importé jusqu'au ${fromKey(last).toLocaleDateString('fr-FR')}` : '') +
+      (a.anchor ? '' : ' · solde non vérifié') + `</small></div>
+      <span class="ab" style="color:${bal < 0 ? 'var(--out)' : 'var(--text)'}">${money(bal)}</span>`;
+    div.addEventListener('click', () => openAccount(a.id));
+    box.appendChild(div);
+  });
+}
+const accountDialog = $('#accountDialog');
+let editingAccount = null;
+function openAccount(id = null) {
+  const a = id ? accById(id) : null;
+  editingAccount = id;
+  $('#accountTitle').textContent = a ? 'Modifier le compte' : 'Nouveau compte';
+  $('#aName').value = a?.name || '';
+  $('#aBalance').value = a ? Math.round(accBalance(a) * 100) / 100 : '';
+  $('#deleteAccount').hidden = !a || data.accounts.length < 2;
+  accountDialog.showModal();
+}
+$('#addAccount').addEventListener('click', () => openAccount());
+$('#accountForm').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'save') return;
+  let a = accById(editingAccount);
+  if (!a) { a = { id: 'acc-' + uid(), name: '', start: 0, anchor: null }; data.accounts.push(a); }
+  a.name = $('#aName').value.trim();
+  const v = $('#aBalance').value;
+  if (v !== '' && Math.abs(parseFloat(v) - accBalance(a)) >= 0.005) setAccountBalance(a, parseFloat(v), toKey(new Date()));
+  save(); renderAll(); toast('Compte enregistré');
+});
+$('#deleteAccount').addEventListener('click', () => {
+  const a = accById(editingAccount);
+  const n = data.tx.filter(t => t.account === a.id).length;
+  if (!confirm(`Supprimer le compte « ${a.name} »` + (n ? ` et ses ${n} opération(s)` : '') + ' ?')) return;
+  data.tx = data.tx.filter(t => t.account !== a.id);
+  data.accounts = data.accounts.filter(x => x.id !== a.id);
+  save(); accountDialog.close(); renderAll(); toast('Compte supprimé');
+});
+
+/* ---------- Import de relevés bancaires ---------- */
+const importDialog = $('#importDialog');
+let pending = null; // { file, parsed }
+
+$('#bankFile').addEventListener('change', async e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  for (const file of files) {
+    const parsed = Bank.parse(Bank.decode(await file.arrayBuffer()), file.name);
+    if (!parsed.ops.length) {
+      alert(`Aucune opération trouvée dans « ${file.name} ».\nVérifie que c'est bien un relevé au format CSV, OFX ou QIF.`);
+      continue;
+    }
+    await new Promise(resolve => { pending = { file, parsed, resolve }; openImport(); });
+  }
+});
+
+function guessAccount(parsed) {
+  if (parsed.accountNo) {
+    const byNo = data.accounts.find(a => a.number && a.number === parsed.accountNo);
+    if (byNo) return byNo.id;
+    // Premier import : on utilise le compte principal s'il ne contient pas déjà un autre relevé
+    const main = data.accounts[0];
+    if (!main.number && !data.tx.some(t => t.account === main.id && t.imported)) return main.id;
+    return 'new';
+  }
+  return data.accounts[0].id;
+}
+
+function openImport() {
+  const { file, parsed } = pending;
+  const sel = $('#impAccount');
+  sel.innerHTML = data.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('') +
+    '<option value="new">＋ Nouveau compte…</option>';
+  sel.value = guessAccount(parsed);
+  const typeName = /CCP|CHECK|COURANT/i.test(parsed.accountType) ? 'Compte courant'
+    : /LIVRET|SAVING/i.test(parsed.accountType) ? 'Livret' : 'Compte';
+  $('#impNewName').value = parsed.accountNo ? `${typeName} ${parsed.accountNo.slice(-4)}` : typeName;
+  const first = parsed.ops[0].date, last = parsed.ops[parsed.ops.length - 1].date;
+  $('#impInfo').textContent = `${file.name} · ${parsed.format} · ${parsed.ops.length} opération(s) du ` +
+    `${fromKey(first).toLocaleDateString('fr-FR')} au ${fromKey(last).toLocaleDateString('fr-FR')}` +
+    (parsed.accountNo ? ` · compte n° …${parsed.accountNo.slice(-4)}` : '');
+  const b = parsed.balance;
+  $('#impBalWrap').hidden = !b;
+  $('#impManualWrap').hidden = !!b;
+  $('#impManual').value = '';
+  if (b) {
+    $('#impSetBal').checked = true;
+    $('#impBalText').textContent = `Mettre le solde du compte à ${money(b.amount)}` +
+      (b.date ? ` (au ${fromKey(b.date).toLocaleDateString('fr-FR')})` : '') + ', comme indiqué dans le relevé';
+  }
+  refreshImportPreview();
+  importDialog.showModal();
+}
+
+function buildImport(accountId) {
+  const existing = new Set(data.tx.filter(t => t.account === accountId && t.fp).map(t => t.fp));
+  const seen = {};
+  const now = Date.now();
+  const fresh = [];
+  let dup = 0;
+  pending.parsed.ops.forEach((op, i) => {
+    const base = Bank.fingerprint(op, 0);
+    const n = seen[base] = (seen[base] ?? -1) + 1;
+    const fp = op.fitid ? base : Bank.fingerprint(op, n);
+    if (existing.has(fp)) { dup++; return; }
+    const d = Bank.describe(op.label, op.amount);
+    const rule = data.rules[d.mkey];
+    fresh.push({
+      id: uid(), type: op.amount < 0 ? 'expense' : 'deposit',
+      name: d.kind, company: rule?.company || d.merchant, category: rule?.category ?? d.category,
+      amount: Math.round(Math.abs(op.amount) * 100) / 100, date: op.date,
+      note: op.label, created: now + i, account: accountId, fp, mkey: d.mkey, imported: true
+    });
+  });
+  return { fresh, dup };
+}
+
+function refreshImportPreview() {
+  const accId = $('#impAccount').value;
+  $('#impNewWrap').hidden = accId !== 'new';
+  const { fresh, dup } = buildImport(accId);
+  const out = sumBy(fresh.filter(t => t.type === 'expense'), t => t.amount);
+  const inn = sumBy(fresh.filter(t => t.type === 'deposit'), t => t.amount);
+  $('#impCount').textContent = fresh.length
+    ? `${fresh.length} nouvelle(s) opération(s) · dépenses ${money(out)} · dépôts ${money(inn)}` + (dup ? ` · ${dup} déjà présente(s), ignorée(s)` : '')
+    : `Toutes les opérations (${dup}) sont déjà dans ce compte.`;
+  const ul = $('#impPreview');
+  ul.innerHTML = '';
+  [...fresh].reverse().slice(0, 50).forEach(t => {
+    ul.appendChild(txItem(t, true).cloneNode(true)); // aperçu seulement : pas de clic
+  });
+  if (fresh.length > 50) ul.insertAdjacentHTML('beforeend', `<li class="empty">… et ${fresh.length - 50} autre(s)</li>`);
+  $('#impGo').textContent = fresh.length ? `Importer ${fresh.length} opération(s)` : 'Mettre à jour le solde';
+}
+$('#impAccount').addEventListener('change', refreshImportPreview);
+
+$('#importForm').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'save' || !pending) return;
+  let accId = $('#impAccount').value;
+  const parsed = pending.parsed;
+  if (accId === 'new') {
+    const a = { id: 'acc-' + uid(), name: $('#impNewName').value.trim() || 'Compte', start: 0, anchor: null };
+    data.accounts.push(a);
+    accId = a.id;
+  }
+  const acc = accById(accId);
+  if (parsed.accountNo && !acc.number) acc.number = parsed.accountNo;
+  const { fresh } = buildImport(accId);
+  data.tx.push(...fresh);
+  const lastDate = parsed.ops[parsed.ops.length - 1].date;
+  if (parsed.balance && $('#impSetBal').checked) {
+    setAccountBalance(acc, parsed.balance.amount, parsed.balance.date || lastDate);
+  } else if ($('#impManual').value !== '') {
+    setAccountBalance(acc, parseFloat($('#impManual').value), toKey(new Date()));
+  }
+  save();
+  if (fresh.length) {
+    const d = fromKey(lastDate);
+    viewMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+    selectedDay = lastDate;
+  }
+  renderAll();
+  toast(`${fresh.length} opération(s) importée(s) dans « ${acc.name} »`);
+});
+importDialog.addEventListener('close', () => {
+  if (pending) { const r = pending.resolve; pending = null; r(); }
 });
 
 /* ---------- Installation (PWA) ---------- */

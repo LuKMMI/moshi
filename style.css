@@ -210,3 +210,18 @@ dialog input, dialog select { background: var(--bg); border: 1px solid var(--lin
   .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; padding: 6px 2px; }
   .tab i { margin: 0; font-size: 1.1rem; }
 }
+
+/* ---------- Comptes & import ---------- */
+.accounts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.account { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 12px; padding: 12px; cursor: pointer; }
+.account:hover { background: var(--panel2); }
+.account .an { flex: 1; min-width: 0; }
+.account .an b { display: block; }
+.account .an small { color: var(--muted); font-size: .78rem; }
+.account .ab { font-weight: 700; white-space: nowrap; }
+.import-card { background: var(--panel); border-radius: var(--radius); padding: 12px 14px; }
+.import-card p { margin: 0 0 8px; }
+.imp-count { font-weight: 600; margin: 6px 0; }
+.imp-preview { max-height: 38vh; overflow-y: auto; }
+.imp-preview .tx { cursor: default; padding: 8px 10px; }
+.more-btn { display: block; margin: 12px auto; }

@@ -10,6 +10,8 @@ Application (PWA) pour téléphone et ordinateur pour suivre ses dépenses et d�
 - **Épargne & projets** (onglet 🎯 Budgets) : objectifs (épargne de précaution, investissement, voyage…) avec montant visé, date limite et calcul de ce qu'il faut mettre de côté chaque mois ; boutons Verser / Retirer.
 - **Ce que je peux épargner / investir** : dépôts du mois − dépenses − déjà épargné − budgets pas encore dépensés, avec le repère « 20 % des revenus ».
 - **Budgets mensuels par catégorie** (restau, loisirs, courses…) avec barre de progression et alerte en cas de dépassement.
+- **Plusieurs comptes** (compte courant, livret…) avec le solde de chacun.
+- **Import de relevés bancaires** (CSV, OFX, QIF — ex. export de l'espace client La Banque Postale) : solde repris du relevé, doublons ignorés en cas de réimport, entreprise et catégorie devinées depuis le libellé, corrections retenues et appliquées aux opérations du même commerçant. Le fichier est lu localement, rien n'est envoyé.
 - **Liste** avec recherche, filtres par type et par mois.
 - **Bilan** : dépenses par entreprise, par catégorie, et tableau des 12 derniers mois.
 - Modification / suppression d'une opération (ou de toute une série répétée).

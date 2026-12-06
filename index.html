@@ -28,7 +28,7 @@
     <button class="tab" data-view="list"><i>📋</i><span>Liste</span></button>
     <button class="tab" data-view="budgets"><i>🎯</i><span>Budgets</span></button>
     <button class="tab" data-view="stats"><i>📊</i><span>Bilan</span></button>
-    <button class="tab" data-view="settings"><i>⚙️</i><span>Données</span></button>
+    <button class="tab" data-view="settings"><i>🏦</i><span>Comptes</span></button>
   </nav>
 
   <main>
@@ -75,6 +75,7 @@
           <option value="saving">Épargne</option>
         </select>
         <select id="filterMonth"></select>
+        <select id="filterAccount" hidden></select>
       </div>
       <p id="listSummary" class="muted"></p>
       <div id="fullList"></div>
@@ -129,6 +130,23 @@
 
     <!-- DONNÉES -->
     <section id="view-settings" class="view">
+      <div class="section-head">
+        <h3>🏦 Mes comptes</h3>
+        <button id="addAccount" class="btn ghost small">＋ Compte</button>
+      </div>
+      <div id="accounts" class="accounts"></div>
+
+      <h3>📥 Importer un relevé bancaire</h3>
+      <div class="import-card">
+        <p class="muted">Télécharge l'historique de tes opérations depuis ton espace en ligne (sur <b>labanquepostale.fr</b> : ouvre ton compte puis l'option de téléchargement / export des opérations), au format <b>CSV</b>, <b>OFX</b> ou <b>QIF</b>, puis choisis le fichier ici.</p>
+        <p class="muted small-text">✔ Les opérations déjà importées sont ignorées : tu peux réimporter chaque mois sans doublons.<br>
+          ✔ Entreprise et catégorie sont devinées depuis le libellé ; tes corrections sont retenues pour les prochaines fois.<br>
+          🔒 Le fichier est lu sur ton appareil, rien n'est envoyé sur Internet.</p>
+        <label class="btn file-btn">📄 Choisir un relevé (.csv, .ofx, .qif)
+          <input id="bankFile" type="file" accept=".csv,.ofx,.qfx,.qif,.txt,text/csv" multiple hidden>
+        </label>
+      </div>
+
       <h3>Sauvegarde & synchronisation</h3>
       <p class="muted">Tes données sont enregistrées uniquement sur cet appareil. Pour passer du téléphone à l'ordinateur (ou l'inverse), exporte une sauvegarde sur l'un puis importe-la sur l'autre.</p>
       <div class="btn-row">
@@ -137,12 +155,6 @@
         <label class="btn ghost file-btn">⬆️ Importer une sauvegarde
           <input id="importFile" type="file" accept=".json,application/json" hidden>
         </label>
-      </div>
-      <h3>Solde de départ</h3>
-      <p class="muted">Le montant présent sur ton compte avant la première opération enregistrée.</p>
-      <div class="inline-form">
-        <input id="startBalance" type="number" step="0.01" inputmode="decimal">
-        <button id="saveStart" class="btn">Enregistrer</button>
       </div>
       <h3>Installer l'application</h3>
       <p class="muted"><b>iPhone :</b> ouvre la page dans Safari → bouton Partager → « Sur l'écran d'accueil ».<br>
@@ -170,6 +182,9 @@
             <option value="weekly">Chaque semaine</option>
             <option value="monthly">Chaque mois</option>
           </select>
+        </label>
+        <label id="addAccountWrap" hidden>Compte
+          <select id="addAccount"></select>
         </label>
         <label id="repeatCountWrap" hidden>Nombre de fois
           <input id="repeatCount" type="number" min="2" max="120" value="12">
@@ -202,6 +217,7 @@
       <label class="e-std">Entreprise <input id="eCompany" list="companies"></label>
       <label>Montant (€) <input id="eAmount" type="number" step="0.01" min="0" inputmode="decimal" required></label>
       <label>Date <input id="eDate" type="date" required></label>
+      <label id="eAccountWrap">Compte <select id="eAccount"></select></label>
       <label class="e-std">Catégorie <input id="eCategory" list="categories"></label>
       <label>Note <input id="eNote"></label>
       <div class="dialog-actions">
@@ -249,6 +265,42 @@
     </form>
   </dialog>
 
+  <dialog id="accountDialog">
+    <form id="accountForm" method="dialog">
+      <h2 id="accountTitle">Compte</h2>
+      <label>Nom du compte <input id="aName" required placeholder="Compte courant, Livret A…"></label>
+      <label>Solde actuel (aujourd'hui) en € <input id="aBalance" type="number" step="0.01" inputmode="decimal" placeholder="Facultatif"></label>
+      <p class="muted small-text">Indique le montant affiché par ta banque aujourd'hui : l'appli calculera le solde à partir de là.</p>
+      <div class="dialog-actions">
+        <button type="button" id="deleteAccount" class="btn danger">Supprimer</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Annuler</button>
+        <button type="submit" class="btn" value="save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="importDialog">
+    <form id="importForm" method="dialog">
+      <h2>Importer un relevé</h2>
+      <p id="impInfo" class="muted"></p>
+      <label>Dans quel compte ?
+        <select id="impAccount"></select>
+      </label>
+      <label id="impNewWrap">Nom du nouveau compte <input id="impNewName"></label>
+      <label class="check" id="impBalWrap"><input id="impSetBal" type="checkbox" checked> <span id="impBalText"></span></label>
+      <label id="impManualWrap">Solde actuel de ce compte, si tu le connais (€)
+        <input id="impManual" type="number" step="0.01" inputmode="decimal" placeholder="Facultatif">
+      </label>
+      <p id="impCount" class="imp-count"></p>
+      <ul id="impPreview" class="tx-list imp-preview"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Annuler</button>
+        <button type="submit" class="btn" value="save" id="impGo">Importer</button>
+      </div>
+    </form>
+  </dialog>
+
   <datalist id="companies"></datalist>
   <datalist id="categories"></datalist>
 
@@ -269,6 +321,7 @@
   </template>
 
   <div id="toast" class="toast"></div>
+  <script src="bank.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
