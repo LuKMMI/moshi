@@ -7,9 +7,24 @@ let data = load();
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (d && Array.isArray(d.tx)) return { startBalance: 0, ...d };
+    if (d && Array.isArray(d.tx)) return withDefaults(d);
   } catch (e) { /* données corrompues : on repart de zéro */ }
-  return { version: 1, startBalance: 0, tx: [] };
+  return withDefaults({ tx: [] });
+}
+function withDefaults(d) {
+  d = { version: 2, startBalance: 0, ...d };
+  if (!Array.isArray(d.goals)) d.goals = [
+    { id: 'g-precaution', icon: '🛟', name: 'Épargne de précaution', target: 0, deadline: '', initial: 0, invest: false },
+    { id: 'g-invest', icon: '📈', name: 'Investissement', target: 0, deadline: '', initial: 0, invest: true },
+    { id: 'g-voyage', icon: '✈️', name: 'Voyage', target: 0, deadline: '', initial: 0, invest: false }
+  ];
+  if (!Array.isArray(d.budgets)) d.budgets = [
+    { cat: 'Alimentation', limit: 300 },
+    { cat: 'Restaurant', limit: 100 },
+    { cat: 'Loisirs', limit: 100 },
+    { cat: 'Shopping', limit: 100 }
+  ];
+  return d;
 }
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -21,10 +36,14 @@ const fromKey = k => { const [y, m, d] = k.split('-').map(Number); return new Da
 const monthKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
 const eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 const money = n => eur.format(n);
-const signed = t => (t.type === 'deposit' ? '+' : '−') + money(t.amount);
+const signed = t => (value(t) >= 0 ? '+' : '−') + money(t.amount);
 const fmtMonth = d => d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
 const fmtDay = k => fromKey(k).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const value = t => (t.type === 'deposit' ? t.amount : -t.amount);
+const value = t => (t.type === 'deposit' || (t.type === 'saving' && t.withdraw) ? t.amount : -t.amount);
+const saveValue = t => (t.type !== 'saving' ? 0 : t.withdraw ? -t.amount : t.amount); // + = mis de côté
+const goalById = id => data.goals.find(g => g.id === id);
+const goalLabel = id => { const g = goalById(id); return g ? `${g.icon || '🏦'} ${g.name}` : '(objectif supprimé)'; };
+const sumBy = (list, f) => list.reduce((s, t) => s + f(t), 0);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function addMonths(date, n, day) {
@@ -38,6 +57,7 @@ const $ = s => document.querySelector(s);
 const today = new Date();
 let viewMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 let statsMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+let budMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 let selectedDay = toKey(today);
 let editingId = null;
 
@@ -62,6 +82,7 @@ function renderAll() {
   renderDay();
   renderList();
   renderStats();
+  renderBudgets();
   renderDatalists();
 }
 
@@ -78,7 +99,9 @@ function renderCalendar() {
   const outSum = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
   $('#monthIn').textContent = money(inSum);
   $('#monthOut').textContent = money(outSum);
-  const net = inSum - outSum;
+  const saved = sumBy(monthTx, saveValue);
+  $('#monthSave').textContent = money(saved);
+  const net = inSum - outSum - saved;
   $('#monthNet').textContent = money(net);
   $('#monthNet').style.color = net < 0 ? 'var(--out)' : 'var(--in)';
 
@@ -99,6 +122,7 @@ function renderCalendar() {
     const list = byDay[key] || [];
     const out = list.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
     const inn = list.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
+    const sav = sumBy(list, saveValue);
 
     const cell = document.createElement('div');
     cell.className = 'day' +
@@ -109,7 +133,8 @@ function renderCalendar() {
       `<span class="num">${d.getDate()}</span>` +
       (out ? `<span class="amt out">−${compact(out)}</span>` : '') +
       (inn ? `<span class="amt in">+${compact(inn)}</span>` : '') +
-      (list.length > 0 ? `<span class="dots">${list.slice(0, 6).map(t => `<i class="dot ${t.type === 'deposit' ? 'in' : ''}"></i>`).join('')}</span>` : '');
+      (sav ? `<span class="amt save">🏦${compact(Math.abs(sav))}</span>` : '') +
+      (list.length > 0 ? `<span class="dots">${list.slice(0, 6).map(t => `<i class="dot ${t.type === 'deposit' ? 'in' : t.type === 'saving' ? 'save' : ''}"></i>`).join('')}</span>` : '');
     cell.addEventListener('click', () => {
       if (selectedDay === key && list.length === 0) { openAdd(key); return; }
       selectedDay = key;
@@ -129,10 +154,10 @@ function compact(n) {
 function txItem(t, showDate = false) {
   const li = document.createElement('li');
   li.className = 'tx ' + t.type;
-  const sub = [t.company, t.category, showDate ? fromKey(t.date).toLocaleDateString('fr-FR') : null, t.note]
+  const sub = [t.type === 'saving' ? (t.withdraw ? 'Retrait de ' : 'Vers ') + goalLabel(t.goal) : t.company, t.category, showDate ? fromKey(t.date).toLocaleDateString('fr-FR') : null, t.note]
     .filter(Boolean).map(esc).join(' · ');
   li.innerHTML = `
-    <span class="ico">${t.type === 'deposit' ? '+' : '−'}</span>
+    <span class="ico">${t.type === 'saving' ? '🏦' : t.type === 'deposit' ? '+' : '−'}</span>
     <div class="info"><div class="name">${esc(t.name)}</div><div class="sub">${sub || '&nbsp;'}</div></div>
     <span class="price">${signed(t)}</span>`;
   li.addEventListener('click', () => openEdit(t.id));
@@ -175,7 +200,8 @@ function renderList() {
 
   const out = list.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
   const inn = list.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
-  $('#listSummary').textContent = `${list.length} opération(s) · dépenses ${money(out)} · dépôts ${money(inn)}`;
+  const sav = sumBy(list, saveValue);
+  $('#listSummary').textContent = `${list.length} opération(s) · dépenses ${money(out)} · dépôts ${money(inn)}` + (sav ? ` · épargne ${money(sav)}` : '');
 
   const box = $('#fullList');
   box.innerHTML = '';
@@ -223,13 +249,13 @@ function renderStats() {
   bars($('#byCategory'), groupSum(exp, 'category'));
 
   const tbl = $('#byMonth');
-  let html = '<span class="h">Mois</span><span class="h r">Dépôts</span><span class="h r">Dépenses</span><span class="h r">Solde</span>';
+  let html = '<span class="h">Mois</span><span class="h r">Dépôts</span><span class="h r">Dépenses</span><span class="h r">Reste</span>';
   for (let i = 0; i < 12; i++) {
     const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
     const l = txOfMonth(d);
     const inn = l.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
     const out = l.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-    const net = inn - out;
+    const net = inn - out - sumBy(l, saveValue);
     html += `<span class="cap">${d.toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' })}</span>
       <span class="r" style="color:var(--in)">${money(inn)}</span>
       <span class="r" style="color:var(--out)">${money(out)}</span>
@@ -240,7 +266,7 @@ function renderStats() {
 
 function renderDatalists() {
   const uniq = k => [...new Set(data.tx.map(t => (t[k] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const defaultsCat = ['Alimentation', 'Logement', 'Transport', 'Loisirs', 'Santé', 'Abonnements', 'Shopping', 'Salaire', 'Restaurant'];
+  const defaultsCat = ['Alimentation', 'Restaurant', 'Loisirs', 'Voyage', 'Shopping', 'Logement', 'Transport', 'Santé', 'Abonnements', 'Cadeaux', 'Salaire'];
   $('#companies').innerHTML = uniq('company').map(v => `<option value="${esc(v)}">`).join('');
   $('#categories').innerHTML = [...new Set([...uniq('category'), ...defaultsCat])].map(v => `<option value="${esc(v)}">`).join('');
 }
@@ -248,17 +274,34 @@ function renderDatalists() {
 /* ---------- Ajout (plusieurs lignes) ---------- */
 const addDialog = $('#addDialog');
 
-function newRow(type = 'expense') {
-  const node = $('#rowTpl').content.firstElementChild.cloneNode(true);
+function goalOptions() {
+  return data.goals.map(g =>
+    `<option value="${g.id}|in">Verser vers ${esc(goalLabel(g.id))}</option>` +
+    `<option value="${g.id}|out">Retirer de ${esc(goalLabel(g.id))}</option>`).join('');
+}
+function setRowType(node, type) {
   node.dataset.type = type;
+  node.querySelectorAll('.seg').forEach(x => x.classList.toggle('active', x.dataset.type === type));
+  const isSave = type === 'saving';
+  node.querySelector('.r-goal').hidden = !isSave;
+  node.querySelector('.r-company').hidden = isSave;
+  node.querySelector('.r-category').hidden = isSave;
+  node.querySelector('.r-name').placeholder = isSave ? 'Nom (facultatif)' : 'Nom (ex : Courses)';
+}
+function newRow(type = 'expense', goalValue) {
+  const node = $('#rowTpl').content.firstElementChild.cloneNode(true);
+  const sel = node.querySelector('.r-goal');
+  sel.innerHTML = goalOptions();
+  if (goalValue) sel.value = goalValue;
+  setRowType(node, type);
   node.querySelectorAll('.seg').forEach(b => {
-    b.classList.toggle('active', b.dataset.type === type);
     b.addEventListener('click', () => {
-      node.dataset.type = b.dataset.type;
-      node.querySelectorAll('.seg').forEach(x => x.classList.toggle('active', x === b));
+      if (b.dataset.type === 'saving' && !data.goals.length) { toast("Crée d'abord un objectif dans l'onglet Budgets"); return; }
+      setRowType(node, b.dataset.type);
       updateAddTotal();
     });
   });
+  sel.addEventListener('change', updateAddTotal);
   node.querySelector('.remove').addEventListener('click', () => {
     if ($('#rows').children.length > 1) node.remove(); else node.querySelectorAll('input').forEach(i => (i.value = ''));
     updateAddTotal();
@@ -276,20 +319,23 @@ function newRow(type = 'expense') {
 }
 
 function updateAddTotal() {
-  let out = 0, inn = 0;
+  let out = 0, inn = 0, sav = 0;
   $('#rows').querySelectorAll('.row').forEach(r => {
     const a = parseFloat(r.querySelector('.r-amount').value) || 0;
-    if (r.dataset.type === 'deposit') inn += a; else out += a;
+    if (r.dataset.type === 'deposit') inn += a;
+    else if (r.dataset.type === 'saving') sav += r.querySelector('.r-goal').value.endsWith('|out') ? -a : a;
+    else out += a;
   });
   const reps = $('#repeat').value === '1' ? 1 : (parseInt($('#repeatCount').value, 10) || 1);
-  $('#addTotal').textContent = (out || inn)
-    ? `Total : dépenses ${money(out)} · dépôts ${money(inn)}` + (reps > 1 ? ` (× ${reps} fois)` : '')
+  $('#addTotal').textContent = (out || inn || sav)
+    ? `Total : dépenses ${money(out)} · dépôts ${money(inn)}` + (sav ? ` · épargne ${money(sav)}` : '') + (reps > 1 ? ` (× ${reps} fois)` : '')
     : '';
 }
 
-function openAdd(dateKey = selectedDay) {
+function openAdd(dateKey = selectedDay, preset = null) {
   $('#rows').innerHTML = '';
-  newRow();
+  const row = preset ? newRow('saving', preset.goal) : newRow();
+  if (preset?.amount) row.querySelector('.r-amount').value = preset.amount;
   $('#addDate').value = dateKey;
   $('#repeat').value = '1';
   $('#repeatCountWrap').hidden = true;
@@ -323,18 +369,23 @@ $('#addForm').addEventListener('submit', e => {
   let count = 0;
   const now = Date.now();
   $('#rows').querySelectorAll('.row').forEach((r, idx) => {
-    const name = r.querySelector('.r-name').value.trim();
+    const isSave = r.dataset.type === 'saving';
+    const [goal, dir] = isSave ? r.querySelector('.r-goal').value.split('|') : [];
+    const name = r.querySelector('.r-name').value.trim() ||
+      (isSave ? (dir === 'out' ? 'Retrait – ' : 'Épargne – ') + (goalById(goal)?.name || '') : '');
     const amount = Math.abs(parseFloat(r.querySelector('.r-amount').value));
-    if (!name || !amount) return;
+    if (!name || !amount || (isSave && !goal)) return;
     const series = reps > 1 ? uid() : undefined;
     dates.forEach((d, i) => {
-      data.tx.push({
+      const t = {
         id: uid(), type: r.dataset.type, name,
-        company: r.querySelector('.r-company').value.trim(),
-        category: r.querySelector('.r-category').value.trim(),
+        company: isSave ? '' : r.querySelector('.r-company').value.trim(),
+        category: isSave ? '' : r.querySelector('.r-category').value.trim(),
         amount: Math.round(amount * 100) / 100,
         date: toKey(d), note: '', created: now + idx + i / 1000, series
-      });
+      };
+      if (isSave) { t.goal = goal; if (dir === 'out') t.withdraw = true; }
+      data.tx.push(t);
       count++;
     });
   });
@@ -353,6 +404,11 @@ function openEdit(id) {
   if (!t) return;
   editingId = id;
   editDialog.querySelector(`input[name="etype"][value="${t.type}"]`).checked = true;
+  $('#eGoal').innerHTML = data.goals.map(g => `<option value="${g.id}">${esc(goalLabel(g.id))}</option>`).join('');
+  if (t.goal && !goalById(t.goal)) $('#eGoal').insertAdjacentHTML('beforeend', `<option value="${t.goal}">(objectif supprimé)</option>`);
+  $('#eGoal').value = t.goal || data.goals[0]?.id || '';
+  $('#eDir').value = t.withdraw ? 'out' : 'in';
+  syncEditType();
   $('#eName').value = t.name;
   $('#eCompany').value = t.company || '';
   $('#eAmount').value = t.amount;
@@ -365,8 +421,12 @@ $('#editForm').addEventListener('submit', e => {
   if (e.submitter?.value !== 'save') return;
   const t = data.tx.find(x => x.id === editingId);
   if (!t) return;
+  const type = editDialog.querySelector('input[name="etype"]:checked').value;
+  if (type === 'saving' && !$('#eGoal').value) { e.preventDefault(); toast("Crée d'abord un objectif d'épargne"); return; }
+  delete t.goal; delete t.withdraw;
+  if (type === 'saving') { t.goal = $('#eGoal').value; if ($('#eDir').value === 'out') t.withdraw = true; }
   Object.assign(t, {
-    type: editDialog.querySelector('input[name="etype"]:checked').value,
+    type,
     name: $('#eName').value.trim(),
     company: $('#eCompany').value.trim(),
     amount: Math.round(Math.abs(parseFloat($('#eAmount').value)) * 100) / 100,
@@ -376,6 +436,13 @@ $('#editForm').addEventListener('submit', e => {
   });
   save(); renderAll(); toast('Modifié');
 });
+function syncEditType() {
+  const isSave = editDialog.querySelector('input[name="etype"]:checked')?.value === 'saving';
+  editDialog.querySelectorAll('.e-goal').forEach(el => (el.hidden = !isSave));
+  editDialog.querySelectorAll('.e-std').forEach(el => (el.hidden = isSave));
+}
+editDialog.querySelectorAll('input[name="etype"]').forEach(r => r.addEventListener('change', syncEditType));
+
 $('#deleteTx').addEventListener('click', () => {
   const t = data.tx.find(x => x.id === editingId);
   if (!t) return;
@@ -392,6 +459,175 @@ $('#deleteTx').addEventListener('click', () => {
 
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
+/* ---------- Budgets & épargne ---------- */
+function goalSaved(g) {
+  return (g.initial || 0) + sumBy(data.tx.filter(t => t.type === 'saving' && t.goal === g.id), saveValue);
+}
+function monthsUntil(key) {
+  const d = fromKey(key);
+  return Math.max(1, (d.getFullYear() - today.getFullYear()) * 12 + d.getMonth() - today.getMonth() + (d.getDate() >= today.getDate() ? 1 : 0));
+}
+function catSpent(list, cat) {
+  const c = cat.trim().toLowerCase();
+  return sumBy(list.filter(t => t.type === 'expense' && (t.category || '').trim().toLowerCase() === c), t => t.amount);
+}
+
+let lastCan = 0;
+function renderBudgets() {
+  $('#budTitle').textContent = fmtMonth(budMonth);
+  const list = txOfMonth(budMonth);
+  const inn = sumBy(list.filter(t => t.type === 'deposit'), t => t.amount);
+  const out = sumBy(list.filter(t => t.type === 'expense'), t => t.amount);
+  const saved = sumBy(list, saveValue);
+  const isPast = monthKey(budMonth) < monthKey(today);
+  const remainingBudgets = isPast ? 0 : sumBy(data.budgets, b => Math.max(0, b.limit - catSpent(list, b.cat)));
+  const can = inn - out - saved - remainingBudgets;
+  lastCan = can;
+
+  const el = $('#canInvest');
+  el.textContent = money(can);
+  el.style.color = can < 0 ? 'var(--out)' : 'var(--in)';
+  const line = (l, v) => `<span>${l}</span><span class="v">${v}</span>`;
+  $('#investDetail').innerHTML =
+    line('Dépôts du mois', '+' + money(inn)) +
+    line('Dépenses du mois', '−' + money(out)) +
+    line('Déjà mis de côté ce mois', (saved >= 0 ? '−' : '+') + money(Math.abs(saved))) +
+    (isPast ? '' : line('Budgets pas encore dépensés', '−' + money(remainingBudgets)));
+  const goal20 = inn * 0.2;
+  $('#ruleHint').textContent = inn
+    ? `Repère : mettre de côté 20 % de ses revenus, soit ${money(goal20)} ce mois-ci. Tu en es à ${money(saved)} (${Math.round(saved / inn * 100)} %).`
+    : 'Ajoute tes dépôts (salaire…) pour voir ce que tu peux mettre de côté.';
+  $('#ruleHint').insertAdjacentHTML('beforeend', can < 0 && inn ? '<br>⚠️ Tes dépenses + budgets prévus dépassent tes rentrées ce mois-ci.' : '');
+  $('#investBtn').hidden = isPast || !data.goals.length;
+
+  // Objectifs
+  const box = $('#goals');
+  box.innerHTML = '';
+  let total = 0;
+  if (!data.goals.length) box.innerHTML = '<p class="empty">Aucun objectif. Crée-en un avec « ＋ Objectif ».</p>';
+  data.goals.forEach(g => {
+    const s = goalSaved(g);
+    total += s;
+    const thisMonth = sumBy(list.filter(t => t.goal === g.id), saveValue);
+    const pct = g.target ? Math.min(100, Math.max(0, s / g.target * 100)) : 0;
+    let hint = '';
+    if (g.target) {
+      const rest = g.target - s;
+      if (rest <= 0) hint = '🎉 Objectif atteint !';
+      else if (g.deadline) {
+        const m = monthsUntil(g.deadline);
+        hint = `Encore ${money(rest)} · ${money(rest / m)}/mois pendant ${m} mois`;
+      } else hint = `Encore ${money(rest)} pour atteindre l'objectif`;
+    }
+    if (thisMonth) hint += (hint ? ' · ' : '') + `ce mois-ci : ${thisMonth > 0 ? '+' : ''}${money(thisMonth)}`;
+    const div = document.createElement('div');
+    div.className = 'goal';
+    div.innerHTML = `
+      <div class="goal-top"><span class="gi">${esc(g.icon || '🏦')}</span><span class="gn">${esc(g.name)}</span>
+        ${g.invest ? '<span class="tag">INVEST.</span>' : ''}<span class="muted">✎</span></div>
+      <div class="amount">${money(s)}${g.target ? ` <small>/ ${money(g.target)}</small>` : ''}</div>
+      ${g.target ? `<div class="progress"><div style="width:${pct}%"></div></div>` : ''}
+      ${hint ? `<div class="hint">${hint}</div>` : ''}
+      <div class="actions">
+        <button class="btn small" data-act="in">＋ Verser</button>
+        <button class="btn ghost small" data-act="out">− Retirer</button>
+      </div>`;
+    div.querySelector('.goal-top').addEventListener('click', () => openGoal(g.id));
+    div.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () =>
+      openAdd(toKey(today), { goal: `${g.id}|${b.dataset.act}` })));
+    box.appendChild(div);
+  });
+  $('#goalsTotal').textContent = money(total);
+
+  // Budgets
+  const bb = $('#budgets');
+  bb.innerHTML = '';
+  if (!data.budgets.length) bb.innerHTML = '<p class="empty">Aucun budget. Ajoutes-en un avec « ＋ Budget ».</p>';
+  [...data.budgets].sort((a, b) => a.cat.localeCompare(b.cat, 'fr')).forEach(b => {
+    const spent = catSpent(list, b.cat);
+    const ratio = b.limit ? spent / b.limit : 0;
+    const div = document.createElement('div');
+    div.className = 'budget' + (ratio > 1 ? ' over' : ratio >= 0.8 ? ' warn' : '');
+    div.innerHTML = `
+      <div class="budget-top"><b>${esc(b.cat)}</b><span>${money(spent)} / ${money(b.limit)}</span></div>
+      <div class="progress"><div style="width:${Math.min(100, ratio * 100)}%"></div></div>
+      <div class="left">${ratio > 1 ? `Dépassé de ${money(spent - b.limit)}` : `Reste ${money(b.limit - spent)}`}</div>`;
+    div.addEventListener('click', () => openBudget(b.cat));
+    bb.appendChild(div);
+  });
+  const budgeted = new Set(data.budgets.map(b => b.cat.trim().toLowerCase()));
+  const other = sumBy(list.filter(t => t.type === 'expense' && !budgeted.has((t.category || '').trim().toLowerCase())), t => t.amount);
+  if (other) bb.insertAdjacentHTML('beforeend', `<p class="muted small-text">Autres dépenses (sans budget) ce mois-ci : ${money(other)}</p>`);
+}
+
+$('#investBtn').addEventListener('click', () => {
+  const can = lastCan;
+  const g = data.goals.find(x => x.invest) || data.goals[0];
+  openAdd(toKey(today), { goal: `${g.id}|in`, amount: can > 0 ? Math.floor(can * 100) / 100 : '' });
+});
+
+const goalDialog = $('#goalDialog');
+let editingGoal = null;
+function openGoal(id = null) {
+  const g = id ? goalById(id) : null;
+  editingGoal = id;
+  $('#goalTitle').textContent = g ? "Modifier l'objectif" : "Nouvel objectif d'épargne";
+  $('#gIcon').value = g?.icon || '';
+  $('#gName').value = g?.name || '';
+  $('#gTarget').value = g?.target || '';
+  $('#gDeadline').value = g?.deadline || '';
+  $('#gInitial').value = g?.initial || '';
+  $('#gInvest').checked = !!g?.invest;
+  $('#deleteGoal').hidden = !g;
+  goalDialog.showModal();
+}
+$('#addGoal').addEventListener('click', () => openGoal());
+$('#goalForm').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'save') return;
+  const vals = {
+    icon: $('#gIcon').value.trim() || '🏦',
+    name: $('#gName').value.trim(),
+    target: Math.max(0, parseFloat($('#gTarget').value) || 0),
+    deadline: $('#gDeadline').value,
+    initial: Math.max(0, parseFloat($('#gInitial').value) || 0),
+    invest: $('#gInvest').checked
+  };
+  if (editingGoal) Object.assign(goalById(editingGoal), vals);
+  else data.goals.push({ id: 'g-' + uid(), ...vals });
+  save(); renderAll(); toast('Objectif enregistré');
+});
+$('#deleteGoal').addEventListener('click', () => {
+  const g = goalById(editingGoal);
+  const n = data.tx.filter(t => t.goal === g.id).length;
+  if (!confirm(`Supprimer l'objectif « ${g.name} » ?` + (n ? `\nSes ${n} versement(s) resteront dans l'historique.` : ''))) return;
+  data.goals = data.goals.filter(x => x.id !== g.id);
+  save(); goalDialog.close(); renderAll(); toast('Objectif supprimé');
+});
+
+const budgetDialog = $('#budgetDialog');
+let editingBudget = null;
+function openBudget(cat = null) {
+  const b = cat ? data.budgets.find(x => x.cat === cat) : null;
+  editingBudget = cat;
+  $('#bCat').value = b?.cat || '';
+  $('#bLimit').value = b?.limit || '';
+  $('#deleteBudget').hidden = !b;
+  budgetDialog.showModal();
+}
+$('#addBudget').addEventListener('click', () => openBudget());
+$('#budgetForm').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'save') return;
+  const cat = $('#bCat').value.trim();
+  const limit = Math.max(0, parseFloat($('#bLimit').value) || 0);
+  data.budgets = data.budgets.filter(x => x.cat !== editingBudget && x.cat.toLowerCase() !== cat.toLowerCase());
+  data.budgets.push({ cat, limit });
+  save(); renderAll(); toast('Budget enregistré');
+});
+$('#deleteBudget').addEventListener('click', () => {
+  data.budgets = data.budgets.filter(x => x.cat !== editingBudget);
+  save(); budgetDialog.close(); renderAll(); toast('Budget supprimé');
+});
+
 /* ---------- Navigation ---------- */
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
@@ -404,6 +640,8 @@ $('#todayBtn').addEventListener('click', () => {
   viewMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   selectedDay = toKey(today); renderCalendar(); renderDay();
 });
+$('#budPrev').addEventListener('click', () => { budMonth = new Date(budMonth.getFullYear(), budMonth.getMonth() - 1, 1); renderBudgets(); });
+$('#budNext').addEventListener('click', () => { budMonth = new Date(budMonth.getFullYear(), budMonth.getMonth() + 1, 1); renderBudgets(); });
 $('#statsPrev').addEventListener('click', () => { statsMonth = new Date(statsMonth.getFullYear(), statsMonth.getMonth() - 1, 1); renderStats(); });
 $('#statsNext').addEventListener('click', () => { statsMonth = new Date(statsMonth.getFullYear(), statsMonth.getMonth() + 1, 1); renderStats(); });
 ['#search', '#filterType', '#filterMonth'].forEach(s => $(s).addEventListener('input', renderList));
@@ -433,8 +671,9 @@ $('#exportCsv').addEventListener('click', () => {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = [['Date', 'Type', 'Nom', 'Entreprise', 'Catégorie', 'Montant', 'Note']];
   [...data.tx].sort((a, b) => a.date.localeCompare(b.date)).forEach(t => rows.push([
-    fromKey(t.date).toLocaleDateString('fr-FR'), t.type === 'deposit' ? 'Dépôt' : 'Dépense',
-    t.name, t.company, t.category, String(value(t)).replace('.', ','), t.note
+    fromKey(t.date).toLocaleDateString('fr-FR'),
+    t.type === 'deposit' ? 'Dépôt' : t.type === 'saving' ? (t.withdraw ? 'Retrait épargne' : 'Épargne') : 'Dépense',
+    t.name, t.type === 'saving' ? goalLabel(t.goal) : t.company, t.category, String(value(t)).replace('.', ','), t.note
   ]));
   download(`moshi-${toKey(new Date())}.csv`, '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n'), 'text/csv');
 });
@@ -451,9 +690,11 @@ $('#importFile').addEventListener('change', async e => {
       const ids = new Set(data.tx.map(t => t.id));
       const added = d.tx.filter(t => !ids.has(t.id));
       data.tx.push(...added);
+      (d.goals || []).forEach(g => { if (!goalById(g.id)) data.goals.push(g); });
+      (d.budgets || []).forEach(b => { if (!data.budgets.some(x => x.cat.toLowerCase() === b.cat.toLowerCase())) data.budgets.push(b); });
       toast(`${added.length} opération(s) importée(s)`);
     } else {
-      data = { version: 1, startBalance: 0, ...d };
+      data = withDefaults(d);
       toast(`${data.tx.length} opération(s) chargée(s)`);
     }
     save(); renderAll(); $('#startBalance').value = data.startBalance;
@@ -469,7 +710,7 @@ $('#saveStart').addEventListener('click', () => {
 $('#wipe').addEventListener('click', () => {
   if (!confirm('Effacer TOUTES les opérations ? Pense à exporter une sauvegarde avant.')) return;
   if (!confirm('Vraiment sûr ? Cette action est définitive.')) return;
-  data = { version: 1, startBalance: 0, tx: [] };
+  data = withDefaults({ tx: [] });
   save(); renderAll(); $('#startBalance').value = 0; toast('Tout a été effacé');
 });
 
