@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Moshi">
+  <title>Moshi – Mes dépenses</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Moshi</h1>
+    <div class="balance">
+      <span class="label">Solde aujourd'hui</span>
+      <span id="totalBalance" class="amount">0,00 €</span>
+      <span id="futureBalance" class="future"></span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="calendar">📅 Calendrier</button>
+    <button class="tab" data-view="list">📋 Liste</button>
+    <button class="tab" data-view="stats">📊 Bilan</button>
+    <button class="tab" data-view="settings">⚙️ Données</button>
+  </nav>
+
+  <main>
+    <!-- CALENDRIER -->
+    <section id="view-calendar" class="view active">
+      <div class="month-nav">
+        <button id="prevMonth" class="icon-btn" aria-label="Mois précédent">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextMonth" class="icon-btn" aria-label="Mois suivant">›</button>
+      </div>
+      <button id="todayBtn" class="link-btn">Aujourd'hui</button>
+
+      <div class="summary">
+        <div class="card in"><span>Dépôts</span><strong id="monthIn">0,00 €</strong></div>
+        <div class="card out"><span>Dépenses</span><strong id="monthOut">0,00 €</strong></div>
+        <div class="card net"><span>Solde du mois</span><strong id="monthNet">0,00 €</strong></div>
+      </div>
+
+      <div class="calendar">
+        <div class="weekdays">
+          <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+        </div>
+        <div id="calendarGrid" class="grid"></div>
+      </div>
+
+      <div class="day-panel">
+        <div class="day-head">
+          <h3 id="dayTitle"></h3>
+          <span id="dayTotal" class="day-total"></span>
+        </div>
+        <ul id="dayList" class="tx-list"></ul>
+      </div>
+    </section>
+
+    <!-- LISTE -->
+    <section id="view-list" class="view">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Rechercher (nom, entreprise, note)…">
+        <select id="filterType">
+          <option value="all">Tout</option>
+          <option value="expense">Dépenses</option>
+          <option value="deposit">Dépôts</option>
+        </select>
+        <select id="filterMonth"></select>
+      </div>
+      <p id="listSummary" class="muted"></p>
+      <div id="fullList"></div>
+    </section>
+
+    <!-- BILAN -->
+    <section id="view-stats" class="view">
+      <div class="month-nav">
+        <button id="statsPrev" class="icon-btn" aria-label="Mois précédent">‹</button>
+        <h2 id="statsTitle"></h2>
+        <button id="statsNext" class="icon-btn" aria-label="Mois suivant">›</button>
+      </div>
+      <h3>Dépenses par entreprise</h3>
+      <div id="byCompany" class="bars"></div>
+      <h3>Dépenses par catégorie</h3>
+      <div id="byCategory" class="bars"></div>
+      <h3>12 derniers mois</h3>
+      <div id="byMonth" class="months-table"></div>
+    </section>
+
+    <!-- DONNÉES -->
+    <section id="view-settings" class="view">
+      <h3>Sauvegarde & synchronisation</h3>
+      <p class="muted">Tes données sont enregistrées uniquement sur cet appareil. Pour passer du téléphone à l'ordinateur (ou l'inverse), exporte une sauvegarde sur l'un puis importe-la sur l'autre.</p>
+      <div class="btn-row">
+        <button id="exportJson" class="btn">⬇️ Exporter la sauvegarde (.json)</button>
+        <button id="exportCsv" class="btn ghost">⬇️ Exporter pour Excel (.csv)</button>
+        <label class="btn ghost file-btn">⬆️ Importer une sauvegarde
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </label>
+      </div>
+      <h3>Solde de départ</h3>
+      <p class="muted">Le montant présent sur ton compte avant la première opération enregistrée.</p>
+      <div class="inline-form">
+        <input id="startBalance" type="number" step="0.01" inputmode="decimal">
+        <button id="saveStart" class="btn">Enregistrer</button>
+      </div>
+      <h3>Installer l'application</h3>
+      <p class="muted"><b>iPhone :</b> ouvre la page dans Safari → bouton Partager → « Sur l'écran d'accueil ».<br>
+        <b>Android :</b> menu ⋮ de Chrome → « Installer l'application ».<br>
+        <b>Ordinateur :</b> icône d'installation à droite de la barre d'adresse (Chrome / Edge).</p>
+      <button id="installBtn" class="btn" hidden>📲 Installer maintenant</button>
+      <h3>Zone de danger</h3>
+      <button id="wipe" class="btn danger">Tout effacer</button>
+    </section>
+  </main>
+
+  <button id="fab" class="fab" aria-label="Ajouter">＋</button>
+
+  <!-- MODALE AJOUT (plusieurs lignes) -->
+  <dialog id="addDialog">
+    <form id="addForm" method="dialog">
+      <h2>Ajouter des opérations</h2>
+      <div class="common">
+        <label>Date
+          <input id="addDate" type="date" required>
+        </label>
+        <label>Répéter
+          <select id="repeat">
+            <option value="1">Une seule fois</option>
+            <option value="weekly">Chaque semaine</option>
+            <option value="monthly">Chaque mois</option>
+          </select>
+        </label>
+        <label id="repeatCountWrap" hidden>Nombre de fois
+          <input id="repeatCount" type="number" min="2" max="120" value="12">
+        </label>
+      </div>
+      <div id="rows"></div>
+      <button type="button" id="addRow" class="btn ghost small">＋ Ajouter une ligne</button>
+      <p id="addTotal" class="muted"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Annuler</button>
+        <button type="submit" class="btn" value="save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODALE MODIFICATION -->
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog">
+      <h2>Modifier</h2>
+      <div class="type-toggle">
+        <label><input type="radio" name="etype" value="expense"> Dépense</label>
+        <label><input type="radio" name="etype" value="deposit"> Dépôt</label>
+      </div>
+      <label>Nom <input id="eName" required></label>
+      <label>Entreprise <input id="eCompany" list="companies"></label>
+      <label>Montant (€) <input id="eAmount" type="number" step="0.01" min="0" inputmode="decimal" required></label>
+      <label>Date <input id="eDate" type="date" required></label>
+      <label>Catégorie <input id="eCategory" list="categories"></label>
+      <label>Note <input id="eNote"></label>
+      <div class="dialog-actions">
+        <button type="button" id="deleteTx" class="btn danger">Supprimer</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Annuler</button>
+        <button type="submit" class="btn" value="save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="companies"></datalist>
+  <datalist id="categories"></datalist>
+
+  <template id="rowTpl">
+    <div class="row">
+      <div class="type-toggle mini">
+        <button type="button" class="seg active" data-type="expense">− Dépense</button>
+        <button type="button" class="seg" data-type="deposit">+ Dépôt</button>
+      </div>
+      <input class="r-name" placeholder="Nom (ex : Courses)">
+      <input class="r-company" placeholder="Entreprise (ex : Carrefour)" list="companies">
+      <input class="r-amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Prix €">
+      <input class="r-category" placeholder="Catégorie" list="categories">
+      <button type="button" class="icon-btn remove" aria-label="Retirer la ligne">✕</button>
+    </div>
+  </template>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
