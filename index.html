@@ -138,12 +138,12 @@
 
       <h3>📥 Importer un relevé bancaire</h3>
       <div class="import-card">
-        <p class="muted">Télécharge l'historique de tes opérations depuis ton espace en ligne (sur <b>labanquepostale.fr</b> : ouvre ton compte puis l'option de téléchargement / export des opérations), au format <b>CSV</b>, <b>OFX</b> ou <b>QIF</b>, puis choisis le fichier ici.</p>
+        <p class="muted">Le plus simple : tes <b>relevés de compte en PDF</b> (sur l'appli ou le site de la Banque Postale, rubrique e-relevés / relevés de compte). Tu peux en choisir plusieurs d'un coup (ex. les 12 derniers mois). Les fichiers <b>CSV</b>, <b>OFX</b> ou <b>QIF</b> marchent aussi.</p>
         <p class="muted small-text">✔ Les opérations déjà importées sont ignorées : tu peux réimporter chaque mois sans doublons.<br>
           ✔ Entreprise et catégorie sont devinées depuis le libellé ; tes corrections sont retenues pour les prochaines fois.<br>
           🔒 Le fichier est lu sur ton appareil, rien n'est envoyé sur Internet.</p>
-        <label class="btn file-btn">📄 Choisir un relevé (.csv, .ofx, .qif)
-          <input id="bankFile" type="file" accept=".csv,.ofx,.qfx,.qif,.txt,text/csv" multiple hidden>
+        <label class="btn file-btn">📄 Choisir un ou plusieurs relevés (PDF, CSV, OFX, QIF)
+          <input id="bankFile" type="file" accept=".pdf,.csv,.ofx,.qfx,.qif,.txt,application/pdf,text/csv" multiple hidden>
         </label>
       </div>
 

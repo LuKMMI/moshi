@@ -11,7 +11,7 @@ Application (PWA) pour téléphone et ordinateur pour suivre ses dépenses et d�
 - **Ce que je peux épargner / investir** : dépôts du mois − dépenses − déjà épargné − budgets pas encore dépensés, avec le repère « 20 % des revenus ».
 - **Budgets mensuels par catégorie** (restau, loisirs, courses…) avec barre de progression et alerte en cas de dépassement.
 - **Plusieurs comptes** (compte courant, livret…) avec le solde de chacun.
-- **Import de relevés bancaires** (CSV, OFX, QIF — ex. export de l'espace client La Banque Postale) : solde repris du relevé, doublons ignorés en cas de réimport, entreprise et catégorie devinées depuis le libellé, corrections retenues et appliquées aux opérations du même commerçant. Le fichier est lu localement, rien n'est envoyé.
+- **Import de relevés bancaires** : relevés de compte **PDF** (plusieurs comptes par relevé, colonnes Débit/Crédit, soldes), CSV, OFX ou QIF : solde repris du relevé, doublons ignorés en cas de réimport, entreprise et catégorie devinées depuis le libellé, corrections retenues et appliquées aux opérations du même commerçant. Le fichier est lu localement, rien n'est envoyé.
 - **Liste** avec recherche, filtres par type et par mois.
 - **Bilan** : dépenses par entreprise, par catégorie, et tableau des 12 derniers mois.
 - Modification / suppression d'une opération (ou de toute une série répétée).
@@ -27,3 +27,5 @@ Pour l'avoir sur téléphone, héberger le dossier (ex. GitHub Pages : Settings 
 - **iPhone** : Safari → Partager → « Sur l'écran d'accueil »
 - **Android** : Chrome → ⋮ → « Installer l'application »
 - **Ordinateur** : icône d'installation dans la barre d'adresse (Chrome / Edge)
+
+Lecture des PDF : [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0), inclus dans `vendor/pdfjs/`.

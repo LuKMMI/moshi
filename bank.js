@@ -246,6 +246,169 @@ const Bank = (() => {
     return `${op.date}|${Math.round(op.amount * 100)}|${lbl}|${n}`;
   }
 
-  return { decode, parse, describe, fingerprint, parseAmount, parseDate };
+  /* ---------- PDF (relevés de compte) ---------- */
+  let pdfjsPromise = null;
+  function loadPdfJs() {
+    if (!pdfjsPromise) {
+      pdfjsPromise = import('./vendor/pdfjs/pdf.min.mjs').then(m => {
+        m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
+        return m;
+      });
+    }
+    return pdfjsPromise;
+  }
+
+  // Regroupe les morceaux de texte d'une page en lignes (même hauteur), triées de gauche à droite
+  function toLines(items, page) {
+    const pts = items.filter(it => it.str && it.str.trim()).map(it => ({
+      s: it.str, x: it.transform[4], x2: it.transform[4] + (it.width || 0), y: it.transform[5]
+    })).sort((a, b) => b.y - a.y || a.x - b.x);
+    const lines = [];
+    pts.forEach(pt => {
+      const l = lines.find(l => Math.abs(l.y - pt.y) <= 2.5);
+      if (l) l.items.push(pt); else lines.push({ y: pt.y, page, items: [pt] });
+    });
+    lines.forEach(l => {
+      l.items.sort((a, b) => a.x - b.x);
+      let txt = '';
+      l.items.forEach((it, i) => {
+        if (i && it.x - l.items[i - 1].x2 > 1.5 && !txt.endsWith(' ')) txt += ' ';
+        txt += it.s;
+      });
+      l.text = txt.replace(/\s+/g, ' ').trim();
+      l.norm = noAccent(l.text).toLowerCase();
+    });
+    return lines.sort((a, b) => b.y - a.y);
+  }
+
+  const MONTHS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+  const AMOUNT_END = /(?<![\d/.,])([+-]?\s?\d{1,3}(?:[   .]\d{3})*,\d{2})\s*(?:€|¤|eur|euros)?\s*$/i;
+  const AMOUNT_ONLY = /^([+-]?\s?\d{1,3}(?:[   .]?\d{3})*,\d{2})$/;
+
+  // Montant d'une ligne : d'après la position dans les colonnes Débit / Crédit si on les connaît
+  function lineAmount(l, cols) {
+    if (cols) {
+      const bound = Math.min(cols.debit, cols.credit) - 70;
+      const its = l.items.filter(it => (it.x + it.x2) / 2 > bound);
+      const txt = its.map(i => i.s).join(' ').replace(/€|¤|\beuros?\b/gi, '').replace(/\s+/g, ' ').trim();
+      const m = txt.match(AMOUNT_ONLY);
+      if (!m) return null;
+      const last = [...its].reverse().find(i => /\d/.test(i.s));
+      const x = (last.x + last.x2) / 2;
+      const label = l.items.filter(it => (it.x + it.x2) / 2 <= bound).map(i => i.s).join(' ').replace(/\s+/g, ' ').trim();
+      return { raw: m[1].replace(/\s/g, ''), side: Math.abs(x - cols.debit) <= Math.abs(x - cols.credit) ? -1 : 1, label };
+    }
+    const m = l.text.match(AMOUNT_END);
+    return m ? { raw: m[1].replace(/\s/g, ''), side: 0, label: l.text.replace(AMOUNT_END, '').trim() } : null;
+  }
+  const OP_START = /^(\d{1,2})[/.](\d{1,2})(?:[/.](\d{2,4}))?\b\s*/;
+  const SECTION = /(compte courant postal|\bccp\b|compte de depot|compte cheques?|compte courant|livret a\b|livret jeune|livret d'epargne populaire|\blep\b|\bldds\b|livret developpement durable[a-z ]*|\bpel\b|\bcel\b|plan d'epargne logement|compte epargne logement|livret)[^0-9]{0,40}?n\s*[°o]?\s*[:.]?\s*([0-9][0-9a-z ]{5,}[0-9a-z])/i;
+  const SKIP_CONT = /total|solde|page|report|a reporter|suite|soit en francs|debit|credit|^date|operations|montant|situation|releve|vos comptes|banque postale|iban|bic|www\.|tel|service client|ccp\b|livret/;
+
+  async function parsePDF(buffer) {
+    const pdfjs = await loadPdfJs();
+    let doc;
+    try {
+      doc = await pdfjs.getDocument({ data: new Uint8Array(buffer), isEvalSupported: false }).promise;
+    } catch (e) {
+      if (e && e.name === 'PasswordException') throw new Error('Ce PDF est protégé par un mot de passe.');
+      throw new Error("Impossible d'ouvrir ce PDF.");
+    }
+    let lines = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      lines = lines.concat(toLines((await page.getTextContent()).items, i));
+    }
+    if (!lines.some(l => /\d/.test(l.text))) {
+      throw new Error("Ce PDF ne contient pas de texte lisible (c'est probablement une image scannée).");
+    }
+
+    // Date de fin du relevé : la plus récente date complète trouvée dans le document
+    let end = null;
+    const allText = lines.map(l => l.norm).join('\n');
+    for (const m of allText.matchAll(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/g)) {
+      const k = `${m[3]}-${p2(m[2])}-${p2(m[1])}`;
+      if (+m[2] <= 12 && (!end || k > end)) end = k;
+    }
+    for (const m of allText.matchAll(/\b(\d{1,2})(?:er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(\d{4})\b/g)) {
+      const k = `${m[3]}-${p2(MONTHS.indexOf(m[2]) + 1)}-${p2(m[1])}`;
+      if (!end || k > end) end = k;
+    }
+    const now = new Date();
+    if (!end) end = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
+    const endY = +end.slice(0, 4), endM = +end.slice(5, 7);
+
+    const sections = [];
+    let cur = null;
+    const getSection = (no, name) => {
+      let sct = sections.find(x => x.accountNo === no);
+      if (!sct) { sct = { format: 'PDF', ops: [], balance: null, accountNo: no, accountType: name, accountName: name }; sections.push(sct); }
+      return sct;
+    };
+    let cols = null, lastOp = null, contCount = 0;
+
+    lines.forEach(l => {
+      const sec = l.text.match(SECTION);
+      if (sec && !OP_START.test(l.text)) {
+        const kind = noAccent(sec[1]).toLowerCase();
+        const name = /ccp|courant|cheque|depot/.test(kind) ? 'Compte courant' : titleCase(sec[1].trim());
+        cur = getSection(sec[2].replace(/\s+/g, '').toUpperCase(), name);
+        lastOp = null;
+        return;
+      }
+      if (/debit/.test(l.norm) && /credit/.test(l.norm)) {
+        const mid = it => (it.x + it.x2) / 2;
+        const d = l.items.find(it => /debit/i.test(noAccent(it.s))), c = l.items.find(it => /credit/i.test(noAccent(it.s)));
+        if (d && c) cols = { debit: mid(d), credit: mid(c) };
+        lastOp = null;
+        return;
+      }
+      const target = () => cur || getSection('', 'Compte');
+      const am = lineAmount(l, cols);
+
+      if (/nouveau solde|solde crediteur|solde debiteur|solde au\b|solde final/.test(l.norm) && !/ancien solde/.test(l.norm) && am) {
+        const v = Math.abs(parseAmount(am.raw));
+        const s = /debiteur/.test(l.norm) ? -1 : /crediteur/.test(l.norm) ? 1 : (am.side || 1);
+        const dm = l.norm.match(/(\d{1,2})[/.](\d{1,2})[/.](\d{4})/);
+        target().balance = { amount: s * v, date: dm ? `${dm[3]}-${p2(dm[2])}-${p2(dm[1])}` : end };
+        lastOp = null;
+        return;
+      }
+
+      const dm = l.text.match(OP_START);
+      if (dm && am && +dm[2] >= 1 && +dm[2] <= 12) {
+        let y = dm[3] ? +dm[3] : (+dm[2] > endM ? endY - 1 : endY);
+        if (y < 100) y += 2000;
+        const date = `${y}-${p2(dm[2])}-${p2(dm[1])}`;
+        let label = am.label.replace(OP_START, '');
+        label = label.replace(/^\d{1,2}[/.]\d{1,2}(?:[/.]\d{2,4})?\s+/, '').trim(); // date de valeur
+        const raw = am.raw;
+        const amount = Math.abs(parseAmount(raw));
+        if (!amount || /^(ancien solde|total|report)/i.test(noAccent(label))) return;
+        let sign = raw.startsWith('-') ? -1 : raw.startsWith('+') ? 1 : am.side;
+        if (!sign) {
+          const u = noAccent(label).toUpperCase();
+          sign = /^(VIR|VIREMENT)\b.*\b(DE|RECU)\b|^REMISE|REMBOURSEMENT|^AVOIR|SALAIRE|INTERETS|^VERSEMENT/.test(u) ? 1 : -1;
+        }
+        lastOp = { date, amount: sign * amount, label: label.replace(/\s+/g, ' ') };
+        lastOp.page = l.page;
+        target().ops.push(lastOp);
+        contCount = 0;
+        return;
+      }
+
+      // Ligne de suite du libellé (ex. nom de l'émetteur d'un virement)
+      if (lastOp && !am && !dm && lastOp.page === l.page && contCount < 1 && l.text.length < 70 && !SKIP_CONT.test(l.norm)) {
+        lastOp.label += ' ' + l.text;
+        contCount++;
+      } else if (!dm) lastOp = null;
+    });
+
+    return sections
+      .filter(x => x.ops.length || x.balance)
+      .map(x => { x.ops.forEach(o => delete o.page); x.ops.sort((a, b) => a.date.localeCompare(b.date)); return x; });
+  }
+
+  return { decode, parse, parsePDF, describe, fingerprint, parseAmount, parseDate };
 })();
 if (typeof module !== 'undefined') module.exports = Bank;

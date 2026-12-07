@@ -835,12 +835,26 @@ $('#bankFile').addEventListener('change', async e => {
   const files = [...e.target.files];
   e.target.value = '';
   for (const file of files) {
-    const parsed = Bank.parse(Bank.decode(await file.arrayBuffer()), file.name);
-    if (!parsed.ops.length) {
-      alert(`Aucune opération trouvée dans « ${file.name} ».\nVérifie que c'est bien un relevé au format CSV, OFX ou QIF.`);
+    const buf = await file.arrayBuffer();
+    const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    let results;
+    try {
+      if (isPdf) {
+        toast('Lecture du PDF…');
+        results = await Bank.parsePDF(buf);
+      } else results = [Bank.parse(Bank.decode(buf), file.name)];
+    } catch (err) {
+      alert(`« ${file.name} » : ${err.message || err}`);
       continue;
     }
-    await new Promise(resolve => { pending = { file, parsed, resolve }; openImport(); });
+    results = results.filter(r => r.ops.length || r.balance);
+    if (!results.length) {
+      alert(`Aucune opération trouvée dans « ${file.name} ».\nVérifie que c'est bien un relevé de compte (PDF, CSV, OFX ou QIF).`);
+      continue;
+    }
+    for (const parsed of results) {
+      await new Promise(resolve => { pending = { file, parsed, resolve }; openImport(); });
+    }
   }
 });
 
@@ -862,19 +876,20 @@ function openImport() {
   sel.innerHTML = data.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('') +
     '<option value="new">＋ Nouveau compte…</option>';
   sel.value = guessAccount(parsed);
-  const typeName = /CCP|CHECK|COURANT/i.test(parsed.accountType) ? 'Compte courant'
-    : /LIVRET|SAVING/i.test(parsed.accountType) ? 'Livret' : 'Compte';
+  const typeName = parsed.accountName || (/CCP|CHECK|COURANT/i.test(parsed.accountType) ? 'Compte courant'
+    : /LIVRET|SAVING/i.test(parsed.accountType) ? 'Livret' : 'Compte');
   $('#impNewName').value = parsed.accountNo ? `${typeName} ${parsed.accountNo.slice(-4)}` : typeName;
-  const first = parsed.ops[0].date, last = parsed.ops[parsed.ops.length - 1].date;
-  $('#impInfo').textContent = `${file.name} · ${parsed.format} · ${parsed.ops.length} opération(s) du ` +
-    `${fromKey(first).toLocaleDateString('fr-FR')} au ${fromKey(last).toLocaleDateString('fr-FR')}` +
-    (parsed.accountNo ? ` · compte n° …${parsed.accountNo.slice(-4)}` : '');
+  const n = parsed.ops.length;
+  const range = n ? ` du ${fromKey(parsed.ops[0].date).toLocaleDateString('fr-FR')} au ${fromKey(parsed.ops[n - 1].date).toLocaleDateString('fr-FR')}` : '';
+  $('#impInfo').textContent = `${file.name} · ${parsed.format}` + (parsed.accountName ? ` · ${parsed.accountName}` : '') +
+    ` · ${n} opération(s)${range}` + (parsed.accountNo ? ` · compte n° …${parsed.accountNo.slice(-4)}` : '');
   const b = parsed.balance;
   $('#impBalWrap').hidden = !b;
   $('#impManualWrap').hidden = !!b;
   $('#impManual').value = '';
   if (b) {
-    $('#impSetBal').checked = true;
+    const cur = accById(sel.value)?.anchor;
+    $('#impSetBal').checked = !(cur && b.date && cur.date > b.date); // ne pas remplacer un solde plus récent
     $('#impBalText').textContent = `Mettre le solde du compte à ${money(b.amount)}` +
       (b.date ? ` (au ${fromKey(b.date).toLocaleDateString('fr-FR')})` : '') + ', comme indiqué dans le relevé';
   }
@@ -937,7 +952,7 @@ $('#importForm').addEventListener('submit', e => {
   if (parsed.accountNo && !acc.number) acc.number = parsed.accountNo;
   const { fresh } = buildImport(accId);
   data.tx.push(...fresh);
-  const lastDate = parsed.ops[parsed.ops.length - 1].date;
+  const lastDate = parsed.ops.length ? parsed.ops[parsed.ops.length - 1].date : toKey(new Date());
   if (parsed.balance && $('#impSetBal').checked) {
     setAccountBalance(acc, parsed.balance.amount, parsed.balance.date || lastDate);
   } else if ($('#impManual').value !== '') {
