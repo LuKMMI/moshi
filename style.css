@@ -225,3 +225,7 @@ dialog input, dialog select { background: var(--bg); border: 1px solid var(--lin
 .imp-preview { max-height: 38vh; overflow-y: auto; }
 .imp-preview .tx { cursor: default; padding: 8px 10px; }
 .more-btn { display: block; margin: 12px auto; }
+.imp-check { color: var(--in); font-size: .85rem; margin: 4px 0; }
+.imp-check.warn { color: #f59e0b; }
+.imp-check:empty { display: none; }
+.version { margin-top: 24px; text-align: center; }

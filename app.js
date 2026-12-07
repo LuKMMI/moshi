@@ -77,7 +77,24 @@ function toast(msg) {
 }
 
 /* ---------- Comptes ---------- */
+const APP_VERSION = '5 (déc. 2026)';
 const accById = id => data.accounts.find(a => a.id === id);
+const isSavingsAcc = a => !!a && /livret|\bpel\b|\bcel\b|\bldds?\b|\blep\b|epargne|épargne/i.test(a.name);
+// Épargne du mois : versements vers les objectifs + virements internes vers un livret
+const monthSaved = list => sumBy(list, saveValue) + sumBy(list.filter(t => t.internal && isSavingsAcc(accById(t.account))), value);
+
+// Repère les virements entre deux comptes de l'utilisateur (même montant, sens opposé, à ±4 jours)
+function pairInternalTransfers() {
+  const cands = data.tx.filter(t => t.imported && !t.internal && /^Virement/.test(t.name));
+  let n = 0;
+  cands.forEach(t => {
+    if (t.internal) return;
+    const m = cands.find(x => !x.internal && x !== t && x.account !== t.account && x.type !== t.type &&
+      x.amount === t.amount && Math.abs(fromKey(x.date) - fromKey(t.date)) <= 4 * 864e5);
+    if (m) { [t, m].forEach(x => { x.internal = true; x.category = 'Virement interne'; }); n++; }
+  });
+  return n;
+}
 function accBalance(a, upTo = toKey(new Date())) {
   const txs = data.tx.filter(t => t.account === a.id && t.date <= upTo);
   if (a.anchor && a.anchor.date <= upTo) {
@@ -119,11 +136,11 @@ function txOfMonth(d) {
 function renderCalendar() {
   $('#monthTitle').textContent = fmtMonth(viewMonth);
   const monthTx = txOfMonth(viewMonth);
-  const inSum = monthTx.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
-  const outSum = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+  const inSum = monthTx.filter(t => t.type === 'deposit' && !t.internal).reduce((s, t) => s + t.amount, 0);
+  const outSum = monthTx.filter(t => t.type === 'expense' && !t.internal).reduce((s, t) => s + t.amount, 0);
   $('#monthIn').textContent = money(inSum);
   $('#monthOut').textContent = money(outSum);
-  const saved = sumBy(monthTx, saveValue);
+  const saved = monthSaved(monthTx);
   $('#monthSave').textContent = money(saved);
   const net = inSum - outSum - saved;
   $('#monthNet').textContent = money(net);
@@ -232,8 +249,8 @@ function renderList() {
     (!q || [t.name, t.company, t.category, t.note].some(v => (v || '').toLowerCase().includes(q)))
   ).sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
 
-  const out = list.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-  const inn = list.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
+  const out = list.filter(t => t.type === 'expense' && !t.internal).reduce((s, t) => s + t.amount, 0);
+  const inn = list.filter(t => t.type === 'deposit' && !t.internal).reduce((s, t) => s + t.amount, 0);
   const sav = sumBy(list, saveValue);
   $('#listSummary').textContent = `${list.length} opération(s) · dépenses ${money(out)} · dépôts ${money(inn)}` + (sav ? ` · épargne ${money(sav)}` : '');
 
@@ -288,7 +305,7 @@ function groupSum(list, key) {
 }
 function renderStats() {
   $('#statsTitle').textContent = fmtMonth(statsMonth);
-  const exp = txOfMonth(statsMonth).filter(t => t.type === 'expense');
+  const exp = txOfMonth(statsMonth).filter(t => t.type === 'expense' && !t.internal);
   bars($('#byCompany'), groupSum(exp, 'company'));
   bars($('#byCategory'), groupSum(exp, 'category'));
 
@@ -297,8 +314,8 @@ function renderStats() {
   for (let i = 0; i < 12; i++) {
     const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
     const l = txOfMonth(d);
-    const inn = l.filter(t => t.type === 'deposit').reduce((s, t) => s + t.amount, 0);
-    const out = l.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+    const inn = l.filter(t => t.type === 'deposit' && !t.internal).reduce((s, t) => s + t.amount, 0);
+    const out = l.filter(t => t.type === 'expense' && !t.internal).reduce((s, t) => s + t.amount, 0);
     const net = inn - out - sumBy(l, saveValue);
     html += `<span class="cap">${d.toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' })}</span>
       <span class="r" style="color:var(--in)">${money(inn)}</span>
@@ -538,9 +555,9 @@ let lastCan = 0;
 function renderBudgets() {
   $('#budTitle').textContent = fmtMonth(budMonth);
   const list = txOfMonth(budMonth);
-  const inn = sumBy(list.filter(t => t.type === 'deposit'), t => t.amount);
-  const out = sumBy(list.filter(t => t.type === 'expense'), t => t.amount);
-  const saved = sumBy(list, saveValue);
+  const inn = sumBy(list.filter(t => t.type === 'deposit' && !t.internal), t => t.amount);
+  const out = sumBy(list.filter(t => t.type === 'expense' && !t.internal), t => t.amount);
+  const saved = monthSaved(list);
   const isPast = monthKey(budMonth) < monthKey(today);
   const remainingBudgets = isPast ? 0 : sumBy(data.budgets, b => Math.max(0, b.limit - catSpent(list, b.cat)));
   const can = inn - out - saved - remainingBudgets;
@@ -618,7 +635,7 @@ function renderBudgets() {
     bb.appendChild(div);
   });
   const budgeted = new Set(data.budgets.map(b => b.cat.trim().toLowerCase()));
-  const other = sumBy(list.filter(t => t.type === 'expense' && !budgeted.has((t.category || '').trim().toLowerCase())), t => t.amount);
+  const other = sumBy(list.filter(t => t.type === 'expense' && !t.internal && !budgeted.has((t.category || '').trim().toLowerCase())), t => t.amount);
   if (other) bb.insertAdjacentHTML('beforeend', `<p class="muted small-text">Autres dépenses (sans budget) ce mois-ci : ${money(other)}</p>`);
 }
 
@@ -893,6 +910,15 @@ function openImport() {
     $('#impBalText').textContent = `Mettre le solde du compte à ${money(b.amount)}` +
       (b.date ? ` (au ${fromKey(b.date).toLocaleDateString('fr-FR')})` : '') + ', comme indiqué dans le relevé';
   }
+  const chk = $('#impCheck');
+  chk.className = 'imp-check';
+  chk.textContent = '';
+  if (parsed.opening != null && parsed.balance) {
+    const calc = parsed.opening + parsed.ops.reduce((s, o) => s + o.amount, 0);
+    const gap = Math.round((parsed.balance.amount - calc) * 100) / 100;
+    if (Math.abs(gap) < 0.01) chk.textContent = '✔ Relevé vérifié : ancien solde + opérations = nouveau solde.';
+    else { chk.textContent = `⚠️ Écart de ${money(gap)} entre les opérations lues et le solde du relevé : certaines lignes ont pu être mal lues.`; chk.classList.add('warn'); }
+  }
   refreshImportPreview();
   importDialog.showModal();
 }
@@ -928,7 +954,8 @@ function refreshImportPreview() {
   const inn = sumBy(fresh.filter(t => t.type === 'deposit'), t => t.amount);
   $('#impCount').textContent = fresh.length
     ? `${fresh.length} nouvelle(s) opération(s) · dépenses ${money(out)} · dépôts ${money(inn)}` + (dup ? ` · ${dup} déjà présente(s), ignorée(s)` : '')
-    : `Toutes les opérations (${dup}) sont déjà dans ce compte.`;
+    : dup ? `Toutes les opérations (${dup}) sont déjà dans ce compte.`
+      : 'Aucune opération sur ce compte dans ce relevé : seul le solde sera mis à jour.';
   const ul = $('#impPreview');
   ul.innerHTML = '';
   [...fresh].reverse().slice(0, 50).forEach(t => {
@@ -952,6 +979,7 @@ $('#importForm').addEventListener('submit', e => {
   if (parsed.accountNo && !acc.number) acc.number = parsed.accountNo;
   const { fresh } = buildImport(accId);
   data.tx.push(...fresh);
+  const paired = pairInternalTransfers();
   const lastDate = parsed.ops.length ? parsed.ops[parsed.ops.length - 1].date : toKey(new Date());
   if (parsed.balance && $('#impSetBal').checked) {
     setAccountBalance(acc, parsed.balance.amount, parsed.balance.date || lastDate);
@@ -965,7 +993,7 @@ $('#importForm').addEventListener('submit', e => {
     selectedDay = lastDate;
   }
   renderAll();
-  toast(`${fresh.length} opération(s) importée(s) dans « ${acc.name} »`);
+  toast(`${fresh.length} opération(s) importée(s) dans « ${acc.name} »` + (paired ? ` · ${paired} virement(s) entre tes comptes reconnu(s)` : ''));
 });
 importDialog.addEventListener('close', () => {
   if (pending) { const r = pending.resolve; pending = null; r(); }
@@ -986,7 +1014,8 @@ $('#installBtn').addEventListener('click', async () => {
   $('#installBtn').hidden = true;
 });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
 }
+$('#appVersion').textContent = 'Moshi · version ' + APP_VERSION;
 
 renderAll();

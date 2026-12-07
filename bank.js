@@ -189,14 +189,18 @@ const Bank = (() => {
   ];
 
   const RULES = [
-    [/CARREFOUR|LECLERC|AUCHAN|LIDL|INTERMARCHE|MONOPRIX|FRANPRIX|CASINO|SUPER ?U\b|HYPER ?U\b|SYSTEME U|\bU EXPRESS|ALDI|PICARD|NETTO|LEADER PRICE|GRAND FRAIS|BIOCOOP|NATURALIA|SPAR\b|PROXI|COCCINELLE|CORA\b|MATCH\b|BOULANG|BOUCHERIE|PRIMEUR|EPICERIE/, 'Alimentation'],
-    [/MC ?DO|MCDONALD|BURGER|KFC|QUICK\b|SUBWAY|DOMINO|PIZZA|UBER ?EATS|DELIVEROO|JUST ?EAT|RESTAU|BRASSERIE|BISTRO|SUSHI|KEBAB|TACOS|STARBUCKS|COLUMBUS|PAUL\b|CAFE\b|BAR\b|O'TACOS|FIVE GUYS|BUFFALO|COURTEPAILLE|FLUNCH|HIPPOPOTAMUS|PATAPAIN|BRIOCHE DOREE/, 'Restaurant'],
-    [/SNCF|OUIGO|TRAINLINE|RATP|NAVIGO|TCL\b|TISSEO|TRANSDEV|KEOLIS|UBER(?! ?EATS)|BOLT|HEETCH|BLABLACAR|TOTAL ?ENERGIES|TOTAL\b|ESSO|\bBP\b|SHELL|AVIA|STATION|CARBURANT|PEAGE|VINCI AUTOROUTE|SANEF|APRR|PARKING|INDIGO|LIME\b|DOTT\b|ULYS/, 'Transport'],
-    [/NETFLIX|SPOTIFY|DEEZER|DISNEY|PRIME VIDEO|AMAZON PRIME|CANAL ?\+|CANALPLUS|APPLE\.COM|ICLOUD|GOOGLE ?(STORAGE|ONE|PLAY)|YOUTUBE|MOLOTOV|DAZN|BEIN|XBOX|PLAYSTATION PLUS|ADOBE|MICROSOFT|OPENAI|CHATGPT|BASIC.FIT|FITNESS PARK|SALLE DE SPORT|KEEP COOL|ON AIR/, 'Abonnements'],
+    [/CARREFOUR|LECLERC|AUCHAN|LIDL|INTERMARCHE|MONOPRIX|FRANPRIX|CASINO|SUPER ?U\b|HYPER ?U\b|SYSTEME U|\bU EXPRESS|ALDI|PICARD|NETTO|LEADER PRICE|GRAND FRAIS|BIOCOOP|NATURALIA|SPAR\b|PROXI|COCCINELLE|COCCIMARKET|VIVAL|MAGASIN U\b|CARREFOUR CONTACT|CARREFOUR CITY|CORA\b|MATCH\b|BOULANG|PATISSERIE|FROMAGERIE|BOUCHERIE|PRIMEUR|EPICERIE/, 'Alimentation'],
+    [/MC ?DO|MCDONALD|BURGER|KFC|QUICK\b|SUBWAY|DOMINO|PIZZ|CREPERIE|TRAITEUR|UBER ?EATS|DELIVEROO|JUST ?EAT|RESTAU|BRASSERIE|BISTRO|SUSHI|KEBAB|TACOS|STARBUCKS|COLUMBUS|PAUL\b|CAFE\b|BAR\b|O'TACOS|FIVE GUYS|BUFFALO|COURTEPAILLE|FLUNCH|HIPPOPOTAMUS|PATAPAIN|BRIOCHE DOREE/, 'Restaurant'],
+    [/SNCF|OUIGO|TRAINLINE|RATP|NAVIGO|TCL\b|TISSEO|TRANSDEV|KEOLIS|UBER(?! ?EATS)|BOLT|HEETCH|BLABLACAR|TOTAL ?ENERGIES|TOTAL\b|ESSO|\bBP\b|SHELL|AVIA|STATION|CARBURANT|PEAGE|VINCI AUTOROUTE|SANEF|APRR|ATMB|\bAREA\b|ESCOTA|COFIROUTE|PARKING|INDIGO|LIME\b|DOTT\b|ULYS|PNEU|NORAUTO|MIDAS|FEU VERT|SPEEDY|POINT S\b|CONTROLE TECHNIQUE|AUTOSUR|DEKRA/, 'Transport'],
+    [/NETFLIX|SPOTIFY|DEEZER|DISNEY|PRIME VIDEO|AMAZON PRIME|CANAL ?\+|CANAL ?PLUS|APPLE\.COM|ICLOUD|GOOGLE ?(STORAGE|ONE|PLAY)|YOUTUBE|MOLOTOV|DAZN|BEIN|XBOX|PLAYSTATION PLUS|ADOBE|MICROSOFT|OPENAI|CHATGPT|BASIC.FIT|FITNESS PARK|SALLE DE SPORT|KEEP COOL|ON AIR/, 'Abonnements'],
     [/FREE ?MOBILE|FREE TELECOM|\bFREE\b|ORANGE|SOSH|SFR|RED BY SFR|BOUYGUES|B ?& ?YOU|LA POSTE MOBILE/, 'Téléphone & internet'],
-    [/EDF|ENGIE|TOTALENERGIES ELEC|VEOLIA|SUEZ|EAU DE|LOYER|FONCIA|NEXITY|ORPI|CITYA|SYNDIC|ASSURANCE HAB|MAIF|MACIF|MATMUT|AXA|ALLIANZ|GROUPAMA|MMA\b|GMF|LA BANQUE POSTALE ASSURANCE/, 'Logement'],
+    [/MAIF|MACIF|MATMUT|\bAXA\b|ALLIANZ|GROUPAMA|\bMMA\b|\bGMF\b|ROOLE|DIRECT ASSURANCE|OLIVIER ASSURANCE|LEOCARE|LUKO|ASSURANCE|ASSU\b/, 'Assurances'],
+    [/EDF|ENGIE|TOTALENERGIES ELEC|VEOLIA|SUEZ|EAU DE|LOYER|FONCIA|NEXITY|ORPI|CITYA|SYNDIC/, 'Logement'],
+    [/PLANITY|COIFF|BARBER|ONGLE|INSTITUT|ESTHETI|SALON DE BEAUTE|SPA\b/, 'Beauté & soins'],
+    [/FORFAITAIRE|COTISATION|FRAIS DE TENUE|COMMISSION|AGIOS|FRAIS BANCAIRES/, 'Frais bancaires'],
     [/PHARMA|DOCTOLIB|MEDECIN|\bDR\b|DOCTEUR|DENTISTE|KINE|OPTIC|ALAIN AFFLELOU|KRYS|HOPITAL|CLINIQUE|LABO|MUTUELLE|HARMONIE|MGEN/, 'Santé'],
     [/AMAZON|FNAC|DARTY|BOULANGER\b|CDISCOUNT|ZARA|H ?& ?M|PRIMARK|UNIQLO|KIABI|DECATHLON|IKEA|LEROY MERLIN|CASTORAMA|BRICO|ACTION\b|GIFI|SEPHORA|NOCIBE|ZALANDO|SHEIN|VINTED|LEBONCOIN|ALIEXPRESS|TEMU|JD SPORTS|FOOT LOCKER|CELIO|JULES|BERSHKA|PULL ?& ?BEAR|NIKE|ADIDAS|APPLE STORE|LA POSTE\b/, 'Shopping'],
+    [/\bFDJ\b|FRANCAISE DES JEUX|PMU|BETCLIC|WINAMAX|UNIBET|PARIONS/, 'Jeux & paris'],
     [/CINEMA|UGC|PATHE|GAUMONT|MK2|STEAM|NINTENDO|PLAYSTATION|EPIC GAMES|TICKETMASTER|FNAC SPECTACLE|CONCERT|BOWLING|LASER|ESCAPE|MUSEE|\bPARC\b|DISNEYLAND|ASTERIX|FUTUROSCOPE|PISCINE|BAR A|KARAOKE/, 'Loisirs'],
     [/AIRBNB|BOOKING|HOTEL|IBIS|ACCOR|AIR ?FRANCE|EASYJET|RYANAIR|TRANSAVIA|VUELING|VOLOTEA|LUFTHANSA|EXPEDIA|OPODO|EDREAMS|LASTMINUTE|CLUB MED|FLIXBUS|BLABLACAR BUS|EUROSTAR|AEROPORT/, 'Voyage'],
     [/IMPOTS|DGFIP|TRESOR PUBLIC|AMENDE|ANTAI/, 'Impôts & taxes']
@@ -222,6 +226,7 @@ const Bank = (() => {
       .replace(/\b\d{1,2}H\d{2}\b/g, '')
       .replace(/X{2,}\d*/g, '')
       .replace(/\b\d{4,}\b/g, '')
+      .replace(/\([^)]*\)?/g, ' ')
       .replace(/[*#_]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
@@ -303,6 +308,7 @@ const Bank = (() => {
   }
   const OP_START = /^(\d{1,2})[/.](\d{1,2})(?:[/.](\d{2,4}))?\b\s*/;
   const SECTION = /(compte courant postal|\bccp\b|compte de depot|compte cheques?|compte courant|livret a\b|livret jeune|livret d'epargne populaire|\blep\b|\bldds\b|livret developpement durable[a-z ]*|\bpel\b|\bcel\b|plan d'epargne logement|compte epargne logement|livret)[^0-9]{0,40}?n\s*[°o]?\s*[:.]?\s*([0-9][0-9a-z ]{5,}[0-9a-z])/i;
+  const DETAIL_LINE = /^(carte (numero|no|n°)|eur \d|ref\b|ref :|ident\b|mandat\b|default reference|reference\b|date d'operation|motif\b|frais\b.*\d,\d{2}$)/;
   const SKIP_CONT = /total|solde|page|report|a reporter|suite|soit en francs|debit|credit|^date|operations|montant|situation|releve|vos comptes|banque postale|iban|bic|www\.|tel|service client|ccp\b|livret/;
 
   async function parsePDF(buffer) {
@@ -323,16 +329,22 @@ const Bank = (() => {
       throw new Error("Ce PDF ne contient pas de texte lisible (c'est probablement une image scannée).");
     }
 
-    // Date de fin du relevé : la plus récente date complète trouvée dans le document
+    // Date de fin du relevé : « situation au », « relevé édité le », « nouveau solde au »… sinon la plus récente date
     let end = null;
     const allText = lines.map(l => l.norm).join('\n');
-    for (const m of allText.matchAll(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/g)) {
-      const k = `${m[3]}-${p2(m[2])}-${p2(m[1])}`;
-      if (+m[2] <= 12 && (!end || k > end)) end = k;
-    }
-    for (const m of allText.matchAll(/\b(\d{1,2})(?:er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(\d{4})\b/g)) {
-      const k = `${m[3]}-${p2(MONTHS.indexOf(m[2]) + 1)}-${p2(m[1])}`;
+    const toK = (d, mo, y) => `${y}-${p2(/^\d+$/.test(mo) ? mo : MONTHS.indexOf(mo) + 1)}-${p2(d)}`;
+    const DATE_RE = '(\\d{1,2})(?:er)?(?:[/.](\\d{1,2})[/.]|\\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\\s+)(\\d{4})';
+    for (const m of allText.matchAll(new RegExp('(?:situation de vos comptes au|nouveau solde au|releve edite le|situation au|arrete au|solde au)\\s+' + DATE_RE, 'g'))) {
+      const k = toK(m[1], m[2] || m[3], m[4]);
       if (!end || k > end) end = k;
+    }
+    const sit = allText.match(new RegExp('situation de vos comptes au\\s+' + DATE_RE));
+    const situation = sit ? toK(sit[1], sit[2] || sit[3], sit[4]) : null;
+    if (!end) {
+      for (const m of allText.matchAll(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/g)) {
+        const k = `${m[3]}-${p2(m[2])}-${p2(m[1])}`;
+        if (+m[2] <= 12 && (!end || k > end)) end = k;
+      }
     }
     const now = new Date();
     if (!end) end = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
@@ -353,6 +365,8 @@ const Bank = (() => {
         const kind = noAccent(sec[1]).toLowerCase();
         const name = /ccp|courant|cheque|depot/.test(kind) ? 'Compte courant' : titleCase(sec[1].trim());
         cur = getSection(sec[2].replace(/\s+/g, '').toUpperCase(), name);
+        const sm = l.text.match(AMOUNT_END);
+        if (sm) cur.summary = { amount: parseAmount(sm[1].replace(/\s/g, '')), date: situation || end };
         lastOp = null;
         return;
       }
@@ -366,6 +380,11 @@ const Bank = (() => {
       const target = () => cur || getSection('', 'Compte');
       const am = lineAmount(l, cols);
 
+      if (/ancien solde/.test(l.norm) && am) {
+        target().opening = (am.side || 1) * Math.abs(parseAmount(am.raw));
+        lastOp = null;
+        return;
+      }
       if (/nouveau solde|solde crediteur|solde debiteur|solde au\b|solde final/.test(l.norm) && !/ancien solde/.test(l.norm) && am) {
         const v = Math.abs(parseAmount(am.raw));
         const s = /debiteur/.test(l.norm) ? -1 : /crediteur/.test(l.norm) ? 1 : (am.side || 1);
@@ -398,12 +417,13 @@ const Bank = (() => {
       }
 
       // Ligne de suite du libellé (ex. nom de l'émetteur d'un virement)
-      if (lastOp && !am && !dm && lastOp.page === l.page && contCount < 1 && l.text.length < 70 && !SKIP_CONT.test(l.norm)) {
+      if (lastOp && !am && !dm && lastOp.page === l.page && contCount < 1 && l.text.length < 70 && !SKIP_CONT.test(l.norm) && !DETAIL_LINE.test(l.norm)) {
         lastOp.label += ' ' + l.text;
         contCount++;
-      } else if (!dm) lastOp = null;
+      } else if (!dm && !DETAIL_LINE.test(l.norm)) lastOp = null;
     });
 
+    sections.forEach(x => { if (!x.balance && x.summary) x.balance = x.summary; delete x.summary; });
     return sections
       .filter(x => x.ops.length || x.balance)
       .map(x => { x.ops.forEach(o => delete o.page); x.ops.sort((a, b) => a.date.localeCompare(b.date)); return x; });
