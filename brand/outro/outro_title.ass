@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Cinzel,60,&H00D6E2E8,&H00D6E2E8,&H80000000,&H00000000,0,0,0,0,100,100,9,0,1,0,0,5,0,0,0,1
+Style: Rule,Cinzel,10,&H00558AA8,&H00558AA8,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.85,0:00:04.00,Title,,0,0,0,,{\pos(540,1440)\fad(420,0)\blur1.2\fsp11\t(0,1150,\fsp14)}THE JESTER ARCHIVE
+Dialogue: 0,0:00:02.97,0:00:04.00,Rule,,0,0,0,,{\pos(460,1386)\fad(500,0)\p1}m 0 0 l 160 0 l 160 2 l 0 2{\p0}
+Dialogue: 0,0:00:02.97,0:00:04.00,Rule,,0,0,0,,{\pos(460,1490)\fad(500,0)\p1}m 0 0 l 160 0 l 160 2 l 0 2{\p0}

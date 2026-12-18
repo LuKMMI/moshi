@@ -1,0 +1,17 @@
+{
+  "dossier": "DOSSIER N°000",
+  "kicker": "Test du pipeline",
+  "lead_in": 0.35,
+  "tail": 1.2,
+  "lines": [
+    {"id": "L01", "text": "Certaines archives n'auraient jamais dû être ouvertes. Celle-ci en fait partie. Écoutez bien... car tout ce que vous allez découvrir est vrai.", "audio": "../../brand/voice_tests/gideon.mp3", "pause": 0.4, "emphasis": ["archives", "vrai."]},
+    {"id": "L02", "text": "Certaines archives n'auraient jamais dû être ouvertes. Celle-ci en fait partie. Écoutez bien... car tout ce que vous allez découvrir est vrai.", "audio": "../../brand/voice_tests/harrison.mp3", "pause": 0.4}
+  ],
+  "scenes": [
+    {"id": "S01", "lines": ["L01"], "src": "../../brand/jester/card_a.png", "motion": "push_in", "focus": [0.5, 0.45], "label": "RECONSTITUTION", "transition": "fadeblack",
+     "sfx": [{"file": "brand:sfx_card_flick", "at": 0.2, "gain_db": -10}],
+     "card": {"text": "1961", "sub": "UNIVERSITÉ YALE", "at": 3.6, "dur": 2.4}},
+    {"id": "S02", "lines": ["L02"], "src": "../../brand/outro/src/shotB_reveal.mp4", "label": "ARCHIVE · TEST", "transition": "fade",
+     "sfx": [{"file": "brand:sfx_impact", "at": 0.0, "gain_db": -6}]}
+  ]
+}
