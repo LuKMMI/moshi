@@ -465,7 +465,7 @@ def stylize(v):
     x, y, z = v[:, 0], v[:, 1], v[:, 2]
     front = smoothstep(-0.03, -0.07, y)
     v[:, 0] = x * (1 - 0.09 * smoothstep(0.06, -0.045, z) - 0.07 * smoothstep(0.0, -0.05, z) * front)
-    v[:, 2] = z + 0.0034 * np.exp(-((np.abs(x) - 0.023) / 0.007) ** 2) * np.exp(-((z - 0.003) / 0.009) ** 2) * front
+    v[:, 2] = z + 0.0034 * np.exp(-((np.abs(x) - 0.024) / 0.011) ** 2) * np.exp(-((z - 0.006) / 0.012) ** 2) * front  # broad: a tight lift creases the corners
     return v
 
 
@@ -596,7 +596,9 @@ def build_mask(head, eyes, M):
     so = ob.modifiers.new("shell", "SOLIDIFY")
     so.thickness, so.offset = 0.0035, 1.0  # no even offset: it spikes at the sharp eye corners
     vg = ob.vertex_groups.new(name="shell_thickness")  # a 3.5 mm offset folds into beads in creases tighter than that
-    for i, w in enumerate(1.0 - 0.88 * lips):
+    alae = (np.exp(-((np.abs(v[:, 0]) - 0.019) / 0.008) ** 2 - ((v[:, 2] - 0.046) / 0.011) ** 2)
+            * smoothstep(-0.07, -0.085, v[:, 1]))  # the creases round the nostril wings fold the same way
+    for i, w in enumerate(1.0 - 0.88 * np.maximum(lips, alae)):
         vg.add([i], float(w), "REPLACE")
     so.vertex_group, so.thickness_vertex_group = vg.name, 0.0  # so the lips get a 0.4 mm shell
     bake(ob)

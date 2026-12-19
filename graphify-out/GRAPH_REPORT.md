@@ -1,7 +1,7 @@
 # Graph Report - moshi  (2026-12-19)
 
 ## Corpus Check
-- 30 files · ~26,252 words
+- 30 files · ~26,296 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: .ttf 5, .otf 4, .ass 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `850a198d`
+- Built from commit: `537881f6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

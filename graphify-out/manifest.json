@@ -726,9 +726,9 @@
     "semantic_hash": ""
   },
   "brand/jester3d/build_jester.py": {
-    "mtime": 1797696487.7306423,
-    "seen": 1797697181.5196633,
-    "ast_hash": "2bf7b2a0e8b79d85548b1d2469dd591b",
+    "mtime": 1797697679.7495134,
+    "seen": 1797699441.5384004,
+    "ast_hash": "8f8b679348b1189ecf71e4d1de57a982",
     "semantic_hash": ""
   },
   "brand/jester3d/make_engraving.py": {
@@ -804,21 +804,51 @@
     "semantic_hash": ""
   },
   "brand/jester3d/renders/v3/jester3d_face.png": {
-    "mtime": 1797696899.7706668,
-    "seen": 1797697181.5197263,
-    "ast_hash": "fda171207cdf8d65b4fe9ecfc3aabffa",
+    "mtime": 1797698178.3987427,
+    "seen": 1797699441.5384684,
+    "ast_hash": "a2e5b43a08dd78f1ab60f08e3453d3aa",
     "semantic_hash": ""
   },
   "brand/jester3d/renders/v3/jester3d_front.png": {
-    "mtime": 1797697162.2506824,
-    "seen": 1797697181.5197277,
-    "ast_hash": "66a070d695ded1ed03d14d548d879bfd",
+    "mtime": 1797698394.6307557,
+    "seen": 1797699441.5384693,
+    "ast_hash": "7c12e17b1904c52e92da4381e7734445",
     "semantic_hash": ""
   },
   "brand/jester3d/renders/v3/jester3d_anim_test.mp4": {
-    "mtime": 1797696311.7786317,
-    "seen": 1797697181.5197563,
-    "ast_hash": "b9eb4a0ef593b2caef4f168b5b61d2b2",
+    "mtime": 1797697970.5467303,
+    "seen": 1797699441.538503,
+    "ast_hash": "5201cf7e6dc9eb26598b47839b7fc138",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/v3/jester3d_contact_sheet.png": {
+    "mtime": 1797699428.8348172,
+    "seen": 1797699441.538467,
+    "ast_hash": "22f5b923e4a493500ad9373157a2323e",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/v3/jester3d_full.png": {
+    "mtime": 1797698973.75879,
+    "seen": 1797699441.5384705,
+    "ast_hash": "748a94497c18e105839614cf47f56d57",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/v3/jester3d_hero_916.png": {
+    "mtime": 1797699286.7748086,
+    "seen": 1797699441.5384715,
+    "ast_hash": "770bc46c29520be0bda4f97710d3001b",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/v3/jester3d_profile.png": {
+    "mtime": 1797698793.3027792,
+    "seen": 1797699441.5384724,
+    "ast_hash": "4dad9cfdfdaaba21ace4d7342ff28cd1",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/v3/jester3d_three_quarter.png": {
+    "mtime": 1797698611.4827685,
+    "seen": 1797699441.5384738,
+    "ast_hash": "f287dae668ecf00822ec7dc44a05eeac",
     "semantic_hash": ""
   }
 }
