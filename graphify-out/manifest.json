@@ -1,8 +1,8 @@
 {
   ".claude/settings.json": {
-    "mtime": 1797673111.9470768,
-    "seen": 1797673137.5095637,
-    "ast_hash": "083822d0abbf48c5500710401ce951da",
+    "mtime": 1797675369.0556533,
+    "seen": 1797676688.5509653,
+    "ast_hash": "deb9d55dbb24b09d8c99fb71d4129784",
     "semantic_hash": ""
   },
   "productions/_test/production.json": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797673111.945619,
-    "seen": 1797673137.5095878,
-    "ast_hash": "9d3dd13e9c84e5a48bb48c4c83d02b1f",
+    "mtime": 1797676683.3077316,
+    "seen": 1797676688.550993,
+    "ast_hash": "7b512f4027706109c753e3f2815fdae6",
     "semantic_hash": ""
   },
   "brand/BRAND_BIBLE.md": {
@@ -261,6 +261,12 @@
     "mtime": 1797614368.4455686,
     "seen": 1797673137.5096264,
     "ast_hash": "4cae57d430d84de640ab437b684127cb",
+    "semantic_hash": ""
+  },
+  "tools/blender_mcp_start.py": {
+    "mtime": 1797675749.855676,
+    "seen": 1797676688.5509763,
+    "ast_hash": "c302f0a9c39be4be2fdebf58a68a1e33",
     "semantic_hash": ""
   }
 }

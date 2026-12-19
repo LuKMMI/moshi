@@ -14,6 +14,20 @@ in French. The owner sends a subject and Claude produces the whole finished vide
 - Python deps: numpy, pillow, scipy, soundfile, opencv-python-headless, fonttools, praat-parselmouth
   (`pip install …` if missing). ffmpeg needs libass. Fonts: copy `brand/fonts/*` to `~/.fonts` and run `fc-cache`.
 
+Toolbox (reinstalled by the cloud environment's setup script; plugins declared in `.claude/settings.json`):
+- Plugins: ponytail, graphify (skill), example-skills (Anthropic), earshot (SFX from words, MCP), mcp-for-blender,
+  blender-skills, cinetic, explainer-video, prompt-improver. Global skills: dream-loop, reanimate, motionmaxxing,
+  prompt-master, remotion-*.
+- Blender MCP needs a running Blender:
+  `xvfb-run -a blender --factory-startup --python tools/blender_mcp_start.py -- ~/blendermcp_addon.py &` (port 9876).
+- WhisperX (word timestamps, CPU): `HF_HUB_DISABLE_XET=1`, `load_model("small", "cpu", compute_type="int8", language="fr")`,
+  align with `model_name="jonatasgrosman/wav2vec2-large-xlsr-53-french"`.
+- librosa (audio analysis), OmniRoute CLI (LLM router: useless without provider keys).
+- Poly Haven API (CC0 HDRIs, textures, models): api.polyhaven.com. Openverse API: anonymous calls are throttled, so it needs
+  a registered client.
+- Hunyuan 3D: run it through Higgsfield (`hunyuan3d_v3_image_to_3d`, `hunyuan3d_v3_1_text_to_3d`). There is no GPU here, so
+  UniRig cannot run: use Higgsfield `3d_rigging` instead.
+
 Never:
 - reinvent the Jester or regenerate the outro;
 - invent a fact, quote or date;
