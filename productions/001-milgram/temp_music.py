@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Animatic-only sound made here (rights held, no credits): a dark drone in D cut to the edit, and the
-generator buzz. The real score is ElevenLabs Music (see script.md § 5).
+"""Music bed cut to the edit (no credits) and the generator buzz (made here).
+The bed is "Drone ambience, A" by Moulaythami (Freesound 546360, CC BY 4.0: credit it in the description);
+without that file it falls back to a dark drone in D synthesised here.
 
     python3 productions/001-milgram/temp_music.py   (after a first build, reads out/timeline.json)
 """
@@ -25,14 +26,23 @@ def tone(f, t, detune=0.0):
     return np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * (f * 1.003 + detune) * t + 1.3)
 
 
+BED = BASE / "assets" / "music" / "free" / "moulaythami_drone_ambience_a.mp3"
+BED_IN = 8.0  # its fade-in is over by then
+
+
+def bed(total):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(BED_IN), "-i", str(BED), "-ac", "1",
+                          "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.resize(np.frombuffer(raw, np.float32), int(total * SR)).astype(np.float64)  # loops if too short
+    return x * 0.18 / np.sqrt(np.mean(x ** 2))  # keeps the clock ticks below in proportion
+
+
 def drone(total, silences, tick_from, tick_to):
     t = np.arange(int(total * SR)) / SR
-    swell = 0.6 + 0.4 * np.sin(2 * np.pi * t / 11.0 - np.pi / 2)
-    d = 0.5 * tone(73.42, t) + 0.25 * tone(146.83, t, 0.2) + 0.12 * tone(110.0, t, 0.1)
-    # the brand's tritone (G#) creeps in over the second half
-    d += 0.14 * np.clip((t - total * 0.45) / (total * 0.3), 0, 1) * tone(103.83, t, 0.15)
-    air = lp(rng.standard_normal(len(t)), 380) * 0.35
-    x = lp(d * swell + air, 900)
+    if BED.exists():
+        x = bed(total)
+    else:
+        x = synth(t, total)
     # sparse low ticks (a clock in another room) during the climb to 450 V
     for s in np.arange(tick_from, tick_to, 1.0):
         i = int(s * SR)
@@ -48,6 +58,15 @@ def drone(total, silences, tick_from, tick_to):
     x = x * env
     x = np.stack([x, np.roll(x, int(0.012 * SR))], 1)
     return 0.5 * x / np.abs(x).max()
+
+
+def synth(t, total):
+    swell = 0.6 + 0.4 * np.sin(2 * np.pi * t / 11.0 - np.pi / 2)
+    d = 0.5 * tone(73.42, t) + 0.25 * tone(146.83, t, 0.2) + 0.12 * tone(110.0, t, 0.1)
+    # the brand's tritone (G#) creeps in over the second half
+    d += 0.14 * np.clip((t - total * 0.45) / (total * 0.3), 0, 1) * tone(103.83, t, 0.15)
+    air = lp(rng.standard_normal(len(t)), 380) * 0.35
+    return lp(d * swell + air, 900)
 
 
 def buzz(dur=1.3):
@@ -67,7 +86,7 @@ def main():
                 (S["S11"]["t0"] + 4.0 + 1.2, L["L12"]["start"] - 0.1)]        # after the last pounds
     music = drone(total, silences, S["S12"]["t0"], S["S14"]["t0"] + 2.0)
     (BASE / "assets" / "music").mkdir(parents=True, exist_ok=True)
-    wav = BASE / "assets" / "music" / "temp_drone.wav"
+    wav = BASE / "assets" / "music" / "score.wav"
     sf.write(wav, music, SR)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "192k",
                     str(wav.with_suffix(".mp3"))], check=True)

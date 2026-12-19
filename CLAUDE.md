@@ -11,6 +11,7 @@ in French. The owner sends a subject and Claude produces the whole finished vide
   - `build_outro.py`: rebuilds the official outro (normally never: it is frozen)
   - `sfx.py`: synthesised sound identity (`brand/sound/`)
   - `temp_voice.py` / `animatic_cards.py`: free animatic (Piper temp voice, placeholder and archive cards)
+  - `archive_clip.py`: cuts a passage of an archive film (local or Internet Archive URL) into a vertical B&W clip
   - `fx.py`: dust overlay
 - Python deps: numpy, pillow, scipy, soundfile, opencv-python-headless, fonttools, praat-parselmouth
   (`pip install …` if missing). ffmpeg needs libass. Fonts: copy `brand/fonts/*` to `~/.fonts` and run `fc-cache`.

@@ -64,15 +64,35 @@ Date de la vérification : 19/12/2026.
 |---|---|---|---|---|---|
 | `assets/archive/Stanley_Milgram_1954.jpg` | Portrait de Milgram jeune | Domaine public (selon Commons) | Inconnu | https://commons.wikimedia.org/wiki/File:Stanley_Milgram_1954.jpg | Scène « qui est Milgram » |
 | `assets/archive/Stanley_Milgram_1974.jpg` | Portrait de Milgram, 22/03/1974 (vertical, 2032×4053) | Domaine public (selon Commons) | Inconnu | https://commons.wikimedia.org/wiki/File:Stanley_Milgram_1974.jpg | Fin, livre de 1974 |
-| `assets/archive/Milgram_Experiment_advertising.png` | L'annonce de recrutement publiée dans la presse de New Haven | Domaine public (selon Commons) | — | https://commons.wikimedia.org/wiki/File:Milgram_Experiment_advertising.png | Scène du recrutement |
-| `assets/archive/shock_generator.webp` | Photo du générateur | CC BY-SA 4.0 | Agnesvchan | https://commons.wikimedia.org/w/index.php?curid=157401995 | Encart (petite image, 300×197) |
+| *(pas encore téléchargé)* `assets/archive/Milgram_Experiment_advertising.png` | L'annonce de recrutement publiée dans la presse de New Haven | Domaine public (selon Commons) | — | https://commons.wikimedia.org/wiki/File:Milgram_Experiment_advertising.png | Scène du recrutement |
+| *(pas encore téléchargé)* `assets/archive/shock_generator.webp` | Photo du générateur | CC BY-SA 4.0 | Agnesvchan | https://commons.wikimedia.org/w/index.php?curid=157401995 | Encart. Remplacé pour l'instant par le plan S10 de l'armée (ci-dessous) |
 | `assets/archive/linsly_chittenden.jpg` | Flèches du Dwight Hall et du Linsly-Chittenden Hall (photo récente) | CC BY-SA 2.0 | flyoverstate (Flickr) | https://www.flickr.com/photos/39733471@N00/2112534604 | Ouverture « Yale, 1961 », avec le label « PHOTO ACTUELLE » |
+
+### Films et textures libres (Internet Archive, Poly Haven)
+
+Chaque plan a été découpé avec `tools/jester/archive_clip.py` : image entière, noir et blanc, sur fond flou.
+
+| Fichier(s) dans `assets/` | Source | Année, auteur | Licence affichée | Page source | Étiquette dans la vidéo |
+|---|---|---|---|---|---|
+| `archive/video/S05a_eichmann_booth.mp4`, `S05b_eichmann_standing.mp4` | *Eichmann trial, 1961/04/13* (actualités, extrait) | 1961, Universal Newsreel (fonds NARA) | Domaine public | https://archive.org/details/1961-04-13_Eichmann_trial | `ARCHIVE · 1961 · UNIVERSAL NEWSREEL` (vrai document du procès) |
+| `archive/video/S01_sage_panel.mp4`, `S09_sage_knob.mp4`, `S14_sage_toggle.mp4` | *On Guard! The Story of SAGE* | ~1956, IBM (Prelinger Archives) | Domaine public | https://archive.org/details/OnGuard1956 | `ILLUSTRATION · 1956 · PRELINGER` |
+| `archive/video/S02_cheating_test.mp4` | *Cheating* | 1952, Centron Productions (Prelinger) | Domaine public | https://archive.org/details/Cheating1952 | `ILLUSTRATION · 1952 · PRELINGER` |
+| `archive/video/S12_emotions_lab.mp4`, `S17_emotions_face.mp4` | *Understand Your Emotions* | 1950, Coronet Instructional Films (Prelinger) | Domaine public | https://archive.org/details/Understa1950 | `ILLUSTRATION · 1950 · PRELINGER` |
+| `archive/video/S08_army_strapped.mp4`, `S10_army_instrument.mp4`, `S13_army_face.mp4`, `S15_army_desk.mp4` | *Suspects and Witnesses, Part IV: Use of the Polygraph in Investigations* (film de formation) | 1966, US Army (NARA 111-TF-3559) | CC0 / domaine public (œuvre du gouvernement fédéral) | https://archive.org/details/gov.archives.arc.36797 | `ILLUSTRATION · 1966 · US ARMY` |
+| `free/S11_wall.mp4` (fait par `make_wall.py`) | Texture « Painted Brick » | Poly Haven | CC0 | https://polyhaven.com/a/painted_brick | `ILLUSTRATION · TEXTURE POLY HAVEN` |
+| `music/free/moulaythami_drone_ambience_a.mp3` | « Drone ambience, A » (aperçu MP3 de Freesound) | Moulaythami | CC BY 4.0 (crédit obligatoire) | https://freesound.org/people/Moulaythami/sounds/546360/ | Musique de fond, coupée au montage par `temp_music.py` |
+
+- **Points d'entrée dans les films** (secondes ; `archive_clip.py SRC DÉBUT DURÉE`) : Eichmann 12 (8 s) et 48 (8 s) ; *On Guard!* 616, 602, 611 ; *Cheating* 478 ; *Understand Your Emotions* 444 et 633 ; *Suspects and Witnesses* 986, 995,5, 822, 1052.
+- **ILLUSTRATION** veut dire : vraies images d'époque, mais qui ne montrent **ni** l'expérience de Milgram **ni** ses participants (pupitre IBM, test scolaire, polygraphe de l'armée). Seuls le procès Eichmann et les portraits de Milgram sont étiquetés ARCHIVE.
+- **Prelinger, à vérifier** : *Cheating* (1952) et *Understand Your Emotions* (1950) portent leur mention de copyright d'origine. Internet Archive et Prelinger les donnent pour domaine public, ce qui suppose un copyright non renouvelé (obligatoire avant 1964 aux États-Unis). Je n'ai pas pu vérifier ce non-renouvellement moi-même. Pour supprimer ce risque, on peut garder uniquement les films IBM (sans mention) et ceux de l'armée.
+- **Écarté** : *Lie Detector* (NARA, 1954), marqué domaine public sur Internet Archive, mais le film affiche « protected by … copyright … OFFICIAL USE ONLY ».
 
 **Remarques sur les droits :**
 - **Domaine public** : c'est le statut affiché par Wikimedia Commons. Avant publication, relire le motif exact sur chaque page (« no notice », etc.).
 - **Images CC BY-SA** : créditer l'auteur et la licence dans la description (voir `publish.md`).
 - **Écartées** : les photos Flickr en NC ou ND (chaîne potentiellement monétisée, recadrage interdit en ND), et les images du film *Obedience* (1962), car leurs droits ne sont pas clairs.
-- **Procès Eichmann** : aucune photo du domaine public n'a été trouvée pour l'instant, Commons limitant les requêtes. La scène est prévue en reconstitution IA, sans visage reconnaissable. Une photo pourra être ajoutée si l'on trouve une image du Government Press Office israélien clairement libre.
+- **Procès Eichmann** : remplacé par le film d'actualités Universal du 13/04/1961 (domaine public, tableau ci-dessus) : plus besoin de reconstitution IA.
+- **Wikimedia Commons** a refusé tous les téléchargements depuis le serveur le 19/12/2026 (HTTP 429, la Wayback Machine aussi). L'annonce de 1961 et la photo du générateur restent à télécharger depuis un autre poste.
 
 ## 5. Accroches envisagées
 

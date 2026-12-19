@@ -29,8 +29,13 @@ mais une réplique de 2009 (Burger), arrêtée à 150 V, a trouvé des taux d'ob
 • Perry, G. (2012). Behind the Shock Machine.
 Liens complets en commentaire épinglé.
 
-🖼️ Archives : portraits de S. Milgram (1954, 1974), domaine public, Wikimedia Commons ;
-Linsly-Chittenden Hall, photo flyoverstate, CC BY-SA 2.0 ; [générateur : Agnesvchan, CC BY-SA 4.0, si intégré].
+🖼️ Archives : procès Eichmann, Universal Newsreel du 13/04/1961 (domaine public) ; portraits de S. Milgram
+(1954, 1974), domaine public, Wikimedia Commons ; Linsly-Chittenden Hall, photo flyoverstate, CC BY-SA 2.0 ;
+[générateur : Agnesvchan, CC BY-SA 4.0, si intégré].
+🎞️ Plans ILLUSTRATION (images d'époque qui ne montrent pas l'expérience) : On Guard! (IBM, 1956), Cheating (Centron, 1952),
+Understand Your Emotions (Coronet, 1950), via Prelinger Archives ; Suspects and Witnesses (US Army, 1966), NARA ;
+texture Painted Brick, Poly Haven (CC0).
+🎵 Musique : "Drone ambience, A" par Moulaythami (Freesound), CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/
 Les plans marqués RECONSTITUTION sont des images générées par IA.
 
 #histoire #psychologie #milgram #expérience #obéissance #science #truestory #faitsréels #thejesterarchive
@@ -54,9 +59,9 @@ Gina Perry (NPR) : https://www.npr.org/2013/08/28/209559002/taking-a-closer-look
 
 ## Avant de publier : checklist
 
-- [ ] Les 12 plans RECONSTITUTION sont générés, et chacun porte son étiquette.
-- [ ] L'annonce de 1961 et le générateur sont intégrés, ou les cartons sont remplacés par des reconstitutions étiquetées.
-- [ ] Les licences des archives ont été relues sur leur page Commons ; les crédits CC BY-SA figurent dans la description.
-- [ ] La voix Gideon remplace Piper ; les durées ont été revérifiées (cible : ≤ 90 s, outro compris).
-- [ ] La musique ElevenLabs remplace le drone temporaire (ou le drone est conservé : ses droits sont détenus).
+- [ ] Il ne reste plus de carton « À GÉNÉRER » ou « À INTÉGRER » ; chaque plan porte son étiquette (ARCHIVE, ILLUSTRATION, PHOTO RÉCENTE ou RECONSTITUTION).
+- [ ] L'annonce de 1961 est intégrée (Wikimedia bloquait le serveur le 19/12), ou son carton est remplacé par une reconstitution étiquetée.
+- [ ] Les licences ont été relues sur leurs pages (Commons, Internet Archive, Freesound) ; les crédits CC BY et CC BY-SA figurent dans la description. Pour Cheating et Understand Your Emotions, voir la réserve sur le non-renouvellement dans `research.md` § 4.
+- [ ] La voix ElevenLabs (choisie et confirmée par le propriétaire) remplace Piper ; les durées ont été revérifiées (cible : ≤ 90 s, outro compris).
+- [ ] La musique est validée : le drone CC BY de Moulaythami (crédité) ou un autre morceau libre de droits.
 - [ ] Les sous-titres ont été relus (orthographe, chiffres).

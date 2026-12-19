@@ -3,9 +3,9 @@
  "kicker": "L'expérience de Milgram",
  "lead_in": 0.35,
  "tail": 1.6,
- "_note": "ANIMATIQUE : voix Piper temporaire (assets/vo_temp), cartons à la place des plans IA, musique drone maison. Pour la version finale : audio -> assets/vo/Lxx.mp3 (Gideon), src des scènes R -> assets/img|vid.",
+ "_note": "ANIMATIQUE : voix Piper temporaire (assets/vo_temp), musique temporaire. Images : archives et films libres (assets/archive, assets/free), cartons « À GÉNÉRER / À INTÉGRER » pour le reste. Version finale : audio -> assets/vo/Lxx.mp3 (ElevenLabs, après accord du propriétaire).",
  "music": {
-  "file": "assets/music/temp_drone.mp3",
+  "file": "assets/music/score.mp3",
   "gain_db": -17
  },
  "lines": [
@@ -50,11 +50,19 @@
   },
   {
    "id": "L05",
-   "text": "Quelques mois plus tôt s'ouvrait le procès d'Adolf Eichmann. Une question : peut-on commettre l'horreur… simplement en obéissant ?",
+   "text": "Quelques mois plus tôt s'ouvrait le procès d'Adolf Eichmann.",
    "audio": "assets/vo_temp/L05.wav",
+   "pause": 0.35,
+   "emphasis": [
+    "Eichmann."
+   ]
+  },
+  {
+   "id": "L05b",
+   "text": "Une question : peut-on commettre l'horreur… simplement en obéissant ?",
+   "audio": "assets/vo_temp/L05b.wav",
    "pause": 0.4,
    "emphasis": [
-    "Eichmann.",
     "obéissant"
    ]
   },
@@ -97,11 +105,11 @@
   },
   {
    "id": "L10",
-   "text": "Trente manettes. Les deux dernières : XXX.",
+   "text": "Trente manettes. Les deux dernières : X, X, X.",
    "audio": "assets/vo_temp/L10.wav",
    "pause": 0.3,
    "emphasis": [
-    "XXX."
+    "X."
    ]
   },
   {
@@ -185,9 +193,8 @@
    "lines": [
     "L01"
    ],
-   "src": "assets/img/S01.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S01_sage_panel.mp4",
+   "label": "ILLUSTRATION · 1956 · PRELINGER",
    "transition": "cut",
    "sfx": [
     {
@@ -205,17 +212,15 @@
     "text": "450 V",
     "at": 0.4,
     "dur": 2.4
-   },
-   "brief": "Gros plan : un index hésite au-dessus des manettes en bakélite, voyants rouges (Kling : le doigt tremble)"
+   }
   },
   {
    "id": "S02",
    "lines": [
     "L02"
    ],
-   "src": "assets/img/S02.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S02_cheating_test.mp4",
+   "label": "ILLUSTRATION · 1952 · PRELINGER",
    "transition": "cut",
    "sfx": [
     {
@@ -229,16 +234,14 @@
     "sub": "PRÉVU PAR DES ÉTUDIANTS DE YALE",
     "at": 1.6,
     "dur": 2.6
-   },
-   "brief": "Main d'étudiant, crayon au-dessus d'un questionnaire des années 60"
+   }
   },
   {
    "id": "S03",
    "lines": [
     "L03"
    ],
-   "src": "assets/img/S03.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
+   "src": "assets/free/black.png",
    "motion": "static",
    "transition": "fadeblack",
    "sfx": [
@@ -247,8 +250,7 @@
      "at": 0.1,
      "gain_db": -6
     }
-   ],
-   "brief": "Plan large du générateur dans le noir, une lumière rasante sur les 30 manettes"
+   ]
   },
   {
    "id": "S04",
@@ -274,22 +276,30 @@
    "archive": "assets/archive/linsly_chittenden.jpg"
   },
   {
-   "id": "S05",
+   "id": "S05a",
    "lines": [
     "L05"
    ],
-   "src": "assets/img/S05.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S05a_eichmann_booth.mp4",
+   "src_in": 1.5,
+   "label": "ARCHIVE · 1961 · UNIVERSAL NEWSREEL",
+   "transition": "cut"
+  },
+  {
+   "id": "S05b",
+   "lines": [
+    "L05b"
+   ],
+   "src": "assets/archive/video/S05b_eichmann_standing.mp4",
+   "label": "ARCHIVE · 1961 · UNIVERSAL NEWSREEL",
    "transition": "fade",
    "sfx": [
     {
      "file": "brand:sfx_reverse_swell",
-     "at": 4.2,
+     "at": 1.5,
      "gain_db": -12
     }
-   ],
-   "brief": "Salle d'audience vide, 1961, une cabine de verre au centre (Kling : travelling avant)"
+   ]
   },
   {
    "id": "S06",
@@ -341,26 +351,23 @@
    "lines": [
     "L08"
    ],
-   "src": "assets/img/S08.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S08_army_strapped.mp4",
+   "label": "ILLUSTRATION · 1966 · US ARMY",
    "sfx": [
     {
      "file": "assets/sfx/strap.wav",
      "at": 3.4,
      "gain_db": -6
     }
-   ],
-   "brief": "Poignet sanglé à l'accoudoir d'une chaise en bois, électrode (Kling : la sangle se resserre)"
+   ]
   },
   {
    "id": "S09",
    "lines": [
     "L09"
    ],
-   "src": "assets/img/S09.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "drift",
+   "src": "assets/archive/video/S09_sage_knob.mp4",
+   "label": "ILLUSTRATION · 1956 · PRELINGER",
    "transition": "cut",
    "sfx": [
     {
@@ -374,16 +381,15 @@
      "gain_db": -12
     }
    ],
-   "brief": "Main du « professeur » sur une manette, silhouette en blouse grise derrière"
+   "src_in": 2.5
   },
   {
    "id": "S10",
    "lines": [
     "L10"
    ],
-   "src": "assets/img/S10.png",
-   "label": "ARCHIVE À INTÉGRER · GÉNÉRATEUR",
-   "motion": "push_in",
+   "src": "assets/archive/video/S10_army_instrument.mp4",
+   "label": "ILLUSTRATION · 1966 · US ARMY",
    "sfx": [
     {
      "file": "assets/sfx/switch_throw.wav",
@@ -407,17 +413,15 @@
     "at": 0.3,
     "dur": 2.8
    },
-   "brief": "ARCHIVE À INTÉGRER : photo du générateur de Milgram (Wikimedia Commons, CC BY-SA)",
-   "archive": "assets/archive/shock_generator.webp"
+   "src_in": 0.8
   },
   {
    "id": "S11",
    "lines": [
     "L11"
    ],
-   "src": "assets/img/S11.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "static",
+   "src": "assets/free/S11_wall.mp4",
+   "label": "ILLUSTRATION · TEXTURE POLY HAVEN",
    "transition": "fadeblack",
    "sfx": [
     {
@@ -431,7 +435,7 @@
      "gain_db": -6
     }
    ],
-   "brief": "Mur nu d'un labo des années 60, lampe grillagée (Kling : la poussière tombe à chaque coup)"
+   "push": 0.03
   },
   {
    "id": "S12",
@@ -439,9 +443,8 @@
     "L12",
     "L13"
    ],
-   "src": "assets/img/S12.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S12_emotions_lab.mp4",
+   "label": "ILLUSTRATION · 1950 · PRELINGER",
    "sfx": [
     {
      "file": "assets/sfx/fluo_hum.wav",
@@ -455,33 +458,30 @@
     "at": 4.6,
     "dur": 3.4,
     "y": 760
-   },
-   "brief": "L'expérimentateur de dos, blouse grise, immobile (Kling : push-in très lent)"
+   }
   },
   {
    "id": "S13",
    "lines": [
     "L14"
    ],
-   "src": "assets/img/S13.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S13_army_face.mp4",
+   "label": "ILLUSTRATION · 1966 · US ARMY",
    "card": {
     "text": "0",
     "sub": "ARRÊT AVANT 300 VOLTS",
     "at": 0.3,
     "dur": 2.4
    },
-   "brief": "Gros plan sur une tempe en sueur, col de chemise 1961"
+   "src_in": 3.0
   },
   {
    "id": "S14",
    "lines": [
     "L15"
    ],
-   "src": "assets/img/S14.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S14_sage_toggle.mp4",
+   "label": "ILLUSTRATION · 1956 · PRELINGER",
    "transition": "fadeblack",
    "sfx": [
     {
@@ -506,16 +506,15 @@
     "at": 2.0,
     "dur": 2.8
    },
-   "brief": "La dernière manette s'abaisse, le voyant rouge s'allume (Kling)"
+   "src_in": 1.3
   },
   {
    "id": "S15",
    "lines": [
     "L16"
    ],
-   "src": "assets/img/S15.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S15_army_desk.mp4",
+   "label": "ILLUSTRATION · 1966 · US ARMY",
    "sfx": [
     {
      "file": "brand:sfx_reverse_swell",
@@ -523,7 +522,7 @@
      "gain_db": -10
     }
    ],
-   "brief": "La chaise vide, sangles défaites, porte entrouverte"
+   "src_in": 2.0
   },
   {
    "id": "S16",
@@ -557,9 +556,8 @@
    "lines": [
     "L18"
    ],
-   "src": "assets/img/S17.png",
-   "label": "RECONSTITUTION · À GÉNÉRER",
-   "motion": "push_in",
+   "src": "assets/archive/video/S17_emotions_face.mp4",
+   "label": "ILLUSTRATION · 1950 · PRELINGER",
    "sfx": [
     {
      "file": "brand:sfx_riser",
@@ -567,7 +565,7 @@
      "gain_db": -10
     }
    ],
-   "brief": "Point de vue subjectif : votre main au-dessus d'une manette, un voyant doré (Kling)"
+   "src_in": 2.4
   }
  ]
 }

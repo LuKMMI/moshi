@@ -56,10 +56,14 @@ Découpage : 4 mots / 24 caractères maximum, coupure sur la ponctuation, jamais
 Chaque scène porte une étiquette en haut à gauche :
 - `RECONSTITUTION` pour toute image ou vidéo générée par IA ;
 - `ARCHIVE · <année> · <source>` pour un vrai document (photo d'époque, page de publication…), avec licence vérifiée
-  (domaine public ou licence libre, Wikimedia Commons en priorité), crédit dans la description.
+  (domaine public ou licence libre, Wikimedia Commons en priorité), crédit dans la description ;
+- `ILLUSTRATION · <source>` pour une vraie image ou un vrai film libre de droits qui ne montre pas l'événement lui-même
+  (film d'époque Prelinger, photo libre actuelle…), crédit dans la description.
 
 ## 6. Voix off
-- Moteur : ElevenLabs v4 via Higgsfield (`elevenlabs_v4`), stability 0,5.
+- Moteur : **ElevenLabs en direct** (compte du propriétaire, pas Higgsfield), stability 0,5. Confirmation du propriétaire
+  avant chaque génération payante. Les identifiants ci-dessous sont ceux des voix testées via Higgsfield (19/12/2026) :
+  retrouver la voix équivalente sur ElevenLabs.
 - **Narrateur par défaut : Gideon** (`1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5`, F0 médiane ≈ 95 Hz, la plus grave testée).
   Alternatives graves : Harrison `573e5163-59b3-4926-aab1-951ef2985f81` (106 Hz), Sterling
   `dc382508-c8bd-443c-8cb2-46e57b8d2e6f` (109 Hz), Andre `f1e8226e-2248-4d5f-b43c-0a79e9949dbf` (111 Hz).

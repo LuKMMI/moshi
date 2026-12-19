@@ -52,13 +52,19 @@ productions/001-milgram/
 - SFX from earshot `make` (free), music: a drone written in numpy (see `productions/001-milgram/temp_music.py`).
 - Then build as in § 7. Never call the animatic a finished video; it stays private.
 
-## 3. Voiceover (Higgsfield `generate_audio_batch`)
-- model `elevenlabs_v4`, voice Gideon `1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5` (preset), stability 0.5, one item per line.
-  At most 6 jobs run at once: batches of ≤ 6, then `jobs_wait` (timeout ≤ 15 s, repeat).
-- Download each mp3 to `assets/vo/L01.mp3`… (CDN host allowed). Listen-check by measuring: a duration that is
-  absurd for the text means a misread, so regenerate that line only.
+## 3. Voiceover (ElevenLabs directly, never Higgsfield)
+- **Owner's rule: ask for confirmation before every use of credits, on any service** (voice, images, video, music),
+  with the item and its cost. Never generate the voice before the owner says so.
+- ElevenLabs API (`api.elevenlabs.io`, header `xi-api-key`, saved as a network secret of the environment):
+  `POST /v1/text-to-speech/<voice_id>`, model `eleven_multilingual_v2` (French), stability 0.5, one call per line.
+  The Higgsfield voice ids in the bible are Higgsfield presets, not ElevenLabs ids: find the ElevenLabs voice first.
+- Save each mp3 to `assets/vo/L01.mp3`… Check by measuring: a duration absurd for the text means a misread,
+  so redo that line only (after asking, if it costs).
 
 ## 4. Visuals
+- **Free first** (owner's rule): for each scene, search Wikimedia Commons, Internet Archive (Prelinger), NARA and
+  Openverse before any generation; keep only licences that allow commercial use and modification (PD, CC0, CC BY,
+  CC BY-SA). Real footage that does not show the event itself is labelled `ILLUSTRATION · <source>`, never `ARCHIVE`.
 - Reconstructions: `generate_image_batch`, model `nano_banana_pro`, aspect 9:16, resolution 2k, prompt =
   scene description + the style suffix from the bible §8. Batches of ≤ 6. Real people: silhouettes, hands, objects,
   places, backs or out-of-focus faces, never a face passed off as authentic.

@@ -16,3 +16,5 @@ __pycache__/
 
 # graphify build cache
 graphify-out/cache/
+productions/*/assets/archive/video/*.mpeg
+productions/*/assets/free/polyhaven_*
