@@ -200,7 +200,7 @@ def engraved(m, strength=0.35, scale=9.0):
 
 
 def import_bust():
-    bpy.ops.import_scene.gltf(filepath=str(BASE / "marble_bust_01_1k.gltf"))
+    bpy.ops.import_scene.gltf(filepath=str(BASE / "marble_bust_01_1k.gltf"), merge_vertices=True)  # glTF splits UV seams: unmerged, smoothing opens them into slits
     ob = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
     me = ob.data
     me.transform(ob.matrix_world)
@@ -419,7 +419,7 @@ def tube(name, pts, radius, mat, cyclic=False, coll="COL-jester"):
 
 # ---------------------------------------------------------------- v3: head core and Venetian mask
 def mask_top(x):
-    return 0.172 - 2.0 * x ** 2 + 0.016 * np.exp(-(x / 0.010) ** 2)  # forehead line, small central peak
+    return 0.162 - 2.0 * x ** 2 + 0.016 * np.exp(-(x / 0.010) ** 2)  # ends under the brim band, central peak
 
 
 def mask_half_width(z):
@@ -488,6 +488,7 @@ def build_head(me_src, M):
     forelock = (smoothstep(0.06, 0.03, np.abs(v[:, 0])) * smoothstep(ez + 0.025, ez + 0.05, v[:, 2])
                 * smoothstep(-0.02, -0.05, v[:, 1]))
     v = relax(v, ed, w * forelock, 200)
+    v = relax(v, ed, np.exp(-(v[:, 0] / 0.004) ** 2), 20)  # symmetrize leaves a kink on the midline: the shell folds there
     v = taubin(v, ed, np.ones(len(v)), 6)  # a polished cast, not skin
     v = stylize(v)
     set_verts(ob.data, v)
@@ -543,7 +544,9 @@ def level_cut(bm, f):
     bmesh.ops.delete(bm, geom=[fc for fc in bm.faces if max(vt[lay] for vt in fc.verts) > 0], context="FACES")
     bmesh.ops.delete(bm, geom=[vt for vt in bm.verts if not vt.link_faces], context="VERTS")
     bm.verts.layers.float.remove(lay)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=2.5e-4)  # cut points that landed on a vertex: no slivers
+    rim = {w for vt in bm.verts if vt.is_boundary for e in vt.link_edges for w in e.verts}
+    bmesh.ops.remove_doubles(bm, verts=list(rim), dist=2.5e-4)  # cut points that landed on a vertex: no slivers;
+    # only along the cut: elsewhere it would weld the closed lips into non-manifold edges
     bmesh.ops.dissolve_degenerate(bm, dist=1e-5, edges=bm.edges[:])
 
 
@@ -580,20 +583,25 @@ def build_mask(head, eyes, M):
     me = ob.data
     ed = edges_np(me)
     v = taubin(verts_np(me), ed, 1.0 - 0.7 * border, 10)  # polished: no scan ripples
-    mouth = (np.exp(-((v[:, 2] - 0.003) / 0.005) ** 2) * np.exp(-(v[:, 0] / 0.03) ** 4)
-             * smoothstep(-0.06, -0.08, v[:, 1]))
-    v = relax(v, ed, mouth * (1 - border), 15)  # a cast lip line, not a slit that would fold the shell
+    lips = (smoothstep(-0.02, -0.002, v[:, 2]) * smoothstep(0.046, 0.03, v[:, 2])
+            * smoothstep(0.046, 0.026, np.abs(v[:, 0])) * smoothstep(-0.07, -0.085, v[:, 1]))
+    v = relax(v, ed, lips * (1 - border), 6)  # soften the scan, keep the lips' shape
     set_verts(me, v)
     set_verts(me, v + vertex_normals(me) * 0.002)
-    hv = verts_np(head.data)  # under the mask the head recedes 3 mm, so it can never show through the polished shell
+    hv = verts_np(head.data)  # under the mask the head recedes 7 mm, so it can never show through the polished shell
     ha = np.mod(np.arctan2(hv[:, 2] - c[1], hv[:, 0] - c[0]), 2 * np.pi)
     rr = np.hypot(hv[:, 0] - c[0], hv[:, 2] - c[1]) - np.interp(ha, np.r_[ang, 2 * np.pi], np.r_[R, R[0]])
-    hv[:, 1] += 0.003 * smoothstep(0.004, -0.004, rr) * (hv[:, 1] < 0)  # straight back: along normals it would fold
+    hv[:, 1] += 0.007 * smoothstep(0.004, -0.004, rr) * (hv[:, 1] < 0)  # straight back: along normals it would fold
     set_verts(head.data, hv)
     so = ob.modifiers.new("shell", "SOLIDIFY")
     so.thickness, so.offset = 0.0035, 1.0  # no even offset: it spikes at the sharp eye corners
+    vg = ob.vertex_groups.new(name="shell_thickness")  # a 3.5 mm offset folds into beads in creases tighter than that
+    for i, w in enumerate(1.0 - 0.88 * lips):
+        vg.add([i], float(w), "REPLACE")
+    so.vertex_group, so.thickness_vertex_group = vg.name, 0.0  # so the lips get a 0.4 mm shell
     bake(ob)
     me = ob.data
+    set_verts(me, taubin(verts_np(me), edges_np(me), np.ones(len(me.vertices)), 5))  # creases and cut edges: no zigzag
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     me.use_auto_smooth, me.auto_smooth_angle = True, math.radians(35)
     me.materials.append(M["void"])  # the eye holes' walls and the shell's back go black: deep, empty eyes
@@ -601,6 +609,11 @@ def build_mask(head, eyes, M):
     nrm = np.array([tuple(q.normal) for q in me.polygons])
     walls = (almond_g(cen[:, 0], cen[:, 2], eyes) < 0.004) & (nrm[:, 1] > -0.35)
     me.polygons.foreach_set("material_index", walls.astype(int).tolist())
+    hm = head.data  # the eyeballs behind the holes go black too: no gunmetal glint in the void
+    hm.materials.append(M["void"])
+    hc = np.array([tuple(q.center) for q in hm.polygons])
+    hm.polygons.foreach_set("material_index", ((almond_g(hc[:, 0], hc[:, 2], eyes) < 0.006)
+                                               & (hc[:, 1] < 0)).astype(int).tolist())
     bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
     for side, tag in ((1, "L"), (-1, "R")):
         rim = project_front(almond(eyes, side, n=90, grow=0.002), bvh, lift=0.0004)  # clear of the hole's wall
@@ -620,7 +633,7 @@ def azimuth(p):
 
 def brim_z(phi):
     """Lower edge of the bonnet: across the brow, over the temples and ears, down to the nape."""
-    a = np.abs(phi)
+    a = np.abs(np.mod(phi + np.pi, 2 * np.pi) - np.pi)  # any angle convention: the ring builder runs 0..2pi
     return 0.152 - 0.03 * smoothstep(0.35, 1.25, a) - 0.115 * smoothstep(1.75, 2.8, a)  # a hood at the back
 
 
@@ -953,8 +966,8 @@ def build_body(head, M):
     neck.modifiers.new("sub", "SUBSURF").levels = 1
     bake(neck)
     secs = [(-0.105, 0.056, 0.055, 2.0), (-0.13, 0.11, 0.075, 2.2), (-0.155, 0.17, 0.09, 2.5),
-            (-0.18, 0.2, 0.1, 2.6), (-0.215, 0.205, 0.102, 2.6), (-0.28, 0.18, 0.098, 2.4),
-            (-0.38, 0.15, 0.092, 2.2), (-0.6, 0.142, 0.09, 2.2), (-0.95, 0.142, 0.09, 2.2)]  # on down into the mist
+            (-0.18, 0.2, 0.1, 2.6), (-0.215, 0.208, 0.104, 2.7), (-0.28, 0.2, 0.104, 2.6),
+            (-0.38, 0.188, 0.1, 2.5), (-0.6, 0.18, 0.098, 2.4), (-0.95, 0.18, 0.098, 2.4)]  # a bust, on into the mist
     torso = loft("GEO-torso", [superellipse(a, b, z, 160, e, cy) for z, a, b, e in secs], M["gunmetal"])
     torso.modifiers.new("sub", "SUBSURF").levels = 2
     bake(torso)

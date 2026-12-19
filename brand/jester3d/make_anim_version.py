@@ -32,10 +32,11 @@ def lighten():
         ob.data.bevel_resolution, ob.data.resolution_u = 1, 2
         dg.update()
         me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
-        name, coll = ob.name, ob.users_collection[0]
+        name, coll, mw = ob.name, ob.users_collection[0], ob.matrix_world.copy()
         bpy.data.objects.remove(ob)
         new = bpy.data.objects.new(name, me)
         coll.objects.link(new)
+        new.matrix_world = mw  # bell bands and loops hang from their bell: local coordinates
     for name, target in FACES.items():
         ob = bpy.data.objects[name]
         if len(ob.data.polygons) > target:
@@ -135,7 +136,9 @@ def skin(rig, chains):
             weight(ob, {"head": 1.0})
         mod = ob.modifiers.new("rig", "ARMATURE")
         mod.object = rig
+        mw = ob.matrix_world.copy()  # bell bands and loops were children of their bell: keep them on it
         ob.parent = rig
+        ob.matrix_world = mw
 
 
 def idle(rig, frames=120):

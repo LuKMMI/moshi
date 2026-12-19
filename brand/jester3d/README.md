@@ -28,12 +28,13 @@ fluted gunmetal neck, polished chrome, black gunmetal and a touch of aged gold, 
     python3 brand/jester3d/make_engraving.py                         # engraving.png (rinceau + card suits)
     blender -b -P brand/jester3d/build_jester.py -- build              # jester3d.blend, about 1 min
     blender -b -P brand/jester3d/build_jester.py -- preview /tmp/p face,front   # + quick QA renders
-    blender -b brand/jester3d/jester3d.blend -P brand/jester3d/render_views.py  # renders/v3/, about 30 min
+    blender -b brand/jester3d/jester3d.blend -P brand/jester3d/render_views.py  # renders/v3/, about 1 h
     blender -b brand/jester3d/jester3d.blend -P brand/jester3d/make_anim_version.py
                                                                      # jester3d_anim.blend + .glb
 
 Blender 4.0, Cycles on CPU (4 cores). This build has no OpenImageDenoise: finals use 384 samples, then OpenCV
-non-local means. Needs numpy and scipy in Blender's Python. The `.blend` and `.glb` files are gitignored (rebuildable).
+non-local means. Needs numpy and scipy in Blender's Python. If a build stalls (a BLAS thread deadlock was seen once),
+run it with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` in front. The `.blend` and `.glb` files are gitignored (rebuildable).
 
 Scene organisation: `COL-jester` (GEO- meshes, MAT- materials), `COL-lights` (LGT- strips and softboxes, FX- mist
 cards), `COL-cameras` (CAM-front, three_quarter, profile, face, full, hero_916), `COL-helpers` (hidden: lobe spines).
