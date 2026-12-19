@@ -126,32 +126,33 @@ Ajouter à chaque prompt le suffixe de style de la bible (§ 8). Règle commune 
 | *Option* : S07 en reconstitution IA, si l'annonce de 1961 reste introuvable | 1 image Nano Banana Pro | ≈ 2,5 crédits Higgsfield, après accord |
 | **Total** | | **0 crédit Higgsfield** (≈ 149 dans la version tout-IA prévue au départ) |
 
-## 7. Durées mesurées (animatique du 19/12/2026, voix Piper temporaire)
+## 7. Durées mesurées (animatique du 19/12/2026, voix Piper temporaire, images libres)
 
-**Total : 86,6 s, plus l'outro, soit 90,9 s.** C'est la limite haute des 90 s.
-- Si la voix Gideon est plus lente, couper la seconde phrase de L05 (« Une question… »), soit −3 s environ.
+**Total : 87,5 s, plus l'outro, soit 91,8 s.** C'est 1,8 s au-dessus de la limite de 90 s.
+- La voix ElevenLabs fixera les vraies durées. Si elle dépasse encore, supprimer L05b (« Une question… », environ −4 s) ou raccourcir les pauses.
 - Mix : −14,1 LUFS intégrés, conforme à la cible.
 
-| Scène | Début → fin (s) | Durée | Remarque Kling |
-|---|---|---|---|
-| S01 | 0,0 → 6,2 | 6,2 | 5 s ralenti (≤ 1,6×) |
-| S02 | 6,2 → 10,9 | 4,8 | |
-| S03 | 10,9 → 12,5 | 1,6 | |
-| S04 | 12,5 → 14,8 | 2,3 | |
-| S05 | 14,8 → 22,2 | 7,3 | 5 s ralenti |
-| S06 | 22,2 → 25,3 | 3,2 | |
-| S07 | 25,3 → 30,3 | 4,9 | |
-| S08 | 30,3 → 36,0 | 5,7 | 5 s ralenti |
-| S09 | 36,0 → 40,3 | 4,3 | |
-| S10 | 40,3 → 44,3 | 4,0 | |
-| S11 | 44,3 → 52,3 | 8,0 | 5 s ralenti à la limite : prévoir 1 s d'image fixe en fin |
-| S12 | 52,3 → 62,1 | 9,9 | **Kling 10 s** (sinon l'image se fige 2 s) |
-| S13 | 62,1 → 64,8 | 2,6 | |
-| S14 | 64,8 → 69,2 | 4,4 | 5 s |
-| S15 | 69,2 → 75,0 | 5,8 | Ken Burns |
-| S16 | 75,0 → 81,8 | 6,9 | |
-| S17 | 81,8 → 86,6 | 4,7 | 5 s |
+| Scène | Début → fin (s) | Durée |
+|---|---|---|
+| S01 | 0,0 → 6,3 | 6,3 |
+| S02 | 6,3 → 11,0 | 4,7 |
+| S03 | 11,0 → 12,5 | 1,6 |
+| S04 | 12,5 → 14,8 | 2,3 |
+| S05a | 14,8 → 18,1 | 3,3 |
+| S05b | 18,1 → 22,0 | 3,9 |
+| S06 | 22,0 → 25,2 | 3,1 |
+| S07 | 25,2 → 30,1 | 5,0 |
+| S08 | 30,1 → 36,0 | 5,9 |
+| S09 | 36,0 → 40,4 | 4,4 |
+| S10 | 40,4 → 45,2 | 4,8 |
+| S11 | 45,2 → 53,2 | 8,0 |
+| S12 | 53,2 → 63,1 | 9,9 |
+| S13 | 63,1 → 65,6 | 2,5 |
+| S14 | 65,6 → 70,1 | 4,4 |
+| S15 | 70,1 → 75,8 | 5,7 |
+| S16 | 75,8 → 82,7 | 6,9 |
+| S17 | 82,7 → 87,5 | 4,8 |
 
-**Silences de musique vérifiés dans le mix :**
-- « Ils se trompaient. » (10,9–12,3 s) ;
-- après les derniers coups contre le mur (49,5–52,3 s).
+**Silences de musique** (calculés par `temp_music.py` à partir de la timeline) :
+- « Ils se trompaient. » ;
+- après les derniers coups contre le mur, jusqu'à L12.
