@@ -13,7 +13,7 @@ in French. The owner sends a subject and Claude produces the whole finished vide
   - `temp_voice.py` / `animatic_cards.py`: free animatic (Piper temp voice, placeholder and archive cards)
   - `archive_clip.py`: cuts a passage of an archive film (local or Internet Archive URL) into a vertical B&W clip
   - `fx.py`: dust overlay
-- `brand/jester3d/`: candidate 3D chrome Jester with three extensions (Blender script, free, not official until the owner approves)
+- `brand/jester3d/`: candidate 3D chrome Jester v3, built from the owner's reference sheet (Blender scripts, free, not official until the owner approves)
 - Python deps: numpy, pillow, scipy, soundfile, opencv-python-headless, fonttools, praat-parselmouth
   (`pip install …` if missing). ffmpeg needs libass. Fonts: copy `brand/fonts/*` to `~/.fonts` and run `fc-cache`.
 

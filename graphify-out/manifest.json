@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797687769.265835,
-    "seen": 1797687770.4694428,
-    "ast_hash": "ecbaeb3d6372e9532c626e33e2b02ac6",
+    "mtime": 1797693952.3424916,
+    "seen": 1797693960.7590826,
+    "ast_hash": "666fd2d3744fd53ff755993efabfc822",
     "semantic_hash": ""
   },
   "brand/BRAND_BIBLE.md": {
@@ -726,9 +726,9 @@
     "semantic_hash": ""
   },
   "brand/jester3d/build_jester.py": {
-    "mtime": 1797687739.8011203,
-    "seen": 1797687770.4694173,
-    "ast_hash": "7776dfb996c3c30243f75af1b2cc6deb",
+    "mtime": 1797693746.4527595,
+    "seen": 1797693960.7590506,
+    "ast_hash": "fa1ceeae312e3617e0c871c0c9cb9c82",
     "semantic_hash": ""
   },
   "brand/jester3d/make_engraving.py": {
@@ -738,15 +738,75 @@
     "semantic_hash": ""
   },
   "brand/jester3d/README.md": {
-    "mtime": 1797687769.2692049,
-    "seen": 1797687770.4694464,
-    "ast_hash": "c615ba1c5e4e493a198580c23bfc93b3",
+    "mtime": 1797693949.3704913,
+    "seen": 1797693960.7590864,
+    "ast_hash": "20d7502ae191cc803a1e59713dcb987e",
     "semantic_hash": ""
   },
   "brand/jester3d/engraving.png": {
     "mtime": 1797684946.201037,
     "seen": 1797687770.4694567,
     "ast_hash": "f3326c51c548a14e8ce18d8029d78ba3",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/make_anim_version.py": {
+    "mtime": 1797693878.9156895,
+    "seen": 1797693960.7590544,
+    "ast_hash": "72fc48e9d2a957e07d8cda29b5f276b5",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/render_views.py": {
+    "mtime": 1797693053.946438,
+    "seen": 1797693960.7590587,
+    "ast_hash": "5034daeb84e895fd313840e71716316b",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/reference/jester_reference_sheet.png": {
+    "mtime": 1797688707.4407475,
+    "seen": 1797693960.7590997,
+    "ast_hash": "ea32d4cca3b1ebec2bfe3ecc91eaf0ed",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/reference/ref_details.png": {
+    "mtime": 1797688707.7772605,
+    "seen": 1797693960.759101,
+    "ast_hash": "c2dcc12ac65956abd4dd2636753742ef",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/reference/ref_front.png": {
+    "mtime": 1797688707.6532605,
+    "seen": 1797693960.7591019,
+    "ast_hash": "88eca42f7becd87a5390a8e65d8810d2",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/reference/ref_silhouettes.png": {
+    "mtime": 1797688707.8172605,
+    "seen": 1797693960.7591033,
+    "ast_hash": "2c53476907ca517526cb7406d4b0fcbe",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/reference/ref_views.png": {
+    "mtime": 1797688707.7212605,
+    "seen": 1797693960.7591045,
+    "ast_hash": "df31f6af3da2a32de5798fb26b15cbf6",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/jester3d_candidate_916.png": {
+    "mtime": 1797688223.3612318,
+    "seen": 1797693960.7591054,
+    "ast_hash": "0938212c6be3edc26b214cb2099f69cc",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/jester3d_candidate_sq.png": {
+    "mtime": 1797688485.9092474,
+    "seen": 1797693960.7591069,
+    "ast_hash": "817948ee358ecddf7da57f8501fd0a28",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/renders/v3/jester3d_face.png": {
+    "mtime": 1797693388.990458,
+    "seen": 1797693960.7591076,
+    "ast_hash": "273ba72f955bfb3b26107442856695ca",
     "semantic_hash": ""
   }
 }
