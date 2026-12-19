@@ -4,6 +4,7 @@
   "2": "MASTER PROMPT — THE JESTER ARCHIVE (règles du propriétaire de la chaîne)",
   "3": "THE JESTER ARCHIVE — Bible de marque & de production",
   "4": "THE JESTER ARCHIVE — production d'un épisode",
+  "5": "build_jester.py",
   "6": "animatic_cards.py",
   "7": "THE JESTER ARCHIVE",
   "8": ".claude/CLAUDE.md",
@@ -12,5 +13,13 @@
   "11": "numpy",
   "12": "DOSSIER N°001 : publication (ébauche)",
   "13": "DOSSIER N°001 : L'expérience de Milgram, recherche et vérification",
-  "14": "DOSSIER N°001 : L'expérience de Milgram, script, storyboard, prompts et son"
+  "14": "DOSSIER N°001 : L'expérience de Milgram, script, storyboard, prompts et son",
+  "15": "build_cowl",
+  "16": "emitter",
+  "17": "build_face",
+  "18": "link",
+  "19": "mesh_obj",
+  "20": "face_opening",
+  "21": "3D chrome Jester: candidate v2 (three extensions)",
+  "22": "blender_mcp_start.py"
 }

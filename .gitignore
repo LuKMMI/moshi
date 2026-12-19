@@ -18,3 +18,8 @@ __pycache__/
 graphify-out/cache/
 productions/*/assets/archive/video/*.mpeg
 productions/*/assets/free/polyhaven_*
+
+# 3D Jester: Poly Haven downloads (re-fetched by build_jester.py) and the rebuildable .blend
+brand/jester3d/base/
+brand/jester3d/*.blend
+brand/jester3d/*.blend1

@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "tools/jester/build_video.py": {
-    "mtime": 1797615377.1319094,
-    "seen": 1797673137.5095801,
-    "ast_hash": "8cceee61d8b9754416e7e55b1c043f4a",
+    "mtime": 1797683602.5505648,
+    "seen": 1797687770.4694364,
+    "ast_hash": "72d2803eeb4bc7d8d7d6daa77e9e5109",
     "semantic_hash": ""
   },
   "tools/jester/common.py": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797683146.6080124,
-    "seen": 1797683227.654296,
-    "ast_hash": "5c3b859117f13a9b859f3f7f5b1cd517",
+    "mtime": 1797687769.265835,
+    "seen": 1797687770.4694428,
+    "ast_hash": "ecbaeb3d6372e9532c626e33e2b02ac6",
     "semantic_hash": ""
   },
   "brand/BRAND_BIBLE.md": {
@@ -270,15 +270,15 @@
     "semantic_hash": ""
   },
   "productions/001-milgram/out/timeline.json": {
-    "mtime": 1797683023.980368,
-    "seen": 1797683227.6542635,
-    "ast_hash": "0dc0b003a86adbb06c49f7c18527c535",
+    "mtime": 1797684280.420164,
+    "seen": 1797687770.4694245,
+    "ast_hash": "9fade7547eaba927de6bf6583804fae5",
     "semantic_hash": ""
   },
   "productions/001-milgram/production.json": {
-    "mtime": 1797683220.835006,
-    "seen": 1797683227.6542666,
-    "ast_hash": "a255cc8f48070e1e1669487fbf989508",
+    "mtime": 1797683240.7335021,
+    "seen": 1797687770.4694257,
+    "ast_hash": "8104f4ccf94f6821ec1715a3310dc967",
     "semantic_hash": ""
   },
   "productions/001-milgram/temp_music.py": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "productions/001-milgram/script.md": {
-    "mtime": 1797683140.1752288,
-    "seen": 1797683227.654305,
-    "ast_hash": "11afa88681dd1e56c7e2ae5e57b27f0c",
+    "mtime": 1797684360.0847669,
+    "seen": 1797687770.4694495,
+    "ast_hash": "e322fd292b41b1983cff0e6745927003",
     "semantic_hash": ""
   },
   "productions/001-milgram/assets/archive/Stanley_Milgram_1954.jpg": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "productions/001-milgram/out/contact_sheet.jpg": {
-    "mtime": 1797680075.101288,
-    "seen": 1797683227.6543498,
-    "ast_hash": "87c2b39a99743524ff2c5849e8417728",
+    "mtime": 1797684280.4129975,
+    "seen": 1797687770.4694788,
+    "ast_hash": "6cc0f4b7c10719c767a4dfb0932f317b",
     "semantic_hash": ""
   },
   "productions/001-milgram/assets/sfx/buzz.wav": {
@@ -720,9 +720,33 @@
     "semantic_hash": ""
   },
   "productions/001-milgram/out/animatique_preview.mp4": {
-    "mtime": 1797680164.2765267,
-    "seen": 1797683227.6544805,
-    "ast_hash": "96c148bb73f1a0d941230fe05047cf02",
+    "mtime": 1797684345.0530012,
+    "seen": 1797687770.4695356,
+    "ast_hash": "d297e3b60605959dab0b145228d9bb30",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/build_jester.py": {
+    "mtime": 1797687739.8011203,
+    "seen": 1797687770.4694173,
+    "ast_hash": "7776dfb996c3c30243f75af1b2cc6deb",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/make_engraving.py": {
+    "mtime": 1797684945.9245126,
+    "seen": 1797687770.4694195,
+    "ast_hash": "9c8c603d05ecd3e82dd47b966c6adf20",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/README.md": {
+    "mtime": 1797687769.2692049,
+    "seen": 1797687770.4694464,
+    "ast_hash": "c615ba1c5e4e493a198580c23bfc93b3",
+    "semantic_hash": ""
+  },
+  "brand/jester3d/engraving.png": {
+    "mtime": 1797684946.201037,
+    "seen": 1797687770.4694567,
+    "ast_hash": "f3326c51c548a14e8ce18d8029d78ba3",
     "semantic_hash": ""
   }
 }
