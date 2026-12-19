@@ -60,15 +60,15 @@
     "semantic_hash": ""
   },
   ".claude/skills/jester-archive/SKILL.md": {
-    "mtime": 1797615610.473613,
-    "seen": 1797673137.509586,
-    "ast_hash": "d6381503598e93f1c49e9e224d86ddde",
+    "mtime": 1797679385.143892,
+    "seen": 1797679402.4317908,
+    "ast_hash": "c38f9385f3d8777e8cd6f2e90329dc94",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797676683.3077316,
-    "seen": 1797676688.550993,
-    "ast_hash": "7b512f4027706109c753e3f2815fdae6",
+    "mtime": 1797679385.215892,
+    "seen": 1797679402.431792,
+    "ast_hash": "b3afb15548865c9b7765d5e33bd69db2",
     "semantic_hash": ""
   },
   "brand/BRAND_BIBLE.md": {
@@ -267,6 +267,342 @@
     "mtime": 1797675749.855676,
     "seen": 1797676688.5509763,
     "ast_hash": "c302f0a9c39be4be2fdebf58a68a1e33",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/out/timeline.json": {
+    "mtime": 1797679302.786578,
+    "seen": 1797679402.4317634,
+    "ast_hash": "2ec968481274b80ebb892102c282137a",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/production.json": {
+    "mtime": 1797679349.9313457,
+    "seen": 1797679402.4317667,
+    "ast_hash": "d48a6bc0f3d38a854a23997535d1ccef",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/temp_music.py": {
+    "mtime": 1797678575.243844,
+    "seen": 1797679402.4317687,
+    "ast_hash": "9d5d1eb45458c20c6c146f134609e65b",
+    "semantic_hash": ""
+  },
+  "tools/jester/animatic_cards.py": {
+    "mtime": 1797679349.8971453,
+    "seen": 1797679402.4317806,
+    "ast_hash": "852ac5f5f1abb14204b1427d9e50224d",
+    "semantic_hash": ""
+  },
+  "tools/jester/temp_voice.py": {
+    "mtime": 1797678395.4711916,
+    "seen": 1797679402.4317884,
+    "ast_hash": "43c88d264563dd05885a8b5df23013c0",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/publish.md": {
+    "mtime": 1797679225.1998827,
+    "seen": 1797679402.4317966,
+    "ast_hash": "aa322c365e85b0c2993f5e28527dd5d3",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/research.md": {
+    "mtime": 1797677907.8585901,
+    "seen": 1797679402.4317975,
+    "ast_hash": "4222ad14ed44d8a36b82bc02fcfb555b",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/script.md": {
+    "mtime": 1797678450.1225471,
+    "seen": 1797679402.4317985,
+    "ast_hash": "83ee5efc54b43b04e9ff4c180b8eb818",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/archive/Stanley_Milgram_1954.jpg": {
+    "mtime": 1797677812.7397988,
+    "seen": 1797679402.43181,
+    "ast_hash": "4d2795fc0121d323e7c4b96e7dc14a48",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/archive/Stanley_Milgram_1974.jpg": {
+    "mtime": 1797677838.9278002,
+    "seen": 1797679402.4318109,
+    "ast_hash": "13397b225df429534303c711d4c5599c",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/archive/linsly_chittenden.jpg": {
+    "mtime": 1797677844.3038006,
+    "seen": 1797679402.431812,
+    "ast_hash": "fde0445fe10a5d23af437ed02868f947",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S01.png": {
+    "mtime": 1797679350.2158902,
+    "seen": 1797679402.4318128,
+    "ast_hash": "38d8f004aad27181d1621b4409af82a8",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S02.png": {
+    "mtime": 1797679350.35989,
+    "seen": 1797679402.431814,
+    "ast_hash": "b536c1bdb947f8d147e78a7cc482d834",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S03.png": {
+    "mtime": 1797679350.4958901,
+    "seen": 1797679402.431815,
+    "ast_hash": "32883519205d31ea9da7ddc27df4f81c",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S04.png": {
+    "mtime": 1797679351.09189,
+    "seen": 1797679402.431816,
+    "ast_hash": "2502000f866ceadbc100f87edf4780e4",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S05.png": {
+    "mtime": 1797679351.1758902,
+    "seen": 1797679402.431817,
+    "ast_hash": "a37457fc28286f57b205730cef7ca6fb",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S06.png": {
+    "mtime": 1797679351.5478902,
+    "seen": 1797679402.4318182,
+    "ast_hash": "639722aedd9b22f761371caf585709cd",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S07.png": {
+    "mtime": 1797679351.6198902,
+    "seen": 1797679402.4318192,
+    "ast_hash": "84921878465ee8bfecec445352e4cafd",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S08.png": {
+    "mtime": 1797679351.6958902,
+    "seen": 1797679402.4318204,
+    "ast_hash": "a73adb33c0104e708c686f98fe7f4914",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S09.png": {
+    "mtime": 1797679351.77589,
+    "seen": 1797679402.4318216,
+    "ast_hash": "50d83a434ff351afb91db7a48dcfe7c4",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S10.png": {
+    "mtime": 1797679351.89189,
+    "seen": 1797679402.4318225,
+    "ast_hash": "488d0d8734d404b6b3bcd6d57558696d",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S11.png": {
+    "mtime": 1797679352.0158901,
+    "seen": 1797679402.4318233,
+    "ast_hash": "b595d79d1fab74ce3d52dab7cb2431a7",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S12.png": {
+    "mtime": 1797679352.1358902,
+    "seen": 1797679402.4318247,
+    "ast_hash": "d41d92434700d95733de8481ada6f75a",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S13.png": {
+    "mtime": 1797679352.2478902,
+    "seen": 1797679402.4318256,
+    "ast_hash": "5801cbcf2935a56cfe51ea298f16bf96",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S14.png": {
+    "mtime": 1797679352.3358903,
+    "seen": 1797679402.4318268,
+    "ast_hash": "74bbd6f7d2e4f9de789c39ef7cebd323",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S15.png": {
+    "mtime": 1797679352.4158902,
+    "seen": 1797679402.4318278,
+    "ast_hash": "db055959f1b2a27df5216c118e547cff",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S16.png": {
+    "mtime": 1797679352.8358903,
+    "seen": 1797679402.4318287,
+    "ast_hash": "b6d9321b0eb61249fa316964fb6676ab",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/img/S17.png": {
+    "mtime": 1797679352.9278903,
+    "seen": 1797679402.4318297,
+    "ast_hash": "85c498d1ba2ceebbe06b7784e4289033",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/out/contact_sheet.jpg": {
+    "mtime": 1797679302.7758873,
+    "seen": 1797679402.431831,
+    "ast_hash": "11f4cf12ca9b393d0fe0d6b63e5d619c",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/music/temp_drone.mp3": {
+    "mtime": 1797679356.6838903,
+    "seen": 1797679402.431857,
+    "ast_hash": "ed6fd545d38e51259f8342e44d308b5e",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/buzz.wav": {
+    "mtime": 1797679356.7305357,
+    "seen": 1797679402.431858,
+    "ast_hash": "b998f4167e5efed05a36621fd8f0d62b",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/fluo_hum.wav": {
+    "mtime": 1797678153.7198188,
+    "seen": 1797679402.4318593,
+    "ast_hash": "81056215c4f2e9e93e8fd3ea6c6a2769",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/newspaper.wav": {
+    "mtime": 1797678172.3856132,
+    "seen": 1797679402.43186,
+    "ast_hash": "97aac6fb5ff5384d95b819c1022a89d5",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/pencil.wav": {
+    "mtime": 1797678154.2286415,
+    "seen": 1797679402.431861,
+    "ast_hash": "93ced28600e74e7f87bceec19522e370",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/strap.wav": {
+    "mtime": 1797678172.193651,
+    "seen": 1797679402.431862,
+    "ast_hash": "5f5f237e4663420f0783a4c5101b9183",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/switch_throw.wav": {
+    "mtime": 1797678170.9232273,
+    "seen": 1797679402.4318628,
+    "ast_hash": "dccad546419eb96c83f635ee734e994b",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/wall_pound_2.wav": {
+    "mtime": 1797678172.060833,
+    "seen": 1797679402.4318638,
+    "ast_hash": "d9f83c45ee2fcde64a3b5d5e9200f65e",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/sfx/wall_pound_3.wav": {
+    "mtime": 1797678171.9193594,
+    "seen": 1797679402.4318647,
+    "ast_hash": "77f800b4ad6448f9f30c49f5c970ba46",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L01.wav": {
+    "mtime": 1797678452.2638366,
+    "seen": 1797679402.431866,
+    "ast_hash": "9ebc9f83c042110e5cbe555ca5bcb0b8",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L02.wav": {
+    "mtime": 1797678454.723837,
+    "seen": 1797679402.4318666,
+    "ast_hash": "2c47b6b65c9edd24ea3e91de3c1b5313",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L03.wav": {
+    "mtime": 1797678456.759837,
+    "seen": 1797679402.4318674,
+    "ast_hash": "e8f62d6fc9b861ae91c0c4938aee4ef1",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L04.wav": {
+    "mtime": 1797678458.559837,
+    "seen": 1797679402.4318697,
+    "ast_hash": "7dc03107cb47ac595b088c22bd46dec7",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L05.wav": {
+    "mtime": 1797678461.1358373,
+    "seen": 1797679402.4318707,
+    "ast_hash": "42a417fd10ab93363009a48cd9241ab2",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L06.wav": {
+    "mtime": 1797678463.1518373,
+    "seen": 1797679402.4318714,
+    "ast_hash": "8ba0d324f8550f07938e7117ecce9a63",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L07.wav": {
+    "mtime": 1797678465.3878374,
+    "seen": 1797679402.4318724,
+    "ast_hash": "f35c465704c9176e0d05ef730394527c",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L08.wav": {
+    "mtime": 1797678467.7318375,
+    "seen": 1797679402.4318733,
+    "ast_hash": "1b8c5dd671a5b54ce2bb95c9a5d3c994",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L09.wav": {
+    "mtime": 1797678470.1158378,
+    "seen": 1797679402.4318743,
+    "ast_hash": "a11e0dab9f56383530ef23dff246e416",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L10.wav": {
+    "mtime": 1797678471.663838,
+    "seen": 1797679402.4318752,
+    "ast_hash": "6f7fd61f3409ebce49640723f6af35a2",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L11.wav": {
+    "mtime": 1797678473.863838,
+    "seen": 1797679402.4318764,
+    "ast_hash": "b863a383b2dc6b699331ff110ecc6aa3",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L12.wav": {
+    "mtime": 1797678475.539838,
+    "seen": 1797679402.4318774,
+    "ast_hash": "fd35cde94c480899226382be14e70071",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L13.wav": {
+    "mtime": 1797678477.9438381,
+    "seen": 1797679402.4318783,
+    "ast_hash": "053b8eda670807e0a270f28571a4dd78",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L14.wav": {
+    "mtime": 1797678480.2438383,
+    "seen": 1797679402.4318795,
+    "ast_hash": "e9bf7d2989f8f19912c58fd75b0181a3",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L15.wav": {
+    "mtime": 1797678482.2878385,
+    "seen": 1797679402.4318805,
+    "ast_hash": "411acb08a187eb6f960ae55973ec62c2",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L16.wav": {
+    "mtime": 1797678484.7998385,
+    "seen": 1797679402.4318814,
+    "ast_hash": "4c088439b1d35323ef84084a4eb95021",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L17.wav": {
+    "mtime": 1797678486.8358388,
+    "seen": 1797679402.4318824,
+    "ast_hash": "07a46edc16abdb08c709186ea5d55762",
+    "semantic_hash": ""
+  },
+  "productions/001-milgram/assets/vo_temp/L18.wav": {
+    "mtime": 1797678488.6078389,
+    "seen": 1797679402.4318836,
+    "ast_hash": "b65ce8c53f57366236fe0d1b15c3c168",
     "semantic_hash": ""
   }
 }

@@ -5,9 +5,13 @@
   "3": "THE JESTER ARCHIVE — Bible de marque & de production",
   "4": "THE JESTER ARCHIVE — production d'un épisode",
   "5": "build_subtitles",
-  "6": "sys",
+  "6": "animatic_cards.py",
   "7": "THE JESTER ARCHIVE",
   "8": ".claude/CLAUDE.md",
   "9": "fetch.sh",
-  "10": "hf_put.sh"
+  "10": "hf_put.sh",
+  "11": "numpy",
+  "12": "DOSSIER N°001 : publication (ébauche)",
+  "13": "DOSSIER N°001 : L'expérience de Milgram, recherche et vérification",
+  "14": "DOSSIER N°001 : L'expérience de Milgram, script, storyboard, prompts et son"
 }

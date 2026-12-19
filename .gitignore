@@ -3,6 +3,8 @@ productions/*/out/scenes/
 productions/*/out/vo/
 productions/*/out/picture.mp4
 productions/*/out/*.wav
+# full-quality render (~160 MB, over GitHub's 100 MB limit): sent to the owner, a light preview is committed
+productions/*/out/final.mp4
 productions/_test/out/
 
 # rejected Jester drafts (still in the Higgsfield generation history)

@@ -1,0 +1,573 @@
+{
+ "dossier": "DOSSIER N°001",
+ "kicker": "L'expérience de Milgram",
+ "lead_in": 0.35,
+ "tail": 1.6,
+ "_note": "ANIMATIQUE : voix Piper temporaire (assets/vo_temp), cartons à la place des plans IA, musique drone maison. Pour la version finale : audio -> assets/vo/Lxx.mp3 (Gideon), src des scènes R -> assets/img|vid.",
+ "music": {
+  "file": "assets/music/temp_drone.mp3",
+  "gain_db": -17
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Quatre cent cinquante volts. Combien d'hommes ordinaires iraient jusque-là… sur un simple ordre ?",
+   "audio": "assets/vo_temp/L01.wav",
+   "pause": 0.4,
+   "emphasis": [
+    "cinquante",
+    "volts.",
+    "ordre"
+   ]
+  },
+  {
+   "id": "L02",
+   "text": "Des étudiants de Yale ont répondu : trois sur cent, au maximum.",
+   "audio": "assets/vo_temp/L02.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "trois",
+    "maximum."
+   ]
+  },
+  {
+   "id": "L03",
+   "text": "Ils se trompaient.",
+   "audio": "assets/vo_temp/L03.wav",
+   "pause": 0.7,
+   "emphasis": [
+    "trompaient."
+   ]
+  },
+  {
+   "id": "L04",
+   "text": "Yale, 1961.",
+   "audio": "assets/vo_temp/L04.wav",
+   "pause": 0.35,
+   "emphasis": [
+    "1961."
+   ]
+  },
+  {
+   "id": "L05",
+   "text": "Quelques mois plus tôt s'ouvrait le procès d'Adolf Eichmann. Une question : peut-on commettre l'horreur… simplement en obéissant ?",
+   "audio": "assets/vo_temp/L05.wav",
+   "pause": 0.4,
+   "emphasis": [
+    "Eichmann.",
+    "obéissant"
+   ]
+  },
+  {
+   "id": "L06",
+   "text": "Le psychologue Stanley Milgram veut savoir.",
+   "audio": "assets/vo_temp/L06.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "Milgram"
+   ]
+  },
+  {
+   "id": "L07",
+   "text": "Il recrute quarante hommes ordinaires, pour une prétendue étude sur la mémoire.",
+   "audio": "assets/vo_temp/L07.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "quarante",
+    "mémoire."
+   ]
+  },
+  {
+   "id": "L08",
+   "text": "Chacun devient « professeur ». À côté, un « élève » est attaché à une chaise électrique.",
+   "audio": "assets/vo_temp/L08.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "électrique."
+   ]
+  },
+  {
+   "id": "L09",
+   "text": "À chaque erreur : une décharge. Toujours plus forte.",
+   "audio": "assets/vo_temp/L09.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "décharge."
+   ]
+  },
+  {
+   "id": "L10",
+   "text": "Trente manettes. Les deux dernières : XXX.",
+   "audio": "assets/vo_temp/L10.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "XXX."
+   ]
+  },
+  {
+   "id": "L11",
+   "text": "À trois cents volts, l'élève frappe contre le mur. Encore, après trois cent quinze. Puis… plus rien.",
+   "audio": "assets/vo_temp/L11.wav",
+   "pause": 0.9,
+   "emphasis": [
+    "rien."
+   ]
+  },
+  {
+   "id": "L12",
+   "text": "Les hommes tremblent, transpirent. Ils se tournent vers l'homme en blouse grise.",
+   "audio": "assets/vo_temp/L12.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "grise."
+   ]
+  },
+  {
+   "id": "L13",
+   "text": "« L'expérience exige que vous continuiez. » « Vous n'avez pas le choix. »",
+   "audio": "assets/vo_temp/L13.wav",
+   "pause": 0.45,
+   "emphasis": [
+    "choix."
+   ]
+  },
+  {
+   "id": "L14",
+   "text": "Aucun ne s'arrête avant trois cents volts.",
+   "audio": "assets/vo_temp/L14.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "Aucun"
+   ]
+  },
+  {
+   "id": "L15",
+   "text": "Vingt-six sur quarante vont jusqu'au bout. Soixante-cinq pour cent.",
+   "audio": "assets/vo_temp/L15.wav",
+   "pause": 0.6,
+   "emphasis": [
+    "Vingt-six",
+    "Soixante-cinq"
+   ]
+  },
+  {
+   "id": "L16",
+   "text": "L'élève était un complice. Il ne recevait aucun choc. Mais eux… l'ignoraient.",
+   "audio": "assets/vo_temp/L16.wav",
+   "pause": 0.45,
+   "emphasis": [
+    "complice.",
+    "l'ignoraient."
+   ]
+  },
+  {
+   "id": "L17",
+   "text": "Contestée, elle a été reproduite en 2009, jusqu'à cent cinquante volts : mêmes résultats, ou presque.",
+   "audio": "assets/vo_temp/L17.wav",
+   "pause": 0.45,
+   "emphasis": [
+    "presque."
+   ]
+  },
+  {
+   "id": "L18",
+   "text": "Et vous… à combien de volts vous seriez-vous arrêté ?",
+   "audio": "assets/vo_temp/L18.wav",
+   "pause": 0.3,
+   "emphasis": [
+    "volts"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "lines": [
+    "L01"
+   ],
+   "src": "assets/img/S01.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "transition": "cut",
+   "sfx": [
+    {
+     "file": "assets/sfx/buzz.wav",
+     "at": 0.0,
+     "gain_db": -14
+    },
+    {
+     "file": "assets/sfx/switch_throw.wav",
+     "at": 1.0,
+     "gain_db": -8
+    }
+   ],
+   "card": {
+    "text": "450 V",
+    "at": 0.4,
+    "dur": 2.4
+   },
+   "brief": "Gros plan : un index hésite au-dessus des manettes en bakélite, voyants rouges (Kling : le doigt tremble)"
+  },
+  {
+   "id": "S02",
+   "lines": [
+    "L02"
+   ],
+   "src": "assets/img/S02.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "transition": "cut",
+   "sfx": [
+    {
+     "file": "assets/sfx/pencil.wav",
+     "at": 0.2,
+     "gain_db": -16
+    }
+   ],
+   "card": {
+    "text": "0 à 3 %",
+    "sub": "PRÉVU PAR DES ÉTUDIANTS DE YALE",
+    "at": 1.6,
+    "dur": 2.6
+   },
+   "brief": "Main d'étudiant, crayon au-dessus d'un questionnaire des années 60"
+  },
+  {
+   "id": "S03",
+   "lines": [
+    "L03"
+   ],
+   "src": "assets/img/S03.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "static",
+   "transition": "fadeblack",
+   "sfx": [
+    {
+     "file": "brand:sfx_impact",
+     "at": 0.1,
+     "gain_db": -6
+    }
+   ],
+   "brief": "Plan large du générateur dans le noir, une lumière rasante sur les 30 manettes"
+  },
+  {
+   "id": "S04",
+   "lines": [
+    "L04"
+   ],
+   "src": "assets/img/S04.png",
+   "label": "PHOTO RÉCENTE · YALE",
+   "motion": "pan_up",
+   "sfx": [
+    {
+     "file": "brand:sfx_whoosh",
+     "at": 0.0,
+     "gain_db": -12
+    }
+   ],
+   "card": {
+    "text": "1961",
+    "sub": "UNIVERSITÉ YALE",
+    "at": 0.3,
+    "dur": 2.2
+   },
+   "archive": "assets/archive/linsly_chittenden.jpg"
+  },
+  {
+   "id": "S05",
+   "lines": [
+    "L05"
+   ],
+   "src": "assets/img/S05.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "brand:sfx_reverse_swell",
+     "at": 4.2,
+     "gain_db": -12
+    }
+   ],
+   "brief": "Salle d'audience vide, 1961, une cabine de verre au centre (Kling : travelling avant)"
+  },
+  {
+   "id": "S06",
+   "lines": [
+    "L06"
+   ],
+   "src": "assets/img/S06.png",
+   "label": "ARCHIVE · 1954 · DOMAINE PUBLIC",
+   "motion": "push_in",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "sfx": [
+    {
+     "file": "brand:sfx_card_flick",
+     "at": 0.1,
+     "gain_db": -10
+    }
+   ],
+   "archive": "assets/archive/Stanley_Milgram_1954.jpg"
+  },
+  {
+   "id": "S07",
+   "lines": [
+    "L07"
+   ],
+   "src": "assets/img/S07.png",
+   "label": "ARCHIVE À INTÉGRER · 1961",
+   "motion": "pan_down",
+   "sfx": [
+    {
+     "file": "assets/sfx/newspaper.wav",
+     "at": 0.1,
+     "gain_db": -10
+    }
+   ],
+   "card": {
+    "text": "40",
+    "sub": "HOMMES DE 20 À 50 ANS",
+    "at": 0.4,
+    "dur": 2.4
+   },
+   "brief": "ARCHIVE À INTÉGRER : l'annonce de recrutement de 1961 (Wikimedia Commons, domaine public)",
+   "archive": "assets/archive/Milgram_Experiment_advertising.png"
+  },
+  {
+   "id": "S08",
+   "lines": [
+    "L08"
+   ],
+   "src": "assets/img/S08.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "sfx": [
+    {
+     "file": "assets/sfx/strap.wav",
+     "at": 3.4,
+     "gain_db": -6
+    }
+   ],
+   "brief": "Poignet sanglé à l'accoudoir d'une chaise en bois, électrode (Kling : la sangle se resserre)"
+  },
+  {
+   "id": "S09",
+   "lines": [
+    "L09"
+   ],
+   "src": "assets/img/S09.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "drift",
+   "transition": "cut",
+   "sfx": [
+    {
+     "file": "assets/sfx/switch_throw.wav",
+     "at": 1.2,
+     "gain_db": -6
+    },
+    {
+     "file": "assets/sfx/buzz.wav",
+     "at": 1.25,
+     "gain_db": -12
+    }
+   ],
+   "brief": "Main du « professeur » sur une manette, silhouette en blouse grise derrière"
+  },
+  {
+   "id": "S10",
+   "lines": [
+    "L10"
+   ],
+   "src": "assets/img/S10.png",
+   "label": "ARCHIVE À INTÉGRER · GÉNÉRATEUR",
+   "motion": "push_in",
+   "sfx": [
+    {
+     "file": "assets/sfx/switch_throw.wav",
+     "at": 0.4,
+     "gain_db": -9
+    },
+    {
+     "file": "assets/sfx/switch_throw.wav",
+     "at": 0.9,
+     "gain_db": -8
+    },
+    {
+     "file": "assets/sfx/switch_throw.wav",
+     "at": 1.4,
+     "gain_db": -6
+    }
+   ],
+   "card": {
+    "text": "15 – 450 V",
+    "sub": "30 MANETTES",
+    "at": 0.3,
+    "dur": 2.8
+   },
+   "brief": "ARCHIVE À INTÉGRER : photo du générateur de Milgram (Wikimedia Commons, CC BY-SA)",
+   "archive": "assets/archive/shock_generator.webp"
+  },
+  {
+   "id": "S11",
+   "lines": [
+    "L11"
+   ],
+   "src": "assets/img/S11.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "static",
+   "transition": "fadeblack",
+   "sfx": [
+    {
+     "file": "assets/sfx/wall_pound_3.wav",
+     "at": 1.6,
+     "gain_db": -3
+    },
+    {
+     "file": "assets/sfx/wall_pound_2.wav",
+     "at": 4.0,
+     "gain_db": -6
+    }
+   ],
+   "brief": "Mur nu d'un labo des années 60, lampe grillagée (Kling : la poussière tombe à chaque coup)"
+  },
+  {
+   "id": "S12",
+   "lines": [
+    "L12",
+    "L13"
+   ],
+   "src": "assets/img/S12.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "sfx": [
+    {
+     "file": "assets/sfx/fluo_hum.wav",
+     "at": 0.0,
+     "gain_db": -12
+    }
+   ],
+   "card": {
+    "text": "{\\fs78\\i1}« The experiment requires\\Nthat you continue. »",
+    "sub": "TEXTE ORIGINAL · MILGRAM, 1963",
+    "at": 4.6,
+    "dur": 3.4,
+    "y": 760
+   },
+   "brief": "L'expérimentateur de dos, blouse grise, immobile (Kling : push-in très lent)"
+  },
+  {
+   "id": "S13",
+   "lines": [
+    "L14"
+   ],
+   "src": "assets/img/S13.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "card": {
+    "text": "0",
+    "sub": "ARRÊT AVANT 300 VOLTS",
+    "at": 0.3,
+    "dur": 2.4
+   },
+   "brief": "Gros plan sur une tempe en sueur, col de chemise 1961"
+  },
+  {
+   "id": "S14",
+   "lines": [
+    "L15"
+   ],
+   "src": "assets/img/S14.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "transition": "fadeblack",
+   "sfx": [
+    {
+     "file": "assets/sfx/switch_throw.wav",
+     "at": 0.2,
+     "gain_db": -4
+    },
+    {
+     "file": "assets/sfx/buzz.wav",
+     "at": 0.25,
+     "gain_db": -10
+    },
+    {
+     "file": "brand:sfx_impact",
+     "at": 2.1,
+     "gain_db": -5
+    }
+   ],
+   "card": {
+    "text": "65 %",
+    "sub": "SONT ALLÉS JUSQU'À 450 V",
+    "at": 2.0,
+    "dur": 2.8
+   },
+   "brief": "La dernière manette s'abaisse, le voyant rouge s'allume (Kling)"
+  },
+  {
+   "id": "S15",
+   "lines": [
+    "L16"
+   ],
+   "src": "assets/img/S15.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "sfx": [
+    {
+     "file": "brand:sfx_reverse_swell",
+     "at": 2.6,
+     "gain_db": -10
+    }
+   ],
+   "brief": "La chaise vide, sangles défaites, porte entrouverte"
+  },
+  {
+   "id": "S16",
+   "lines": [
+    "L17"
+   ],
+   "src": "assets/img/S16.png",
+   "label": "ARCHIVE · 1974 · DOMAINE PUBLIC",
+   "motion": "pan_down",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "sfx": [
+    {
+     "file": "brand:sfx_paper",
+     "at": 0.1,
+     "gain_db": -12
+    }
+   ],
+   "card": {
+    "text": "2009",
+    "sub": "REPRODUITE JUSQU'À 150 V",
+    "at": 2.0,
+    "dur": 2.4
+   },
+   "archive": "assets/archive/Stanley_Milgram_1974.jpg"
+  },
+  {
+   "id": "S17",
+   "lines": [
+    "L18"
+   ],
+   "src": "assets/img/S17.png",
+   "label": "RECONSTITUTION · À GÉNÉRER",
+   "motion": "push_in",
+   "sfx": [
+    {
+     "file": "brand:sfx_riser",
+     "at": 1.0,
+     "gain_db": -10
+    }
+   ],
+   "brief": "Point de vue subjectif : votre main au-dessus d'une manette, un voyant doré (Kling)"
+  }
+ ]
+}

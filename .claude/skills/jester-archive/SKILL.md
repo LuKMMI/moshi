@@ -44,6 +44,14 @@ productions/001-milgram/
 - Storyboard table per scene: n° | lines | duration | visual (ARCHIVE or RECONSTITUTION) | shot | camera movement |
   light | mood | effects/SFX | transition. Target 12–18 scenes, 3–6 s each, never two similar images.
 
+### Free animatic first (0 credits) when the owner wants drafts before spending
+- `python3 tools/jester/temp_voice.py productions/<slug>`: Piper voice, one wav per line, written to each line's
+  "audio" (point them at `assets/vo_temp/Lxx.wav`). Piper at 1.0 runs about as fast as a calm narrator: real timing.
+- `python3 tools/jester/animatic_cards.py productions/<slug>`: a "PLAN À GÉNÉRER" card from each scene's `brief` where
+  no picture exists yet, and each scene's `archive` document laid out whole on a 9:16 card.
+- SFX from earshot `make` (free), music: a drone written in numpy (see `productions/001-milgram/temp_music.py`).
+- Then build as in § 7. Never call the animatic a finished video; it stays private.
+
 ## 3. Voiceover (Higgsfield `generate_audio_batch`)
 - model `elevenlabs_v4`, voice Gideon `1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5` (preset), stability 0.5, one item per line.
   At most 6 jobs run at once: batches of ≤ 6, then `jobs_wait` (timeout ≤ 15 s, repeat).
