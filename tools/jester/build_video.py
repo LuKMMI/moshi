@@ -276,7 +276,7 @@ def render_image(src, dst, dur, motion="push_in", focus=(0.5, 0.5)):
     h, w = img.shape[:2]
     c0 = c0 or focus
     c1 = c1 or focus
-    n = max(1, round(dur * FPS))
+    n = clip_frames(dur)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *x264_args(crf=12, preset="veryfast"),
                           str(dst)], stdin=subprocess.PIPE)
@@ -295,6 +295,11 @@ def render_image(src, dst, dur, motion="push_in", focus=(0.5, 0.5)):
     p.wait()
 
 
+def clip_frames(dur):
+    # one spare frame: xfade drops a clip's surplus, but a clip one frame short stops the whole chain there
+    return math.ceil(dur * FPS) + 1
+
+
 def render_video(src, dst, dur, src_in=0.0, push=0.05):
     avail = duration(src) - src_in
     speed = 1.0
@@ -305,7 +310,7 @@ def render_video(src, dst, dur, src_in=0.0, push=0.05):
     vf = (f"setpts=(PTS-STARTPTS)/{speed:.4f},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
           f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={dur:.3f},"
           f"scale=w='trunc({W}*{z}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H}:(iw-ow)/2:(ih-oh)/2,setsar=1")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{src_in}", "-i", str(src), "-vf", vf, "-t", f"{dur:.3f}",
+    run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{src_in}", "-i", str(src), "-vf", vf, "-frames:v", str(clip_frames(dur)),
          "-an", *x264_args(crf=12, preset="veryfast"), str(dst)])
 
 
@@ -368,6 +373,8 @@ def main(prod_dir):
               f"subtitles={out / 'subtitles.ass'}:fontsdir={FONTS},format=yuv420p[v]")
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]",
          "-t", f"{total:.3f}", *x264_args(crf=14, preset="medium"), str(out / "picture.mp4")])
+    got = duration(out / "picture.mp4")
+    assert got > total - 0.1, f"picture is {got:.2f}s, timeline {total:.2f}s: a scene clip ran short and stopped the xfade chain"
 
     print("5/6 audio")
     build_mix(prod, base, out, scenes, total)
