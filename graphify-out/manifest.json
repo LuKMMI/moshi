@@ -1,0 +1,266 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1797673111.9470768,
+    "seen": 1797673137.5095637,
+    "ast_hash": "083822d0abbf48c5500710401ce951da",
+    "semantic_hash": ""
+  },
+  "productions/_test/production.json": {
+    "mtime": 1797615144.7543805,
+    "seen": 1797673137.509573,
+    "ast_hash": "75fc89456b8aaadbedc8b82502cd1132",
+    "semantic_hash": ""
+  },
+  "tools/fetch.sh": {
+    "mtime": 1797614364.4193316,
+    "seen": 1797673137.5095758,
+    "ast_hash": "02f2ed61f50fd58acb6c42686ef1eab3",
+    "semantic_hash": ""
+  },
+  "tools/hf_put.sh": {
+    "mtime": 1797614501.6975734,
+    "seen": 1797673137.5095775,
+    "ast_hash": "dd26ea6dbc2893c4f2a646484e0050f8",
+    "semantic_hash": ""
+  },
+  "tools/jester/build_outro.py": {
+    "mtime": 1797614974.8873615,
+    "seen": 1797673137.509579,
+    "ast_hash": "caed88471c275a8dc06b2ce01b6d3974",
+    "semantic_hash": ""
+  },
+  "tools/jester/build_video.py": {
+    "mtime": 1797615377.1319094,
+    "seen": 1797673137.5095801,
+    "ast_hash": "8cceee61d8b9754416e7e55b1c043f4a",
+    "semantic_hash": ""
+  },
+  "tools/jester/common.py": {
+    "mtime": 1797614815.8295846,
+    "seen": 1797673137.5095813,
+    "ast_hash": "d4f39a6b0fd60f2d73572a0aa1d20575",
+    "semantic_hash": ""
+  },
+  "tools/jester/fx.py": {
+    "mtime": 1797614834.0095854,
+    "seen": 1797673137.5095825,
+    "ast_hash": "628905d4deaebdc240a2f97f5d6ea456",
+    "semantic_hash": ""
+  },
+  "tools/jester/sfx.py": {
+    "mtime": 1797614896.7051156,
+    "seen": 1797673137.5095842,
+    "ast_hash": "0e3cb86e3195d46d790c3099c58bae86",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1797673111.9513805,
+    "seen": 1797673137.509585,
+    "ast_hash": "9b31786b637be3c13978bec4c2330752",
+    "semantic_hash": ""
+  },
+  ".claude/skills/jester-archive/SKILL.md": {
+    "mtime": 1797615610.473613,
+    "seen": 1797673137.509586,
+    "ast_hash": "d6381503598e93f1c49e9e224d86ddde",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797673111.945619,
+    "seen": 1797673137.5095878,
+    "ast_hash": "9d3dd13e9c84e5a48bb48c4c83d02b1f",
+    "semantic_hash": ""
+  },
+  "brand/BRAND_BIBLE.md": {
+    "mtime": 1797615624.3409493,
+    "seen": 1797673137.5095892,
+    "ast_hash": "36cf3d615ddca30a7b44fe82ad9c327d",
+    "semantic_hash": ""
+  },
+  "brand/MASTER_PROMPT.md": {
+    "mtime": 1797615423.1550262,
+    "seen": 1797673137.509591,
+    "ast_hash": "4b801b1e7d3080b3b527c46de762871d",
+    "semantic_hash": ""
+  },
+  "brand/fonts/OFL.txt": {
+    "mtime": 1797614183.8479645,
+    "seen": 1797673137.5095918,
+    "ast_hash": "6085761d4b4b031541e48038b5701c6f",
+    "semantic_hash": ""
+  },
+  "readme.txt": {
+    "mtime": 1797613615.5945678,
+    "seen": 1797673137.509593,
+    "ast_hash": "c02834c6c53bb8ce9a0307fcc43ec0d5",
+    "semantic_hash": ""
+  },
+  "brand/jester/card_a.png": {
+    "mtime": 1797614367.2375686,
+    "seen": 1797673137.5095942,
+    "ast_hash": "2155d33e5dae36c52d2d571d409c4d52",
+    "semantic_hash": ""
+  },
+  "brand/jester/card_b.png": {
+    "mtime": 1797614367.8855686,
+    "seen": 1797673137.5095952,
+    "ast_hash": "e2b0ed5133f90b84a839f09a279b47e7",
+    "semantic_hash": ""
+  },
+  "brand/jester/jester_master_front.png": {
+    "mtime": 1797614364.4249668,
+    "seen": 1797673137.5095963,
+    "ast_hash": "aadd061a59efbf2c691ee56892c336a3",
+    "semantic_hash": ""
+  },
+  "brand/jester/jester_sheet.png": {
+    "mtime": 1797614365.4455686,
+    "seen": 1797673137.5095975,
+    "ast_hash": "dca6e6ef8e31129005ea9b79d2dd1c1d",
+    "semantic_hash": ""
+  },
+  "brand/jester/outro_end_a.png": {
+    "mtime": 1797614366.1615686,
+    "seen": 1797673137.5095985,
+    "ast_hash": "050eb1efa554aefc95743f58c89e9f3f",
+    "semantic_hash": ""
+  },
+  "brand/jester/outro_end_b.png": {
+    "mtime": 1797614366.6935685,
+    "seen": 1797673137.5095997,
+    "ast_hash": "aec891ebc3dfd5585b8d6bc7dff9bb66",
+    "semantic_hash": ""
+  },
+  "brand/jester/outro_reveal_start.png": {
+    "mtime": 1797614404.92957,
+    "seen": 1797673137.509601,
+    "ast_hash": "f504e7c2cc1071f4c82f2825a0b43729",
+    "semantic_hash": ""
+  },
+  "brand/fx/dust_loop.mp4": {
+    "mtime": 1797614848.2495859,
+    "seen": 1797673137.5096018,
+    "ast_hash": "fd158c312581b70a051ad8cb5f79584a",
+    "semantic_hash": ""
+  },
+  "brand/outro/outro_master.mp4": {
+    "mtime": 1797614996.7615912,
+    "seen": 1797673137.5096028,
+    "ast_hash": "b9f112a9e2bcece2199278198ea17623",
+    "semantic_hash": ""
+  },
+  "brand/outro/src/shotA_card.mp4": {
+    "mtime": 1797614859.1535861,
+    "seen": 1797673137.509604,
+    "ast_hash": "776edc1305ba983353b0e6a1141e50fb",
+    "semantic_hash": ""
+  },
+  "brand/outro/src/shotB_reveal.mp4": {
+    "mtime": 1797614860.7095861,
+    "seen": 1797673137.5096056,
+    "ast_hash": "defbe973caf2397c2566d7e3dc44d28e",
+    "semantic_hash": ""
+  },
+  "brand/sound/jester_signature.wav": {
+    "mtime": 1797614897.5583456,
+    "seen": 1797673137.5096066,
+    "ast_hash": "0d49fd1048e15c773cc692c4e5200ef5",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_card_flick.wav": {
+    "mtime": 1797614897.8870933,
+    "seen": 1797673137.5096078,
+    "ast_hash": "7f0b9ab6f6c282d4ec4eaca7eb60bf5c",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_impact.wav": {
+    "mtime": 1797614897.8950508,
+    "seen": 1797673137.509609,
+    "ast_hash": "3a876245fdb7de485fc64e3ff19e1e2c",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_metal_hit.wav": {
+    "mtime": 1797614897.8975875,
+    "seen": 1797673137.50961,
+    "ast_hash": "50b21a6409782d0169e53ebedf21a431",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_paper.wav": {
+    "mtime": 1797614897.8889668,
+    "seen": 1797673137.509611,
+    "ast_hash": "d32d1e060b51adeb380b568385e3d7f1",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_reverse_swell.wav": {
+    "mtime": 1797614897.9077282,
+    "seen": 1797673137.5096123,
+    "ast_hash": "c3a289228bfb8600f33f440037c33314",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_riser.wav": {
+    "mtime": 1797614897.9057992,
+    "seen": 1797673137.5096133,
+    "ast_hash": "f1a393ffb9fdeca4be05b6aa7693209d",
+    "semantic_hash": ""
+  },
+  "brand/sound/sfx_whoosh.wav": {
+    "mtime": 1797614897.8909836,
+    "seen": 1797673137.509615,
+    "ast_hash": "28a395c00ebd21f5e29621efa3c02c26",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/andre.mp3": {
+    "mtime": 1797614368.1615686,
+    "seen": 1797673137.509616,
+    "ast_hash": "ff1b7b9c073fc3a6a71f4f78fd2ba658",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/comparatif_voix_1-gideon_2-harrison_3-sterling_4-andre.mp3": {
+    "mtime": 1797615390.7896051,
+    "seen": 1797673137.5096169,
+    "ast_hash": "b7d0bc74e9dcb327bfab706fcb32b1bf",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/gideon.mp3": {
+    "mtime": 1797614368.7135687,
+    "seen": 1797673137.5096178,
+    "ast_hash": "6cf86caa9414852c39d82553c345c9e2",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/harrison.mp3": {
+    "mtime": 1797614369.5575686,
+    "seen": 1797673137.5096188,
+    "ast_hash": "ee977c0f3527519beb85539939f4ac80",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/julian.mp3": {
+    "mtime": 1797614557.1215754,
+    "seen": 1797673137.5096204,
+    "ast_hash": "494a95b6eda5753def8b5ee0c1afe592",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/onyx.mp3": {
+    "mtime": 1797614368.9975686,
+    "seen": 1797673137.5096211,
+    "ast_hash": "c669c11a1f0819eaa706428843dd264b",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/remy.mp3": {
+    "mtime": 1797614556.5135753,
+    "seen": 1797673137.5096226,
+    "ast_hash": "c5f10970d9a463c00e6c6a65321c30ca",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/sterling.mp3": {
+    "mtime": 1797614369.2775686,
+    "seen": 1797673137.5096233,
+    "ast_hash": "fffa7012288404cc7b8d6bd267291fe0",
+    "semantic_hash": ""
+  },
+  "brand/voice_tests/xavier.mp3": {
+    "mtime": 1797614368.4455686,
+    "seen": 1797673137.5096264,
+    "ast_hash": "4cae57d430d84de640ab437b684127cb",
+    "semantic_hash": ""
+  }
+}

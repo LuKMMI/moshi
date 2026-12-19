@@ -11,3 +11,6 @@ brand/jester/candidates/
 __pycache__/
 *.pyc
 .DS_Store
+
+# graphify build cache
+graphify-out/cache/
