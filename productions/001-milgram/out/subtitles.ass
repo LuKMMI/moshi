@@ -17,115 +17,117 @@ Style: CardSub,Inter SemiBold,44,&H00C5C2BF,&H00C5C2BF,&H38050505,&H00000000,0,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 2,0:00:00.29,0:00:01.46,Sub,,0,0,0,,{\blur7\fad(70,50)}Quatre cent {\c&H00558AA8}cinquante{\c&H00D6E2E8}
-Dialogue: 2,0:00:01.46,0:00:01.92,Sub,,0,0,0,,{\blur7\fad(70,50)}volts.
-Dialogue: 2,0:00:01.92,0:00:01.94,Sub,,0,0,0,,{\blur7\fad(70,50)}Combien d'hommes
-Dialogue: 2,0:00:01.94,0:00:01.97,Sub,,0,0,0,,{\blur7\fad(70,50)}ordinaires iraient
-Dialogue: 2,0:00:01.97,0:00:02.39,Sub,,0,0,0,,{\blur7\fad(70,50)}jusque-là…
-Dialogue: 2,0:00:02.39,0:00:05.43,Sub,,0,0,0,,{\blur7\fad(70,50)}sur un simple {\c&H00558AA8}ordre{\c&H00D6E2E8}
-Dialogue: 2,0:00:05.43,0:00:06.05,Sub,,0,0,0,,{\blur7\fad(70,50)}?
-Dialogue: 2,0:00:06.21,0:00:07.79,Sub,,0,0,0,,{\blur7\fad(70,50)}Des étudiants de Yale
-Dialogue: 2,0:00:07.79,0:00:08.93,Sub,,0,0,0,,{\blur7\fad(70,50)}ont répondu :
-Dialogue: 2,0:00:08.93,0:00:09.67,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}trois{\c&H00D6E2E8} sur cent,
-Dialogue: 2,0:00:09.67,0:00:10.90,Sub,,0,0,0,,{\blur7\fad(70,50)}au maximum.
-Dialogue: 2,0:00:10.96,0:00:12.11,Sub,,0,0,0,,{\blur7\fad(70,50)}Ils se trompaient.
-Dialogue: 2,0:00:12.57,0:00:13.30,Sub,,0,0,0,,{\blur7\fad(70,50)}Yale,
-Dialogue: 2,0:00:13.30,0:00:14.76,Sub,,0,0,0,,{\blur7\fad(70,50)}1961.
-Dialogue: 2,0:00:14.87,0:00:15.95,Sub,,0,0,0,,{\blur7\fad(70,50)}Quelques mois plus tôt
-Dialogue: 2,0:00:15.95,0:00:17.04,Sub,,0,0,0,,{\blur7\fad(70,50)}s'ouvrait le procès
-Dialogue: 2,0:00:17.04,0:00:17.90,Sub,,0,0,0,,{\blur7\fad(70,50)}d'Adolf Eichmann.
-Dialogue: 2,0:00:17.90,0:00:18.77,Sub,,0,0,0,,{\blur7\fad(70,50)}Une question :
-Dialogue: 2,0:00:18.77,0:00:19.73,Sub,,0,0,0,,{\blur7\fad(70,50)}peut-on commettre
-Dialogue: 2,0:00:19.73,0:00:20.16,Sub,,0,0,0,,{\blur7\fad(70,50)}l'horreur…
-Dialogue: 2,0:00:20.16,0:00:21.68,Sub,,0,0,0,,{\blur7\fad(70,50)}simplement en {\c&H00558AA8}obéissant{\c&H00D6E2E8}
-Dialogue: 2,0:00:21.68,0:00:22.05,Sub,,0,0,0,,{\blur7\fad(70,50)}?
-Dialogue: 2,0:00:22.21,0:00:23.82,Sub,,0,0,0,,{\blur7\fad(70,50)}Le psychologue Stanley
-Dialogue: 2,0:00:23.82,0:00:25.32,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Milgram{\c&H00D6E2E8} veut savoir.
-Dialogue: 2,0:00:25.38,0:00:26.44,Sub,,0,0,0,,{\blur7\fad(70,50)}Il recrute {\c&H00558AA8}quarante{\c&H00D6E2E8}
-Dialogue: 2,0:00:26.44,0:00:27.72,Sub,,0,0,0,,{\blur7\fad(70,50)}hommes ordinaires,
-Dialogue: 2,0:00:27.72,0:00:29.08,Sub,,0,0,0,,{\blur7\fad(70,50)}pour une prétendue étude
-Dialogue: 2,0:00:29.08,0:00:30.26,Sub,,0,0,0,,{\blur7\fad(70,50)}sur la mémoire.
-Dialogue: 2,0:00:30.32,0:00:31.22,Sub,,0,0,0,,{\blur7\fad(70,50)}Chacun devient «
-Dialogue: 2,0:00:31.22,0:00:31.93,Sub,,0,0,0,,{\blur7\fad(70,50)}professeur ».
-Dialogue: 2,0:00:31.93,0:00:32.52,Sub,,0,0,0,,{\blur7\fad(70,50)}À côté,
-Dialogue: 2,0:00:32.52,0:00:33.41,Sub,,0,0,0,,{\blur7\fad(70,50)}un « élève »
-Dialogue: 2,0:00:33.41,0:00:34.94,Sub,,0,0,0,,{\blur7\fad(70,50)}est attaché à une chaise
-Dialogue: 2,0:00:34.94,0:00:35.96,Sub,,0,0,0,,{\blur7\fad(70,50)}électrique.
-Dialogue: 2,0:00:36.02,0:00:37.42,Sub,,0,0,0,,{\blur7\fad(70,50)}À chaque erreur :
-Dialogue: 2,0:00:37.42,0:00:38.64,Sub,,0,0,0,,{\blur7\fad(70,50)}une décharge.
-Dialogue: 2,0:00:38.64,0:00:40.28,Sub,,0,0,0,,{\blur7\fad(70,50)}Toujours plus forte.
-Dialogue: 2,0:00:40.34,0:00:41.88,Sub,,0,0,0,,{\blur7\fad(70,50)}Trente manettes.
-Dialogue: 2,0:00:41.88,0:00:43.85,Sub,,0,0,0,,{\blur7\fad(70,50)}Les deux dernières :
-Dialogue: 2,0:00:43.85,0:00:44.30,Sub,,0,0,0,,{\blur7\fad(70,50)}XXX.
-Dialogue: 2,0:00:44.36,0:00:45.57,Sub,,0,0,0,,{\blur7\fad(70,50)}À trois cents volts,
-Dialogue: 2,0:00:45.57,0:00:47.76,Sub,,0,0,0,,{\blur7\fad(70,50)}l'élève frappe contre le mur.
-Dialogue: 2,0:00:47.76,0:00:48.67,Sub,,0,0,0,,{\blur7\fad(70,50)}Encore,
-Dialogue: 2,0:00:48.67,0:00:50.49,Sub,,0,0,0,,{\blur7\fad(70,50)}après trois cent quinze.
-Dialogue: 2,0:00:50.49,0:00:50.80,Sub,,0,0,0,,{\blur7\fad(70,50)}Puis…
-Dialogue: 2,0:00:50.80,0:00:51.65,Sub,,0,0,0,,{\blur7\fad(70,50)}plus rien.
-Dialogue: 2,0:00:52.31,0:00:53.68,Sub,,0,0,0,,{\blur7\fad(70,50)}Les hommes tremblent,
-Dialogue: 2,0:00:53.68,0:00:54.81,Sub,,0,0,0,,{\blur7\fad(70,50)}transpirent.
-Dialogue: 2,0:00:54.81,0:00:55.93,Sub,,0,0,0,,{\blur7\fad(70,50)}Ils se tournent vers
-Dialogue: 2,0:00:55.93,0:00:57.46,Sub,,0,0,0,,{\blur7\fad(70,50)}l'homme en blouse grise.
-Dialogue: 2,0:00:57.52,0:01:00.02,Sub,,0,0,0,,{\blur7\fad(70,50)}« L'expérience exige que vous continuiez.
-Dialogue: 2,0:01:00.02,0:01:00.94,Sub,,0,0,0,,{\blur7\fad(70,50)}» « Vous n'avez
-Dialogue: 2,0:01:00.94,0:01:01.59,Sub,,0,0,0,,{\blur7\fad(70,50)}pas le choix.
-Dialogue: 2,0:01:01.59,0:01:01.96,Sub,,0,0,0,,{\blur7\fad(70,50)}»
-Dialogue: 2,0:01:02.17,0:01:03.83,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Aucun{\c&H00D6E2E8} ne s'arrête avant
-Dialogue: 2,0:01:03.83,0:01:04.75,Sub,,0,0,0,,{\blur7\fad(70,50)}trois cents volts.
-Dialogue: 2,0:01:04.81,0:01:06.06,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Vingt-six{\c&H00D6E2E8} sur quarante
-Dialogue: 2,0:01:06.06,0:01:07.23,Sub,,0,0,0,,{\blur7\fad(70,50)}vont jusqu'au bout.
-Dialogue: 2,0:01:07.23,0:01:08.87,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Soixante-cinq{\c&H00D6E2E8} pour cent.
-Dialogue: 2,0:01:09.23,0:01:11.37,Sub,,0,0,0,,{\blur7\fad(70,50)}L'élève était un complice.
-Dialogue: 2,0:01:11.37,0:01:12.67,Sub,,0,0,0,,{\blur7\fad(70,50)}Il ne recevait aucun
-Dialogue: 2,0:01:12.67,0:01:12.98,Sub,,0,0,0,,{\blur7\fad(70,50)}choc.
-Dialogue: 2,0:01:12.98,0:01:13.49,Sub,,0,0,0,,{\blur7\fad(70,50)}Mais eux…
-Dialogue: 2,0:01:13.49,0:01:14.80,Sub,,0,0,0,,{\blur7\fad(70,50)}l'ignoraient.
-Dialogue: 2,0:01:15.01,0:01:15.56,Sub,,0,0,0,,{\blur7\fad(70,50)}Contestée,
-Dialogue: 2,0:01:15.56,0:01:17.00,Sub,,0,0,0,,{\blur7\fad(70,50)}elle a été reproduite
-Dialogue: 2,0:01:17.00,0:01:18.48,Sub,,0,0,0,,{\blur7\fad(70,50)}en 2009,
-Dialogue: 2,0:01:18.48,0:01:19.65,Sub,,0,0,0,,{\blur7\fad(70,50)}jusqu'à cent cinquante
-Dialogue: 2,0:01:19.65,0:01:19.95,Sub,,0,0,0,,{\blur7\fad(70,50)}volts :
-Dialogue: 2,0:01:19.95,0:01:20.87,Sub,,0,0,0,,{\blur7\fad(70,50)}mêmes résultats,
-Dialogue: 2,0:01:20.87,0:01:21.66,Sub,,0,0,0,,{\blur7\fad(70,50)}ou presque.
-Dialogue: 2,0:01:21.87,0:01:22.25,Sub,,0,0,0,,{\blur7\fad(70,50)}Et vous…
-Dialogue: 2,0:01:22.25,0:01:23.18,Sub,,0,0,0,,{\blur7\fad(70,50)}à combien de {\c&H00558AA8}volts{\c&H00D6E2E8}
-Dialogue: 2,0:01:23.18,0:01:24.48,Sub,,0,0,0,,{\blur7\fad(70,50)}vous seriez-vous arrêté
-Dialogue: 2,0:01:24.48,0:01:24.83,Sub,,0,0,0,,{\blur7\fad(70,50)}?
+Dialogue: 2,0:00:00.29,0:00:01.42,Sub,,0,0,0,,{\blur7\fad(70,50)}Quatre cent {\c&H00558AA8}cinquante{\c&H00D6E2E8}
+Dialogue: 2,0:00:01.42,0:00:01.88,Sub,,0,0,0,,{\blur7\fad(70,50)}volts.
+Dialogue: 2,0:00:01.88,0:00:01.89,Sub,,0,0,0,,{\blur7\fad(70,50)}Combien d'hommes
+Dialogue: 2,0:00:01.89,0:00:01.92,Sub,,0,0,0,,{\blur7\fad(70,50)}ordinaires iraient
+Dialogue: 2,0:00:01.92,0:00:02.50,Sub,,0,0,0,,{\blur7\fad(70,50)}jusque-là…
+Dialogue: 2,0:00:02.50,0:00:05.57,Sub,,0,0,0,,{\blur7\fad(70,50)}sur un simple {\c&H00558AA8}ordre{\c&H00D6E2E8}
+Dialogue: 2,0:00:05.57,0:00:06.19,Sub,,0,0,0,,{\blur7\fad(70,50)}?
+Dialogue: 2,0:00:06.35,0:00:07.91,Sub,,0,0,0,,{\blur7\fad(70,50)}Des étudiants de Yale
+Dialogue: 2,0:00:07.91,0:00:09.03,Sub,,0,0,0,,{\blur7\fad(70,50)}ont répondu :
+Dialogue: 2,0:00:09.03,0:00:09.75,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}trois{\c&H00D6E2E8} sur cent,
+Dialogue: 2,0:00:09.75,0:00:10.97,Sub,,0,0,0,,{\blur7\fad(70,50)}au maximum.
+Dialogue: 2,0:00:11.03,0:00:12.15,Sub,,0,0,0,,{\blur7\fad(70,50)}Ils se trompaient.
+Dialogue: 2,0:00:12.61,0:00:13.30,Sub,,0,0,0,,{\blur7\fad(70,50)}Yale,
+Dialogue: 2,0:00:13.30,0:00:14.79,Sub,,0,0,0,,{\blur7\fad(70,50)}1961.
+Dialogue: 2,0:00:14.90,0:00:15.95,Sub,,0,0,0,,{\blur7\fad(70,50)}Quelques mois plus tôt
+Dialogue: 2,0:00:15.95,0:00:17.00,Sub,,0,0,0,,{\blur7\fad(70,50)}s'ouvrait le procès
+Dialogue: 2,0:00:17.00,0:00:18.08,Sub,,0,0,0,,{\blur7\fad(70,50)}d'Adolf Eichmann.
+Dialogue: 2,0:00:18.19,0:00:18.97,Sub,,0,0,0,,{\blur7\fad(70,50)}Une question :
+Dialogue: 2,0:00:18.97,0:00:19.83,Sub,,0,0,0,,{\blur7\fad(70,50)}peut-on commettre
+Dialogue: 2,0:00:19.83,0:00:20.22,Sub,,0,0,0,,{\blur7\fad(70,50)}l'horreur…
+Dialogue: 2,0:00:20.22,0:00:21.59,Sub,,0,0,0,,{\blur7\fad(70,50)}simplement en {\c&H00558AA8}obéissant{\c&H00D6E2E8}
+Dialogue: 2,0:00:21.59,0:00:21.95,Sub,,0,0,0,,{\blur7\fad(70,50)}?
+Dialogue: 2,0:00:22.11,0:00:23.69,Sub,,0,0,0,,{\blur7\fad(70,50)}Le psychologue Stanley
+Dialogue: 2,0:00:23.69,0:00:25.16,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Milgram{\c&H00D6E2E8} veut savoir.
+Dialogue: 2,0:00:25.22,0:00:26.27,Sub,,0,0,0,,{\blur7\fad(70,50)}Il recrute {\c&H00558AA8}quarante{\c&H00D6E2E8}
+Dialogue: 2,0:00:26.27,0:00:27.54,Sub,,0,0,0,,{\blur7\fad(70,50)}hommes ordinaires,
+Dialogue: 2,0:00:27.54,0:00:28.93,Sub,,0,0,0,,{\blur7\fad(70,50)}pour une prétendue étude
+Dialogue: 2,0:00:28.93,0:00:30.14,Sub,,0,0,0,,{\blur7\fad(70,50)}sur la mémoire.
+Dialogue: 2,0:00:30.20,0:00:31.13,Sub,,0,0,0,,{\blur7\fad(70,50)}Chacun devient «
+Dialogue: 2,0:00:31.13,0:00:31.85,Sub,,0,0,0,,{\blur7\fad(70,50)}professeur ».
+Dialogue: 2,0:00:31.85,0:00:32.46,Sub,,0,0,0,,{\blur7\fad(70,50)}À côté,
+Dialogue: 2,0:00:32.46,0:00:33.38,Sub,,0,0,0,,{\blur7\fad(70,50)}un « élève »
+Dialogue: 2,0:00:33.38,0:00:34.96,Sub,,0,0,0,,{\blur7\fad(70,50)}est attaché à une chaise
+Dialogue: 2,0:00:34.96,0:00:36.00,Sub,,0,0,0,,{\blur7\fad(70,50)}électrique.
+Dialogue: 2,0:00:36.06,0:00:37.50,Sub,,0,0,0,,{\blur7\fad(70,50)}À chaque erreur :
+Dialogue: 2,0:00:37.50,0:00:38.76,Sub,,0,0,0,,{\blur7\fad(70,50)}une décharge.
+Dialogue: 2,0:00:38.76,0:00:40.43,Sub,,0,0,0,,{\blur7\fad(70,50)}Toujours plus forte.
+Dialogue: 2,0:00:40.49,0:00:42.15,Sub,,0,0,0,,{\blur7\fad(70,50)}Trente manettes.
+Dialogue: 2,0:00:42.15,0:00:44.27,Sub,,0,0,0,,{\blur7\fad(70,50)}Les deux dernières :
+Dialogue: 2,0:00:44.27,0:00:44.49,Sub,,0,0,0,,{\blur7\fad(70,50)}X,
+Dialogue: 2,0:00:44.49,0:00:44.72,Sub,,0,0,0,,{\blur7\fad(70,50)}X,
+Dialogue: 2,0:00:44.72,0:00:45.19,Sub,,0,0,0,,{\blur7\fad(70,50)}X.
+Dialogue: 2,0:00:45.25,0:00:46.47,Sub,,0,0,0,,{\blur7\fad(70,50)}À trois cents volts,
+Dialogue: 2,0:00:46.47,0:00:48.66,Sub,,0,0,0,,{\blur7\fad(70,50)}l'élève frappe contre le mur.
+Dialogue: 2,0:00:48.66,0:00:49.57,Sub,,0,0,0,,{\blur7\fad(70,50)}Encore,
+Dialogue: 2,0:00:49.57,0:00:51.40,Sub,,0,0,0,,{\blur7\fad(70,50)}après trois cent quinze.
+Dialogue: 2,0:00:51.40,0:00:51.71,Sub,,0,0,0,,{\blur7\fad(70,50)}Puis…
+Dialogue: 2,0:00:51.71,0:00:52.56,Sub,,0,0,0,,{\blur7\fad(70,50)}plus rien.
+Dialogue: 2,0:00:53.22,0:00:54.58,Sub,,0,0,0,,{\blur7\fad(70,50)}Les hommes tremblent,
+Dialogue: 2,0:00:54.58,0:00:55.73,Sub,,0,0,0,,{\blur7\fad(70,50)}transpirent.
+Dialogue: 2,0:00:55.73,0:00:56.87,Sub,,0,0,0,,{\blur7\fad(70,50)}Ils se tournent vers
+Dialogue: 2,0:00:56.87,0:00:58.43,Sub,,0,0,0,,{\blur7\fad(70,50)}l'homme en blouse grise.
+Dialogue: 2,0:00:58.49,0:01:00.98,Sub,,0,0,0,,{\blur7\fad(70,50)}« L'expérience exige que vous continuiez.
+Dialogue: 2,0:01:00.98,0:01:01.90,Sub,,0,0,0,,{\blur7\fad(70,50)}» « Vous n'avez
+Dialogue: 2,0:01:01.90,0:01:02.55,Sub,,0,0,0,,{\blur7\fad(70,50)}pas le choix.
+Dialogue: 2,0:01:02.55,0:01:02.93,Sub,,0,0,0,,{\blur7\fad(70,50)}»
+Dialogue: 2,0:01:03.14,0:01:04.72,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Aucun{\c&H00D6E2E8} ne s'arrête avant
+Dialogue: 2,0:01:04.72,0:01:05.61,Sub,,0,0,0,,{\blur7\fad(70,50)}trois cents volts.
+Dialogue: 2,0:01:05.67,0:01:06.93,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Vingt-six{\c&H00D6E2E8} sur quarante
+Dialogue: 2,0:01:06.93,0:01:08.11,Sub,,0,0,0,,{\blur7\fad(70,50)}vont jusqu'au bout.
+Dialogue: 2,0:01:08.11,0:01:09.75,Sub,,0,0,0,,{\blur7\fad(70,50)}{\c&H00558AA8}Soixante-cinq{\c&H00D6E2E8} pour cent.
+Dialogue: 2,0:01:10.11,0:01:12.18,Sub,,0,0,0,,{\blur7\fad(70,50)}L'élève était un complice.
+Dialogue: 2,0:01:12.18,0:01:13.90,Sub,,0,0,0,,{\blur7\fad(70,50)}Il ne recevait aucun
+Dialogue: 2,0:01:13.90,0:01:14.15,Sub,,0,0,0,,{\blur7\fad(70,50)}choc.
+Dialogue: 2,0:01:14.15,0:01:14.64,Sub,,0,0,0,,{\blur7\fad(70,50)}Mais eux…
+Dialogue: 2,0:01:14.64,0:01:15.62,Sub,,0,0,0,,{\blur7\fad(70,50)}l'ignoraient.
+Dialogue: 2,0:01:15.83,0:01:16.39,Sub,,0,0,0,,{\blur7\fad(70,50)}Contestée,
+Dialogue: 2,0:01:16.39,0:01:17.84,Sub,,0,0,0,,{\blur7\fad(70,50)}elle a été reproduite
+Dialogue: 2,0:01:17.84,0:01:19.32,Sub,,0,0,0,,{\blur7\fad(70,50)}en 2009,
+Dialogue: 2,0:01:19.32,0:01:20.51,Sub,,0,0,0,,{\blur7\fad(70,50)}jusqu'à cent cinquante
+Dialogue: 2,0:01:20.51,0:01:20.81,Sub,,0,0,0,,{\blur7\fad(70,50)}volts :
+Dialogue: 2,0:01:20.81,0:01:21.74,Sub,,0,0,0,,{\blur7\fad(70,50)}mêmes résultats,
+Dialogue: 2,0:01:21.74,0:01:22.54,Sub,,0,0,0,,{\blur7\fad(70,50)}ou presque.
+Dialogue: 2,0:01:22.75,0:01:23.13,Sub,,0,0,0,,{\blur7\fad(70,50)}Et vous…
+Dialogue: 2,0:01:23.13,0:01:24.08,Sub,,0,0,0,,{\blur7\fad(70,50)}à combien de {\c&H00558AA8}volts{\c&H00D6E2E8}
+Dialogue: 2,0:01:24.08,0:01:25.42,Sub,,0,0,0,,{\blur7\fad(70,50)}vous seriez-vous arrêté
+Dialogue: 2,0:01:25.42,0:01:25.77,Sub,,0,0,0,,{\blur7\fad(70,50)}?
 Dialogue: 1,0:00:00.25,0:00:03.10,Dossier,,0,0,0,,{\pos(540,300)\fad(400,450)}DOSSIER N°001
 Dialogue: 1,0:00:00.35,0:00:03.10,Rule,,0,0,0,,{\pos(495,338)\fad(400,450)\p1}m 0 0 l 90 0 l 90 2 l 0 2{\p0}
 Dialogue: 1,0:00:00.45,0:00:03.10,Kicker,,0,0,0,,{\pos(540,400)\fad(450,450)}L'expérience de Milgram
-Dialogue: 1,0:00:03.30,0:00:06.05,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
+Dialogue: 1,0:00:03.30,0:00:06.19,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1956 · PRELINGER
 Dialogue: 3,0:00:00.40,0:00:02.80,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2400,\fscx100\fscy100)}450 V
-Dialogue: 1,0:00:06.30,0:00:10.80,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 3,0:00:07.75,0:00:10.35,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2599,\fscx100\fscy100)}0 à 3 %
-Dialogue: 3,0:00:08.00,0:00:10.35,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}PRÉVU PAR DES ÉTUDIANTS DE YALE
-Dialogue: 1,0:00:11.05,0:00:12.41,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 1,0:00:12.66,0:00:14.71,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} PHOTO RÉCENTE · YALE
-Dialogue: 3,0:00:12.81,0:00:15.01,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2199,\fscx100\fscy100)}1961
-Dialogue: 3,0:00:13.06,0:00:15.01,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}UNIVERSITÉ YALE
-Dialogue: 1,0:00:14.96,0:00:22.05,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 1,0:00:22.30,0:00:25.22,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE · 1954 · DOMAINE PUBLIC
-Dialogue: 1,0:00:25.47,0:00:30.16,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE À INTÉGRER · 1961
-Dialogue: 3,0:00:25.72,0:00:28.12,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2399,\fscx100\fscy100)}40
-Dialogue: 3,0:00:25.97,0:00:28.12,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}HOMMES DE 20 À 50 ANS
-Dialogue: 1,0:00:30.41,0:00:35.86,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 1,0:00:36.11,0:00:40.18,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 1,0:00:40.43,0:00:44.20,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE À INTÉGRER · GÉNÉRATEUR
-Dialogue: 3,0:00:40.58,0:00:43.38,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2799,\fscx100\fscy100)}15 – 450 V
-Dialogue: 3,0:00:40.83,0:00:43.38,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}30 MANETTES
-Dialogue: 1,0:00:44.45,0:00:52.15,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 1,0:00:52.40,0:01:02.01,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 3,0:00:56.85,0:01:00.25,Card,,0,0,0,,{\pos(540,760)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,3399,\fscx100\fscy100)}{\fs78\i1}« The experiment requires\Nthat you continue. »
-Dialogue: 3,0:00:57.10,0:01:00.25,CardSub,,0,0,0,,{\pos(540,880)\fad(350,350)}TEXTE ORIGINAL · MILGRAM, 1963
-Dialogue: 1,0:01:02.26,0:01:04.65,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 3,0:01:02.41,0:01:04.81,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2400,\fscx100\fscy100)}0
-Dialogue: 3,0:01:02.66,0:01:04.81,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}ARRÊT AVANT 300 VOLTS
-Dialogue: 1,0:01:04.90,0:01:09.07,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 3,0:01:06.75,0:01:09.55,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2799,\fscx100\fscy100)}65 %
-Dialogue: 3,0:01:07.00,0:01:09.55,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}SONT ALLÉS JUSQU'À 450 V
-Dialogue: 1,0:01:09.32,0:01:14.85,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
-Dialogue: 1,0:01:15.10,0:01:21.71,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE · 1974 · DOMAINE PUBLIC
-Dialogue: 3,0:01:16.95,0:01:19.35,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2400,\fscx100\fscy100)}2009
-Dialogue: 3,0:01:17.20,0:01:19.35,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}REPRODUITE JUSQU'À 150 V
-Dialogue: 1,0:01:21.96,0:01:26.45,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} RECONSTITUTION · À GÉNÉRER
+Dialogue: 1,0:00:06.44,0:00:10.87,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1952 · PRELINGER
+Dialogue: 3,0:00:07.89,0:00:10.49,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2599,\fscx100\fscy100)}0 à 3 %
+Dialogue: 3,0:00:08.14,0:00:10.49,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}PRÉVU PAR DES ÉTUDIANTS DE YALE
+Dialogue: 1,0:00:12.70,0:00:14.74,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} PHOTO RÉCENTE · YALE
+Dialogue: 3,0:00:12.85,0:00:15.05,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2199,\fscx100\fscy100)}1961
+Dialogue: 3,0:00:13.10,0:00:15.05,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}UNIVERSITÉ YALE
+Dialogue: 1,0:00:14.99,0:00:18.03,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE · 1961 · UNIVERSAL NEWSREEL
+Dialogue: 1,0:00:18.28,0:00:21.95,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE · 1961 · UNIVERSAL NEWSREEL
+Dialogue: 1,0:00:22.20,0:00:25.06,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE · 1954 · DOMAINE PUBLIC
+Dialogue: 1,0:00:25.31,0:00:30.04,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE À INTÉGRER · 1961
+Dialogue: 3,0:00:25.56,0:00:27.96,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2399,\fscx100\fscy100)}40
+Dialogue: 3,0:00:25.81,0:00:27.96,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}HOMMES DE 20 À 50 ANS
+Dialogue: 1,0:00:30.29,0:00:35.90,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1966 · US ARMY
+Dialogue: 1,0:00:36.15,0:00:40.33,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1956 · PRELINGER
+Dialogue: 1,0:00:40.58,0:00:45.09,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1966 · US ARMY
+Dialogue: 3,0:00:40.73,0:00:43.53,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2799,\fscx100\fscy100)}15 – 450 V
+Dialogue: 3,0:00:40.98,0:00:43.53,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}30 MANETTES
+Dialogue: 1,0:00:45.34,0:00:53.06,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · TEXTURE POLY HAVEN
+Dialogue: 1,0:00:53.31,0:01:02.98,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1950 · PRELINGER
+Dialogue: 3,0:00:57.76,0:01:01.16,Card,,0,0,0,,{\pos(540,760)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,3399,\fscx100\fscy100)}{\fs78\i1}« The experiment requires\Nthat you continue. »
+Dialogue: 3,0:00:58.01,0:01:01.16,CardSub,,0,0,0,,{\pos(540,880)\fad(350,350)}TEXTE ORIGINAL · MILGRAM, 1963
+Dialogue: 1,0:01:03.23,0:01:05.51,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1966 · US ARMY
+Dialogue: 3,0:01:03.38,0:01:05.78,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2400,\fscx100\fscy100)}0
+Dialogue: 3,0:01:03.63,0:01:05.78,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}ARRÊT AVANT 300 VOLTS
+Dialogue: 1,0:01:05.76,0:01:09.95,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1956 · PRELINGER
+Dialogue: 3,0:01:07.61,0:01:10.41,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2799,\fscx100\fscy100)}65 %
+Dialogue: 3,0:01:07.86,0:01:10.41,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}SONT ALLÉS JUSQU'À 450 V
+Dialogue: 1,0:01:10.20,0:01:15.67,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1966 · US ARMY
+Dialogue: 1,0:01:15.92,0:01:22.59,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ARCHIVE · 1974 · DOMAINE PUBLIC
+Dialogue: 3,0:01:17.77,0:01:20.17,Card,,0,0,0,,{\pos(540,820)\fad(350,350)\blur0.8\fscx92\fscy92\t(0,2400,\fscx100\fscy100)}2009
+Dialogue: 3,0:01:18.02,0:01:20.17,CardSub,,0,0,0,,{\pos(540,940)\fad(350,350)}REPRODUITE JUSQU'À 150 V
+Dialogue: 1,0:01:22.84,0:01:27.39,Label,,0,0,0,,{\pos(84,236)\fad(300,250)}{\c&H00558AA8}▍{\c&H00C5C2BF} ILLUSTRATION · 1950 · PRELINGER
