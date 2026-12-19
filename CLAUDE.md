@@ -23,8 +23,10 @@ Toolbox (reinstalled by the cloud environment's setup script; plugins declared i
 - WhisperX (word timestamps, CPU): `HF_HUB_DISABLE_XET=1`, `load_model("small", "cpu", compute_type="int8", language="fr")`,
   align with `model_name="jonatasgrosman/wav2vec2-large-xlsr-53-french"`.
 - librosa (audio analysis), OmniRoute CLI (LLM router: useless without provider keys).
-- Poly Haven API (CC0 HDRIs, textures, models): api.polyhaven.com. Openverse API: anonymous calls are throttled, so it needs
-  a registered client.
+- Poly Haven API (CC0 HDRIs, textures, models): api.polyhaven.com. Openverse API: anonymous calls are throttled. A client was
+  registered on 19/12/2026 with the owner's e-mail. Its keys live only in the container
+  (`~/.config/openverse/credentials.json`, never committed). Get a token (client_credentials) at
+  `/v1/auth_tokens/token/`; it lasts 12 h. If the file is gone, re-register only with the owner's OK.
 - Hunyuan 3D: run it through Higgsfield (`hunyuan3d_v3_image_to_3d`, `hunyuan3d_v3_1_text_to_3d`). There is no GPU here, so
   UniRig cannot run: use Higgsfield `3d_rigging` instead.
 
